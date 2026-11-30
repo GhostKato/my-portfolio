@@ -1,0 +1,36 @@
+import type { ProjectItem } from "../profile";
+
+export const portfolioProject: ProjectItem = {
+  slug: "portfolio",
+  title: "Portfolio",
+  category: "team",
+  featured: false,
+  role: {
+    en: "Team Lead & Front-End Developer (Team Project)",
+    ua: "Тімлід та Front-End розробник (Командний проєкт)",
+  },
+  technologies: ["HTML5", "CSS3", "JavaScript", "Figma", "GitHub Pages"],
+  shortDescription: {
+    en: "Responsive developer portfolio website with auto day/night theme detection, interactive FAQ accordion, and reviews.",
+    ua: "Адаптивний сайт-портфоліо з автовизначенням денної/нічної теми, інтерактивним FAQ та слайдером відгуків.",
+  },
+  fullDescription: {
+    en: "Collaborative front-end portfolio built from Figma layouts using semantic HTML5, CSS3, and vanilla JavaScript. Features automatic day/night theme detection based on local time with manual toggle, interactive FAQ accordion, customer reviews, and validated contact form.",
+    ua: "Командний фронтенд-проєкт, зверстаний за макетом Figma на семантичному HTML5, CSS3 та JavaScript. Підтримує автоматичне визначення денної/нічної теми за часом доби з ручним перемиканням, інтерактивний блок FAQ, відгуки та форму зворотного зв’язку.",
+  },
+  highlights: {
+    en: [
+      "Automatic day/night theme initialization by local time with LocalStorage persistence",
+      "Interactive FAQ accordion, project gallery, and customer reviews section",
+      "Pixel-accurate responsive implementation from Figma design layouts",
+    ],
+    ua: [
+      "Автоматичний вибір денної або нічної теми за часом доби зі збереженням у LocalStorage",
+      "Інтерактивний акордеон FAQ, галерея проєктів та секція відгуків клієнтів",
+      "Точна адаптивна верстка за дизайн-макетами з Figma",
+    ],
+  },
+  githubUrl: "https://github.com/GhostKato/project-group-3-js",
+  liveUrl: "https://ghostkato.github.io/project-group-3-js",
+  image: "/projects/portfolio/title.png",
+};

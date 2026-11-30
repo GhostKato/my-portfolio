@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: var(--font-poppins), sans-serif;
+  --font-display: var(--font-impact), Impact, sans-serif;
+  --color-accent: #00b068;
+  --color-accent-bright: #14c57c;
+  --color-accent-hover: #009156;
+  --color-surface-light: #e4e5e6;
+  --color-surface-dark: #2a2d32;
+}
+
+.bg-tech-grid {
+  background-size: 40px 40px;
+  background-image:
+    linear-gradient(to right, rgba(0, 176, 104, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 176, 104, 0.06) 1px, transparent 1px);
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 28s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}

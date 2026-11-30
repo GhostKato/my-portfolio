@@ -1,0 +1,225 @@
+export const DICT_EN = {
+  nav: {
+    about: "About me",
+    projects: "Projects",
+    skills: "Skills",
+    contact: "Contacts",
+    order: "Let's talk",
+    cmdHint: "Search / Cmd+K",
+  },
+  hero: {
+    badge: "Open to work • Odesa / Remote",
+    greeting: "Hello, I am",
+    title: "Fullstack Developer",
+    subtitle:
+      "I build fast, responsive, and reliable web applications — from clean pixel-accurate interfaces in Next.js, React & Vue to real-time Node.js backends.",
+    ctaPrimary: "View Projects",
+    ctaFullstack: "CV Full-Stack",
+    ctaFrontend: "CV Front-End",
+    stats: [
+      { value: "18+", label: "Months of hands-on coding" },
+      { value: "10+", label: "Deployed web & mobile projects" },
+      { value: "5 yrs", label: "Network & telecom engineering background" },
+    ],
+  },
+  about: {
+    titleMain: "About",
+    titleAccent: "Me",
+    bioTitle: "Engineering DNA & Web Craft",
+    bioP1:
+      "I'm Maksym Osadchenko, a Full-Stack & Front-End developer with 18 months of practical experience building end-to-end web applications using TypeScript, React, Next.js, Vue.js, and Node.js.",
+    bioP2:
+      "Before web development, I spent 5+ years working as a Network Technician and Radio Engineer. That technical background gives me a deep understanding of how networks, protocols, and WebSockets work under the hood — helping me write cleaner, faster, and more resilient code.",
+    educationTitle: "Education",
+    education: [
+      {
+        period: "2023 – 2024",
+        title: "Full-Stack Developer",
+        place: "IT School GoIT",
+      },
+      {
+        period: "2009 – 2014",
+        title: "Specialist's Degree, Computer Systems and Networks",
+        place: "Kherson National Technical University",
+      },
+    ],
+    experienceTitle: "Background",
+    experience: [
+      {
+        period: "Jan 2019 – Dec 2023",
+        title: "Network Technician",
+        place: "Norma 4 • Broadband setup, diagnostics & client support",
+      },
+      {
+        period: "Aug 2014 – Aug 2015",
+        title: "Radio Engineer",
+        place: "Cobra Guard Service • Radio & surveillance systems",
+      },
+    ],
+    localTimeLabel: "Local time in Odesa",
+  },
+  projects: {
+    titleMain: "My",
+    titleAccent: "Projects",
+    filters: {
+      all: "All Projects",
+      fullstack: "Full-Stack",
+      frontend: "Front-End",
+      team: "Team Lead / Team",
+    },
+    viewCase: "Case Study",
+    liveDemo: "Live Demo",
+    sourceCode: "GitHub",
+  },
+  contact: {
+    titleMain: "Let's",
+    titleAccent: "Work Together",
+    subtitle:
+      "Looking for a dedicated Junior Full-Stack or Front-End developer? Drop me a message — it goes straight to my Telegram.",
+    quickTemplatesLabel: "Quick message templates:",
+    templates: [
+      {
+        label: "Job Offer",
+        text: "Hi Maksym! We reviewed your portfolio and would like to discuss a developer position with you.",
+      },
+      {
+        label: "Project Inquiry",
+        text: "Hi Maksym! I have a web project idea and would love to discuss collaboration.",
+      },
+      {
+        label: "Just Say Hi",
+        text: "Hi Maksym! Great portfolio, let's connect!",
+      },
+    ],
+    form: {
+      namePlaceholder: "Your name",
+      emailPlaceholder: "Your email*",
+      messagePlaceholder: "Your message*",
+      submit: "Send Message",
+      sending: "Sending...",
+      successTitle: "Message delivered!",
+      successText:
+        "Thanks! Your message has been sent directly to my Telegram. I will reply shortly.",
+      errorText: "Please check your email and message fields.",
+    },
+    copyEmail: "Copy email",
+    copied: "Copied!",
+  },
+};
+
+export const DICT_UA = {
+  nav: {
+    about: "Про мене",
+    projects: "Проєкти",
+    skills: "Навички",
+    contact: "Контакти",
+    order: "Написати",
+    cmdHint: "Пошук / Cmd+K",
+  },
+  hero: {
+    badge: "Відкритий до пропозицій • Одеса / Remote",
+    greeting: "Привіт, я",
+    title: "Fullstack розробник",
+    subtitle:
+      "Створюю швидкі, адаптивні та надійні вебзастосунки — від чистого UI на Next.js, React та Vue.js до серверної частини на Node.js та WebSockets.",
+    ctaPrimary: "Дивитись проєкти",
+    ctaFullstack: "CV Full-Stack",
+    ctaFrontend: "CV Front-End",
+    stats: [
+      { value: "18+", label: "Місяців практичної розробки" },
+      { value: "10+", label: "Задеплоєних веб та мобільних проєктів" },
+      { value: "5 р.", label: "Досвід у мережевій інженерії та телекомі" },
+    ],
+  },
+  about: {
+    titleMain: "Про",
+    titleAccent: "Мене",
+    bioTitle: "Інженерний бекграунд та веб-розробка",
+    bioP1:
+      "Я Максим Осадченко — Full-Stack та Front-End розробник із 18-місячним практичним досвідом створення вебзастосунків на TypeScript, React, Next.js, Vue.js та Node.js.",
+    bioP2:
+      "До веб-розробки понад 5 років працював техніком мереж та радіоінженером. Цей досвід дає мені глибоке розуміння того, як працюють мережі, протоколи та WebSockets «під капотом», що допомагає писати надійний і швидкий код.",
+    educationTitle: "Освіта",
+    education: [
+      {
+        period: "2023 – 2024",
+        title: "Full-Stack розробник",
+        place: "IT School GoIT",
+      },
+      {
+        period: "2009 – 2014",
+        title: "Спеціаліст, Комп'ютерні системи та мережі",
+        place: "Херсонський національний технічний університет",
+      },
+    ],
+    experienceTitle: "Попередній досвід",
+    experience: [
+      {
+        period: "Січ 2019 – Груд 2023",
+        title: "Технік мереж",
+        place:
+          "Норма 4 • Налаштування, діагностика мереж та підтримка клієнтів",
+      },
+      {
+        period: "Серп 2014 – Серп 2015",
+        title: "Радіоінженер",
+        place:
+          "Служба охорони Кобра • Системи радіозв’язку та відеоспостереження",
+      },
+    ],
+    localTimeLabel: "Місцевий час в Одесі",
+  },
+  projects: {
+    titleMain: "Мої",
+    titleAccent: "Проєкти",
+    filters: {
+      all: "Усі проєкти",
+      fullstack: "Full-Stack",
+      frontend: "Front-End",
+      team: "Team Lead / Командні",
+    },
+    viewCase: "Детальніше",
+    liveDemo: "Live Demo",
+    sourceCode: "GitHub",
+  },
+  contact: {
+    titleMain: "Працюймо",
+    titleAccent: "Разом",
+    subtitle:
+      "Шукаєте вмотивованого Junior Full-Stack або Front-End розробника? Напишіть мені — повідомлення одразу прийде мені в Telegram.",
+    quickTemplatesLabel: "Швидкі шаблони повідомлень:",
+    templates: [
+      {
+        label: "Пропозиція роботи",
+        text: "Привіт, Максиме! Переглянули твоє портфоліо та хочемо обговорити вакансію розробника.",
+      },
+      {
+        label: "Обговорити проєкт",
+        text: "Привіт, Максиме! Є ідея вебпроєкту, хотілося б обговорити співпрацю.",
+      },
+      {
+        label: "Просто привітатись",
+        text: "Привіт, Максиме! Класне портфоліо, будемо на зв’язку!",
+      },
+    ],
+    form: {
+      namePlaceholder: "Ваше ім'я",
+      emailPlaceholder: "Ваш email*",
+      messagePlaceholder: "Ваше повідомлення*",
+      submit: "Надіслати",
+      sending: "Надсилання...",
+      successTitle: "Повідомлення доставлено!",
+      successText:
+        "Дякую! Ваше повідомлення вже у мене в Telegram. Відповім найближчим часом.",
+      errorText:
+        "Будь ласка, перевірте правильність email та тексту повідомлення.",
+    },
+    copyEmail: "Скопіювати email",
+    copied: "Скопійовано!",
+  },
+};
+
+export const DICTIONARY = {
+  en: DICT_EN,
+  ua: DICT_UA,
+} as const;

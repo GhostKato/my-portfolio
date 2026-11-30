@@ -1,13 +1,13 @@
-import { fitSetProject } from "./projects/fit-set";
-import { filmHubProject } from "./projects/film-hub";
-import { messengerProject } from "./projects/messenger";
-import { tasksProject } from "./projects/tasks";
-import { taskProProject } from "./projects/task-pro";
-import { phonebookProject } from "./projects/phonebook";
-import { travelTrucksProject } from "./projects/travel-trucks";
-import { portfolioProject } from "./projects/portfolio";
-import { watchCharmProject } from "./projects/watch-charm";
-import { greenHarvestProject } from "./projects/green-harvest";
+import { fitSetProject } from "./fit-set";
+import { filmHubProject } from "./film-hub";
+import { messengerProject } from "./messenger";
+import { tasksProject } from "./tasks";
+import { taskProProject } from "./task-pro";
+import { phonebookProject } from "./phonebook";
+import { travelTrucksProject } from "./travel-trucks";
+import { portfolioProject } from "./portfolio";
+import { watchCharmProject } from "./watch-charm";
+import { greenHarvestProject } from "./green-harvest";
 
 export type Locale = "en" | "ua";
 

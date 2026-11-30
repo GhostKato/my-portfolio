@@ -27,15 +27,11 @@ function ProjectDetailContent() {
 
     async function loadReadme() {
       try {
-        const mod = await import(
-          `@/data/readmes/${locale}/${project!.slug}.md`
-        );
+        const mod = await import(`@/data/${project!.slug}/${locale}.md`);
         if (active) setMarkdown(mod.default);
       } catch {
         try {
-          const fallback = await import(
-            `@/data/readmes/en/${project!.slug}.md`
-          );
+          const fallback = await import(`@/data/${project!.slug}/en.md`);
           if (active) setMarkdown(fallback.default);
         } catch {
           if (active) setMarkdown(null);

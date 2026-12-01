@@ -27,7 +27,8 @@ export function SummarySection() {
   return (
     <section
       id="about"
-      className="py-20 sm:py-28 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      className="py-20 sm:py-28 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
+    >
       <h2 className="font-display text-4xl sm:text-6xl lg:text-7xl uppercase tracking-wide mb-12">
         {t.about.titleMain}{" "}
         <span className="text-[#00B068] dark:text-[#14C57C]">

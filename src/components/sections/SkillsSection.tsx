@@ -24,7 +24,8 @@ export function SkillsSection() {
   return (
     <section
       id="skills"
-      className="py-20 sm:py-28 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      className="py-20 sm:py-28 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
+    >
       <h2 className="font-display text-4xl sm:text-6xl lg:text-7xl uppercase tracking-wide mb-12">
         {t.skills.titleMain}{" "}
         <span className="text-[#00B068] dark:text-[#14C57C]">
@@ -44,7 +45,8 @@ export function SkillsSection() {
             {SKILL_CATEGORIES.map((group) => (
               <div
                 key={group.id}
-                className="py-5 first:pt-0 last:pb-0 grid grid-cols-1 md:grid-cols-[230px_1fr] gap-3 md:gap-6 items-start">
+                className="py-5 first:pt-0 last:pb-0 grid grid-cols-1 md:grid-cols-[230px_1fr] gap-3 md:gap-6 items-start"
+              >
                 <div className="flex items-center gap-2 text-[#00B068] dark:text-[#14C57C] text-sm font-medium uppercase tracking-wide md:pt-2">
                   {CATEGORY_ICONS[group.id] ?? (
                     <Code2 className="w-4 h-4 shrink-0" />
@@ -56,7 +58,8 @@ export function SkillsSection() {
                   {group.skills.map((skill) => (
                     <span
                       key={skill}
-                      className="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-[#F0F0F0] dark:bg-[#1E2023] border border-black/5 dark:border-white/5 hover:border-[#00B068]/50 dark:hover:border-[#14C57C]/50 transition-colors">
+                      className="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-[#F0F0F0] dark:bg-[#1E2023] border border-black/5 dark:border-white/5 hover:border-[#00B068]/50 dark:hover:border-[#14C57C]/50 transition-colors"
+                    >
                       {skill}
                     </span>
                   ))}
@@ -78,7 +81,8 @@ export function SkillsSection() {
               {LANGUAGES.map((lang) => (
                 <div
                   key={lang.name.en}
-                  className="relative pl-4 border-l-2 border-[#00B068] dark:border-[#14C57C]">
+                  className="relative pl-4 border-l-2 border-[#00B068] dark:border-[#14C57C]"
+                >
                   <div className="font-medium text-base sm:text-lg mb-0.5">
                     {lang.name[locale]}
                   </div>
@@ -102,7 +106,8 @@ export function SkillsSection() {
             {SOFT_SKILLS[locale].map((item) => (
               <div
                 key={item}
-                className="px-4 py-3 rounded-xl text-xs sm:text-sm font-medium bg-[#F0F0F0] dark:bg-[#1E2023] border border-black/5 dark:border-white/5 flex items-center justify-center gap-2.5 text-center">
+                className="px-4 py-3 rounded-xl text-xs sm:text-sm font-medium bg-[#F0F0F0] dark:bg-[#1E2023] border border-black/5 dark:border-white/5 flex items-center justify-center gap-2.5 text-center"
+              >
                 <span className="w-2 h-2 rounded-full bg-[#00B068] dark:bg-[#14C57C] shrink-0" />
                 <span>{item}</span>
               </div>

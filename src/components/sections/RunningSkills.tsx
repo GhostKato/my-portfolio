@@ -11,7 +11,8 @@ export function RunningSkills() {
           {[...TECH_SKILLS, ...TECH_SKILLS].map((skill, idx) => (
             <span
               key={`top-${idx}`}
-              className="flex items-center gap-8 text-2xl sm:text-3xl font-medium uppercase tracking-wide whitespace-nowrap">
+              className="flex items-center gap-8 text-2xl sm:text-3xl font-medium uppercase tracking-wide whitespace-nowrap"
+            >
               <span>{skill}</span>
               <span className="w-2 h-2 rounded-xs bg-[#00B068] dark:bg-[#14C57C]" />
             </span>
@@ -24,7 +25,8 @@ export function RunningSkills() {
           {[...TECH_SKILLS, ...TECH_SKILLS].reverse().map((skill, idx) => (
             <span
               key={`bot-${idx}`}
-              className="flex items-center gap-8 text-2xl sm:text-3xl font-medium uppercase tracking-wide text-[#00B068] dark:text-[#14C57C] whitespace-nowrap">
+              className="flex items-center gap-8 text-2xl sm:text-3xl font-medium uppercase tracking-wide text-[#00B068] dark:text-[#14C57C] whitespace-nowrap"
+            >
               <span>{skill}</span>
               <span className="w-2 h-2 rounded-xs bg-[#292929] dark:bg-[#F0F0F0]" />
             </span>

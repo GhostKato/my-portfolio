@@ -3,8 +3,7 @@ import type { ProjectItem } from "../profile";
 export const fitSetProject: ProjectItem = {
   slug: "fit-set",
   title: "Fit Set",
-  category: "frontend",
-  featured: true,
+  categories: ["frontend", "individual"],
   role: {
     en: "Front-End Developer",
     ua: "Front-End розробник",

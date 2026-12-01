@@ -3,11 +3,10 @@ import type { ProjectItem } from "../profile";
 export const portfolioProject: ProjectItem = {
   slug: "portfolio",
   title: "Portfolio",
-  category: "team",
-  featured: false,
+  categories: ["frontend", "team", "team-lead"],
   role: {
-    en: "Team Lead & Front-End Developer (Team Project)",
-    ua: "Тімлід та Front-End розробник (Командний проєкт)",
+    en: "Team Lead & Front-End Developer",
+    ua: "Тімлід та Front-End розробник",
   },
   technologies: ["HTML5", "CSS3", "JavaScript", "Figma", "GitHub Pages"],
   shortDescription: {

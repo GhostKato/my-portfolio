@@ -1,8 +1,9 @@
 export const DICT_EN = {
   nav: {
-    about: "About me",
-    projects: "Projects",
+    about: "Summary",
     skills: "Skills",
+    projects: "Projects",
+    experience: "Experience",
     contact: "Contacts",
     order: "Let's talk",
     cmdHint: "Search / Cmd+K",
@@ -34,29 +35,47 @@ export const DICT_EN = {
     education: [
       {
         period: "2023 – 2024",
-        title: "Full-Stack Developer",
+        title: "Full-stack developer",
         place: "IT School GoIT",
       },
       {
         period: "2009 – 2014",
-        title: "Specialist's Degree, Computer Systems and Networks",
+        title: "Specialist's degree, Computer systems and networks",
         place: "Kherson National Technical University",
       },
     ],
-    experienceTitle: "Background",
+    experienceTitle: "Work Experience",
+    achievementLabel: "Achievements",
     experience: [
       {
         period: "Jan 2019 – Dec 2023",
         title: "Network Technician",
-        place: "Norma 4 • Broadband setup, diagnostics & client support",
+        company: "Norma 4",
+        responsibilities: [
+          "Broadband internet setup and diagnostics",
+          "Client support and troubleshooting",
+        ],
+        achievement: "Strong client communication skills",
       },
       {
         period: "Aug 2014 – Aug 2015",
         title: "Radio Engineer",
-        place: "Cobra Guard Service • Radio & surveillance systems",
+        company: "Cobra Guard Service",
+        responsibilities: [
+          "Radio communication equipment maintenance",
+          "Video surveillance system servicing",
+        ],
+        achievement: "Provided reliable radio communication",
       },
     ],
     localTimeLabel: "Local time in Odesa",
+  },
+  skills: {
+    titleMain: "My",
+    titleAccent: "Skills",
+    techTitle: "Tech Skills",
+    softTitle: "Soft Skills",
+    languagesTitle: "Languages",
   },
   projects: {
     titleMain: "My",
@@ -65,7 +84,13 @@ export const DICT_EN = {
       all: "All Projects",
       fullstack: "Full-Stack",
       frontend: "Front-End",
-      team: "Team Lead / Team",
+      individual: "Individual",
+      team: "Team",
+      "team-lead": "Team Lead",
+    },
+    types: {
+      individual: "Individual Project",
+      team: "Team Project",
     },
     viewCase: "Case Study",
     liveDemo: "Live Demo",
@@ -110,8 +135,9 @@ export const DICT_EN = {
 export const DICT_UA = {
   nav: {
     about: "Про мене",
-    projects: "Проєкти",
     skills: "Навички",
+    projects: "Проєкти",
+    experience: "Досвід",
     contact: "Контакти",
     order: "Написати",
     cmdHint: "Пошук / Cmd+K",
@@ -143,7 +169,7 @@ export const DICT_UA = {
     education: [
       {
         period: "2023 – 2024",
-        title: "Full-Stack розробник",
+        title: "Full-stack розробник",
         place: "IT School GoIT",
       },
       {
@@ -152,22 +178,38 @@ export const DICT_UA = {
         place: "Херсонський національний технічний університет",
       },
     ],
-    experienceTitle: "Попередній досвід",
+    experienceTitle: "Досвід роботи",
+    achievementLabel: "Досягнення",
     experience: [
       {
         period: "Січ 2019 – Груд 2023",
         title: "Технік мереж",
-        place:
-          "Норма 4 • Налаштування, діагностика мереж та підтримка клієнтів",
+        company: "Норма 4",
+        responsibilities: [
+          "Налаштування та діагностика інтернет-мереж",
+          "Підтримка клієнтів та усунення несправностей",
+        ],
+        achievement: "Ефективна комунікація з клієнтами",
       },
       {
         period: "Серп 2014 – Серп 2015",
         title: "Радіоінженер",
-        place:
-          "Служба охорони Кобра • Системи радіозв’язку та відеоспостереження",
+        company: "Служба охорони Кобра",
+        responsibilities: [
+          "Технічне обслуговування засобів радіозв'язку",
+          "Обслуговування систем відеоспостереження",
+        ],
+        achievement: "Забезпечення надійного радіозв'язку",
       },
     ],
     localTimeLabel: "Місцевий час в Одесі",
+  },
+  skills: {
+    titleMain: "Мої",
+    titleAccent: "Навички",
+    techTitle: "Технічні навички",
+    softTitle: "Гнучкі навички",
+    languagesTitle: "Мови",
   },
   projects: {
     titleMain: "Мої",
@@ -176,7 +218,13 @@ export const DICT_UA = {
       all: "Усі проєкти",
       fullstack: "Full-Stack",
       frontend: "Front-End",
-      team: "Team Lead / Командні",
+      individual: "Індивідуальні",
+      team: "Командні",
+      "team-lead": "Team Lead",
+    },
+    types: {
+      individual: "Індивідуальний проєкт",
+      team: "Командний проєкт",
     },
     viewCase: "Детальніше",
     liveDemo: "Live Demo",

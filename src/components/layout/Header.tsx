@@ -26,8 +26,9 @@ export function Header({ onOpenCommand }: HeaderProps) {
 
   const navItems = [
     { href: "/#about", label: t.nav.about },
-    { href: "/#projects", label: t.nav.projects },
     { href: "/#skills", label: t.nav.skills },
+    { href: "/#projects", label: t.nav.projects },
+    { href: "/#experience", label: t.nav.experience },
     { href: "/#contact", label: t.nav.contact },
   ];
 
@@ -37,51 +38,49 @@ export function Header({ onOpenCommand }: HeaderProps) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
           <Link
             href="/"
-            className="font-display text-2xl sm:text-3xl tracking-wider uppercase text-[#292929] dark:text-[#F0F0F0]"
-          >
+            className="font-display text-2xl sm:text-3xl tracking-wider uppercase text-[#292929] dark:text-[#F0F0F0]">
             {PERSONAL_INFO.logo.first}
             <span className="text-[#00B068] dark:text-[#14C57C]">
               {PERSONAL_INFO.logo.second}
             </span>
           </Link>
 
-          <nav className="hidden lg:flex items-center gap-8">
+          <nav className="hidden lg:flex items-center gap-7">
             {navItems.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
-                className="text-sm font-normal tracking-wide hover:text-[#00B068] dark:hover:text-[#14C57C] transition-colors"
-              >
+                className="text-sm font-normal tracking-wide hover:text-[#00B068] dark:hover:text-[#14C57C] transition-colors">
                 {item.label}
               </Link>
             ))}
           </nav>
 
-          <div className="flex items-center gap-2 sm:gap-3">
+          <div className="flex items-center gap-2 sm:gap-2.5">
+            {/* Кнопка поиска — единая высота h-9 */}
             <button
               onClick={onOpenCommand}
               type="button"
-              className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs bg-[#E4E5E6] dark:bg-[#2A2D32] text-[#292929]/70 dark:text-[#F0F0F0]/70 hover:border-[#00B068] border border-transparent transition-all"
-            >
-              <Search className="w-3.5 h-3.5 text-[#00B068]" />
+              className="hidden sm:inline-flex items-center justify-center gap-2 h-9 px-3 rounded-lg text-xs bg-[#E4E5E6] dark:bg-[#2A2D32] text-[#292929]/80 dark:text-[#F0F0F0]/80 hover:text-[#00B068] dark:hover:text-[#14C57C] transition-colors">
+              <Search className="w-4 h-4 text-[#00B068] dark:text-[#14C57C]" />
               <span>{t.nav.cmdHint}</span>
             </button>
 
+            {/* Кнопка языка — единая высота h-9 и квадратная форма w-9 */}
             <button
               onClick={() => setLocale(locale === "en" ? "ua" : "en")}
               type="button"
-              className="px-2.5 py-1.5 rounded-lg text-xs font-medium uppercase bg-[#E4E5E6] dark:bg-[#2A2D32] hover:text-[#00B068] transition-colors"
-            >
+              className="inline-flex items-center justify-center h-9 w-9 rounded-lg text-xs font-medium uppercase bg-[#E4E5E6] dark:bg-[#2A2D32] hover:text-[#00B068] dark:hover:text-[#14C57C] transition-colors">
               {locale === "en" ? "UA" : "EN"}
             </button>
 
+            {/* Кнопка смены темы — единая высота h-9 и квадратная форма w-9 */}
             {mounted && (
               <button
                 onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
                 aria-label="Toggle theme"
                 type="button"
-                className="p-2 rounded-lg bg-[#E4E5E6] dark:bg-[#2A2D32] hover:text-[#00B068] transition-colors"
-              >
+                className="inline-flex items-center justify-center h-9 w-9 rounded-lg bg-[#E4E5E6] dark:bg-[#2A2D32] hover:text-[#00B068] dark:hover:text-[#14C57C] transition-colors">
                 {theme === "dark" ? (
                   <Sun className="w-4 h-4 text-[#14C57C]" />
                 ) : (
@@ -92,8 +91,7 @@ export function Header({ onOpenCommand }: HeaderProps) {
 
             <Link
               href="/#contact"
-              className="hidden md:inline-flex items-center px-5 py-2.5 rounded-lg bg-[#00B068] hover:bg-[#009156] text-white text-xs font-medium uppercase tracking-wider transition-colors"
-            >
+              className="hidden md:inline-flex items-center justify-center h-9 px-5 rounded-lg bg-[#00B068] hover:bg-[#009156] text-white text-xs font-medium uppercase tracking-wider transition-colors">
               {t.nav.order}
             </Link>
 
@@ -101,8 +99,7 @@ export function Header({ onOpenCommand }: HeaderProps) {
               onClick={() => setMobileOpen(true)}
               aria-label="Open menu"
               type="button"
-              className="lg:hidden p-2 rounded-lg hover:bg-black/5 dark:hover:bg-white/5"
-            >
+              className="lg:hidden inline-flex items-center justify-center h-9 w-9 rounded-lg hover:bg-black/5 dark:hover:bg-white/5">
               <Menu className="w-6 h-6" />
             </button>
           </div>

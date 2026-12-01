@@ -3,8 +3,7 @@ import type { ProjectItem } from "../profile";
 export const messengerProject: ProjectItem = {
   slug: "messenger",
   title: "Messenger",
-  category: "fullstack",
-  featured: true,
+  categories: ["fullstack", "individual"],
   role: {
     en: "Full-Stack Developer",
     ua: "Full-Stack розробник",

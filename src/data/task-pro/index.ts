@@ -3,11 +3,10 @@ import type { ProjectItem } from "../profile";
 export const taskProProject: ProjectItem = {
   slug: "task-pro",
   title: "Task Pro",
-  category: "team",
-  featured: true,
+  categories: ["frontend", "team"],
   role: {
-    en: "Front-End Developer (Team Project)",
-    ua: "Front-End розробник (Командний проєкт)",
+    en: "Front-End Developer",
+    ua: "Front-End розробник",
   },
   technologies: [
     "React",

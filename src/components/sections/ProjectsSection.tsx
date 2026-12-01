@@ -3,11 +3,11 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, ExternalLink } from "lucide-react";
-import { ALL_PROJECTS } from "@/data/profile";
+import { ALL_PROJECTS, type ProjectCategory } from "@/data/profile";
 import { useLocale } from "@/components/providers/Providers";
 import { GithubIcon } from "@/components/ui/BrandIcons";
 
-type FilterType = "all" | "fullstack" | "frontend" | "team";
+type FilterType = "all" | ProjectCategory;
 
 export function ProjectsSection() {
   const { locale, t } = useLocale();
@@ -16,13 +16,15 @@ export function ProjectsSection() {
   const filtered =
     filter === "all"
       ? ALL_PROJECTS
-      : ALL_PROJECTS.filter((p) => p.category === filter);
+      : ALL_PROJECTS.filter((p) => p.categories.includes(filter));
 
   const filterButtons: { key: FilterType; label: string }[] = [
     { key: "all", label: t.projects.filters.all },
     { key: "fullstack", label: t.projects.filters.fullstack },
     { key: "frontend", label: t.projects.filters.frontend },
+    { key: "individual", label: t.projects.filters.individual },
     { key: "team", label: t.projects.filters.team },
+    { key: "team-lead", label: t.projects.filters["team-lead"] },
   ];
 
   return (
@@ -79,15 +81,27 @@ export function ProjectsSection() {
                 </span>
               </Link>
 
-              <div className="text-xs text-[#00B068] dark:text-[#14C57C] font-medium uppercase tracking-wider mb-2">
-                {project.role[locale]}
-              </div>
-
               <Link href={`/projects/${project.slug}`}>
-                <h3 className="text-2xl font-medium uppercase mb-3 group-hover:text-[#00B068] dark:group-hover:text-[#14C57C] transition-colors">
+                <h3 className="text-2xl font-medium uppercase mb-2 group-hover:text-[#00B068] dark:group-hover:text-[#14C57C] transition-colors">
                   {project.title}
                 </h3>
               </Link>
+
+              <div className="mb-1.5">
+                <span className="inline-block px-2.5 py-0.5 rounded-md text-[11px] font-medium uppercase tracking-wider bg-[#00B068]/15 text-[#00B068] dark:text-[#14C57C]">
+                  {
+                    t.projects.types[
+                      project.categories.includes("team")
+                        ? "team"
+                        : "individual"
+                    ]
+                  }
+                </span>
+              </div>
+
+              <div className="text-xs font-medium uppercase tracking-wider opacity-80 mb-4">
+                {project.role[locale]}
+              </div>
 
               <p className="text-sm font-light opacity-80 leading-relaxed mb-5">
                 {project.shortDescription[locale]}

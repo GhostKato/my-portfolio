@@ -3,11 +3,13 @@
 import React, { useState } from "react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
-import { CommandPalette } from "@/components/ui/CommandPalette";
 import { HeroSection } from "@/components/sections/HeroSection";
-import { AboutSection } from "@/components/sections/AboutSection";
+import { SummarySection } from "@/components/sections/SummarySection";
+import { SkillsSection } from "@/components/sections/SkillsSection";
 import { ProjectsSection } from "@/components/sections/ProjectsSection";
+import { ExperienceSection } from "@/components/sections/ExperienceSection";
 import { ContactSection } from "@/components/sections/ContactSection";
+import { CommandPalette } from "@/components/ui/CommandPalette";
 
 export default function HomePage() {
   const [commandOpen, setCommandOpen] = useState(false);
@@ -19,8 +21,10 @@ export default function HomePage() {
 
       <main className="flex-1">
         <HeroSection />
+        <SummarySection />
+        <SkillsSection />
         <ProjectsSection />
-        <AboutSection />
+        <ExperienceSection />
         <ContactSection />
       </main>
 

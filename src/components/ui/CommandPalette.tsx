@@ -28,9 +28,13 @@ export function CommandPalette({ open, setOpen }: CommandPaletteProps) {
 
   useEffect(() => {
     const down = (e: KeyboardEvent) => {
-      if (e.key === "k" && (e.metaKey || e.ctrlKey)) {
+      if (e.code === "KeyK" && (e.metaKey || e.ctrlKey)) {
         e.preventDefault();
         setOpen((prev) => !prev);
+      }
+
+      if (e.key === "Escape") {
+        setOpen(false);
       }
     };
     document.addEventListener("keydown", down);
@@ -46,10 +50,15 @@ export function CommandPalette({ open, setOpen }: CommandPaletteProps) {
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-start justify-center pt-24 px-4">
-      <Command className="w-full max-w-lg rounded-2xl bg-[#F0F0F0] dark:bg-[#2A2D32] border border-black/10 dark:border-white/10 shadow-2xl overflow-hidden">
+    <div
+      onClick={() => setOpen(false)}
+      className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-start justify-center pt-24 px-4">
+      <Command
+        onClick={(e) => e.stopPropagation()}
+        className="w-full max-w-lg rounded-2xl bg-[#F0F0F0] dark:bg-[#2A2D32] border border-black/10 dark:border-white/10 shadow-2xl overflow-hidden">
         <div className="flex items-center border-b border-black/10 dark:border-white/10 px-4">
           <Command.Input
+            autoFocus
             placeholder={
               locale === "en"
                 ? "Type a command or search..."
@@ -59,8 +68,8 @@ export function CommandPalette({ open, setOpen }: CommandPaletteProps) {
           />
           <button
             onClick={() => setOpen(false)}
-            className="p-1 opacity-60 hover:opacity-100"
-          >
+            type="button"
+            className="p-1 opacity-60 hover:opacity-100">
             <X className="w-4 h-4" />
           </button>
         </div>
@@ -72,12 +81,10 @@ export function CommandPalette({ open, setOpen }: CommandPaletteProps) {
 
           <Command.Group
             heading={locale === "en" ? "Quick Actions" : "Швидкі дії"}
-            className="px-2 py-1 text-xs opacity-60"
-          >
+            className="px-2 py-1 text-xs opacity-60">
             <Command.Item
               onSelect={copyEmail}
-              className="flex items-center gap-3 px-3 py-2.5 rounded-lg cursor-pointer aria-selected:bg-[#00B068] aria-selected:text-white"
-            >
+              className="flex items-center gap-3 px-3 py-2.5 rounded-lg cursor-pointer aria-selected:bg-[#00B068] aria-selected:text-white">
               <Mail className="w-4 h-4" />
               <span>
                 {t.contact.copyEmail} ({PERSONAL_INFO.email})
@@ -89,8 +96,7 @@ export function CommandPalette({ open, setOpen }: CommandPaletteProps) {
                 window.open(PERSONAL_INFO.cvFiles.fullstack[locale], "_blank");
                 setOpen(false);
               }}
-              className="flex items-center gap-3 px-3 py-2.5 rounded-lg cursor-pointer aria-selected:bg-[#00B068] aria-selected:text-white"
-            >
+              className="flex items-center gap-3 px-3 py-2.5 rounded-lg cursor-pointer aria-selected:bg-[#00B068] aria-selected:text-white">
               <FileDown className="w-4 h-4" />
               <span>
                 {t.hero.ctaFullstack} ({locale.toUpperCase()})
@@ -102,8 +108,7 @@ export function CommandPalette({ open, setOpen }: CommandPaletteProps) {
                 window.open(PERSONAL_INFO.cvFiles.frontend[locale], "_blank");
                 setOpen(false);
               }}
-              className="flex items-center gap-3 px-3 py-2.5 rounded-lg cursor-pointer aria-selected:bg-[#00B068] aria-selected:text-white"
-            >
+              className="flex items-center gap-3 px-3 py-2.5 rounded-lg cursor-pointer aria-selected:bg-[#00B068] aria-selected:text-white">
               <FileDown className="w-4 h-4" />
               <span>
                 {t.hero.ctaFrontend} ({locale.toUpperCase()})
@@ -115,8 +120,7 @@ export function CommandPalette({ open, setOpen }: CommandPaletteProps) {
                 setTheme(theme === "dark" ? "light" : "dark");
                 setOpen(false);
               }}
-              className="flex items-center gap-3 px-3 py-2.5 rounded-lg cursor-pointer aria-selected:bg-[#00B068] aria-selected:text-white"
-            >
+              className="flex items-center gap-3 px-3 py-2.5 rounded-lg cursor-pointer aria-selected:bg-[#00B068] aria-selected:text-white">
               <SunMoon className="w-4 h-4" />
               <span>
                 {locale === "en" ? "Toggle Dark / Light Theme" : "Змінити тему"}
@@ -128,8 +132,7 @@ export function CommandPalette({ open, setOpen }: CommandPaletteProps) {
                 setLocale(locale === "en" ? "ua" : "en");
                 setOpen(false);
               }}
-              className="flex items-center gap-3 px-3 py-2.5 rounded-lg cursor-pointer aria-selected:bg-[#00B068] aria-selected:text-white"
-            >
+              className="flex items-center gap-3 px-3 py-2.5 rounded-lg cursor-pointer aria-selected:bg-[#00B068] aria-selected:text-white">
               <Languages className="w-4 h-4" />
               <span>
                 {locale === "en"
@@ -141,8 +144,7 @@ export function CommandPalette({ open, setOpen }: CommandPaletteProps) {
 
           <Command.Group
             heading={t.nav.projects}
-            className="px-2 py-1 text-xs opacity-60"
-          >
+            className="px-2 py-1 text-xs opacity-60">
             {ALL_PROJECTS.map((project) => (
               <Command.Item
                 key={project.slug}
@@ -150,8 +152,7 @@ export function CommandPalette({ open, setOpen }: CommandPaletteProps) {
                   router.push(`/projects/${project.slug}`);
                   setOpen(false);
                 }}
-                className="flex items-center gap-3 px-3 py-2.5 rounded-lg cursor-pointer aria-selected:bg-[#00B068] aria-selected:text-white"
-              >
+                className="flex items-center gap-3 px-3 py-2.5 rounded-lg cursor-pointer aria-selected:bg-[#00B068] aria-selected:text-white">
                 <FolderGit2 className="w-4 h-4" />
                 <span>{project.title}</span>
               </Command.Item>

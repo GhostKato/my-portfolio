@@ -3,8 +3,7 @@ import type { ProjectItem } from "../profile";
 export const filmHubProject: ProjectItem = {
   slug: "film-hub",
   title: "Film Hub",
-  category: "frontend",
-  featured: true,
+  categories: ["frontend", "individual"],
   role: {
     en: "Front-End Developer",
     ua: "Front-End розробник",

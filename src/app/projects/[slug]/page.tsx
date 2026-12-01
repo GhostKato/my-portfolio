@@ -61,13 +61,23 @@ function ProjectDetailContent() {
           {locale === "en" ? "Back to projects" : "Назад до проєктів"}
         </Link>
 
-        <div className="text-xs sm:text-sm font-medium uppercase tracking-wider text-[#00B068] dark:text-[#14C57C] mb-2">
-          {project.role[locale]}
-        </div>
-
-        <h1 className="font-display text-4xl sm:text-6xl uppercase tracking-wide mb-6">
+        <h1 className="font-display text-4xl sm:text-6xl uppercase tracking-wide mb-3">
           {project.title}
         </h1>
+
+        <div className="mb-1.5">
+          <span className="inline-block px-3 py-1 rounded-md text-xs font-medium uppercase tracking-wider bg-[#00B068]/15 text-[#00B068] dark:text-[#14C57C]">
+            {
+              t.projects.types[
+                project.categories.includes("team") ? "team" : "individual"
+              ]
+            }
+          </span>
+        </div>
+
+        <div className="text-xs sm:text-sm font-medium uppercase tracking-wider opacity-80 mb-6">
+          {project.role[locale]}
+        </div>
 
         <div className="flex flex-wrap gap-2 mb-8">
           {project.technologies.map((tech) => (

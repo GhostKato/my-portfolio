@@ -2,21 +2,29 @@ import type { ProjectItem } from "../profile";
 
 export const phonebookProject: ProjectItem = {
   slug: "phonebook",
-  title: "Cloud Phonebook",
+  title: "Phonebook",
   categories: ["fullstack", "individual"],
   role: {
     en: "Full-Stack Developer",
     ua: "Full-Stack розробник",
   },
   technologies: [
+    "JavaScript",
     "React",
     "Redux",
+    "HTML",
+    "CSS",
     "Node.js",
     "Express.js",
     "MongoDB",
+    "REST API",
+    "Git / GitHub",
+    "Postman",
+    "Vercel",
+    "Render",
+    "Cloudinary",
     "OAuth 2.0",
     "JWT",
-    "Cloudinary",
   ],
   shortDescription: {
     en: "Full-stack contact manager with Google OAuth 2.0, JWT auth, Cloudinary avatar storage, and custom Express REST API.",

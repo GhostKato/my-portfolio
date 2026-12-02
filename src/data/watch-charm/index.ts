@@ -8,7 +8,15 @@ export const watchCharmProject: ProjectItem = {
     en: "Front-End Developer",
     ua: "Front-End розробник",
   },
-  technologies: ["React", "JavaScript", "CSS3", "Responsive Design"],
+  technologies: [
+    "JavaScript",
+    "React",
+    "HTML",
+    "CSS",
+    "Git / GitHub",
+    "Figma",
+    "Vercel",
+  ],
   shortDescription: {
     en: "Stylish wristwatch showcase & e-commerce catalog with dynamic filtering, smooth hover animations, and adaptive layout.",
     ua: "Стильний каталог наручних годинників із динамічним контентом, плавними анімаціями та адаптивною версткою.",

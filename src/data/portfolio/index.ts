@@ -8,7 +8,14 @@ export const portfolioProject: ProjectItem = {
     en: "Team Lead & Front-End Developer",
     ua: "Тімлід та Front-End розробник",
   },
-  technologies: ["HTML5", "CSS3", "JavaScript", "Figma", "GitHub Pages"],
+  technologies: [
+    "Teamwork",
+    "JavaScript",
+    "HTML",
+    "CSS",
+    "Git / GitHub",
+    "Figma",
+  ],
   shortDescription: {
     en: "Responsive developer portfolio website with auto day/night theme detection, interactive FAQ accordion, and reviews.",
     ua: "Адаптивний сайт-портфоліо з автовизначенням денної/нічної теми, інтерактивним FAQ та слайдером відгуків.",

@@ -2,19 +2,22 @@ import type { ProjectItem } from "../profile";
 
 export const tasksProject: ProjectItem = {
   slug: "tasks",
-  title: "Tasks Mobile App",
+  title: "Tasks",
   categories: ["frontend", "individual"],
   role: {
     en: "Mobile Developer",
     ua: "Mobile розробник",
   },
   technologies: [
-    "React Native",
     "TypeScript",
-    "Redux Toolkit",
-    "Redux Persist",
+    "React Native",
+    "Redux",
+    "HTML",
+    "CSS",
     "Firebase",
-    "React Navigation",
+    "REST API",
+    "Git / GitHub",
+    "Postman",
   ],
   shortDescription: {
     en: "Cross-platform mobile task manager with customizable home widgets, priority/deadline filters, and Firebase sync.",

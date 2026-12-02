@@ -8,7 +8,14 @@ export const greenHarvestProject: ProjectItem = {
     en: "Team Lead & Front-End Developer",
     ua: "Тімлід та Front-End розробник",
   },
-  technologies: ["HTML5", "CSS3", "JavaScript", "Git"],
+  technologies: [
+    "Teamwork",
+    "JavaScript",
+    "HTML",
+    "CSS",
+    "Git / GitHub",
+    "Figma",
+  ],
   shortDescription: {
     en: "Organic vegetables e-commerce landing page with responsive mobile/tablet navigation drawer and order feedback form.",
     ua: "E-commerce лендінг органічних овочів з адаптивним мобільним/планшетним меню та формою замовлення.",

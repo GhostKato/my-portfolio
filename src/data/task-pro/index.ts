@@ -3,6 +3,7 @@ import type { ProjectItem } from "../profile";
 export const taskProProject: ProjectItem = {
   slug: "task-pro",
   title: "Task Pro",
+  appType: "webapp",
   categories: ["frontend", "team"],
   role: {
     en: "Front-End Developer",

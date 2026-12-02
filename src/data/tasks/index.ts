@@ -3,6 +3,7 @@ import type { ProjectItem } from "../profile";
 export const tasksProject: ProjectItem = {
   slug: "tasks",
   title: "Tasks",
+  appType: "mobileapp",
   categories: ["frontend", "individual"],
   role: {
     en: "Mobile Developer",

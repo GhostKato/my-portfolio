@@ -80,6 +80,7 @@ export const DICT_EN = {
   projects: {
     titleMain: "My",
     titleAccent: "Projects",
+    roleLabel: "Role",
     filters: {
       all: "All Projects",
       fullstack: "Full-Stack",
@@ -91,6 +92,15 @@ export const DICT_EN = {
     types: {
       individual: "Individual Project",
       team: "Team Project",
+    },
+    appTypes: {
+      website: "Website",
+      webapp: "Web App",
+      mobileapp: "Mobile App",
+    },
+    stackBadges: {
+      fullstack: "Full-Stack (Front + Back)",
+      frontend: "Front-End",
     },
     viewCase: "Case Study",
     liveDemo: "Live Demo",
@@ -214,6 +224,7 @@ export const DICT_UA = {
   projects: {
     titleMain: "Мої",
     titleAccent: "Проєкти",
+    roleLabel: "Роль",
     filters: {
       all: "Усі проєкти",
       fullstack: "Full-Stack",
@@ -225,6 +236,15 @@ export const DICT_UA = {
     types: {
       individual: "Індивідуальний проєкт",
       team: "Командний проєкт",
+    },
+    appTypes: {
+      website: "Вебсайт",
+      webapp: "Вебдодаток",
+      mobileapp: "Мобільний додаток",
+    },
+    stackBadges: {
+      fullstack: "Full-Stack (Front + Back)",
+      frontend: "Front-End",
     },
     viewCase: "Детальніше",
     liveDemo: "Live Demo",

@@ -3,6 +3,7 @@ import type { ProjectItem } from "../profile";
 export const travelTrucksProject: ProjectItem = {
   slug: "travel-trucks",
   title: "Travel Trucks",
+  appType: "website",
   categories: ["frontend", "individual"],
   role: {
     en: "Front-End Developer",

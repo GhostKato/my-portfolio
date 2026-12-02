@@ -14,9 +14,12 @@ export type Locale = "en" | "ua";
 export type ProjectCategory =
   "fullstack" | "frontend" | "individual" | "team" | "team-lead";
 
+export type ProjectAppType = "website" | "webapp" | "mobileapp";
+
 export interface ProjectItem {
   slug: string;
   title: string;
+  appType: ProjectAppType;
   categories: ProjectCategory[];
   role: Record<Locale, string>;
   technologies: string[];
@@ -51,9 +54,9 @@ export const PERSONAL_INFO = {
   phoneHref: "tel:+380975878388",
   email: "osadchenko.maksym@icloud.com",
   socials: {
-    github: "https://github.com",
-    linkedin: "https://linkedin.com",
-    telegram: "https://t.me",
+    github: "https://github.com/GhostKato",
+    linkedin: "https://www.linkedin.com/in/maksym-osadchenko",
+    telegram: "https://t.me/ghost_kato",
   },
   cvFiles: {
     fullstack: {

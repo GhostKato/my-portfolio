@@ -47,6 +47,10 @@ function ProjectDetailContent() {
 
   if (!project) return notFound();
 
+  const isFullstack =
+    Boolean(project.backendGithubUrl) ||
+    project.categories.includes("fullstack");
+
   return (
     <div className="min-h-screen flex flex-col">
       <Header onOpenCommand={() => setCommandOpen(true)} />
@@ -55,8 +59,7 @@ function ProjectDetailContent() {
       <main className="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20">
         <Link
           href="/#projects"
-          className="inline-flex items-center gap-2 text-sm opacity-75 hover:text-[#00B068] mb-8"
-        >
+          className="inline-flex items-center gap-2 text-sm opacity-75 hover:text-[#00B068] mb-8">
           <ArrowLeft className="w-4 h-4" />
           {locale === "en" ? "Back to projects" : "Назад до проєктів"}
         </Link>
@@ -65,7 +68,7 @@ function ProjectDetailContent() {
           {project.title}
         </h1>
 
-        <div className="mb-1.5">
+        <div className="flex flex-wrap items-center gap-2 mb-2">
           <span className="inline-block px-3 py-1 rounded-md text-xs font-medium uppercase tracking-wider bg-[#00B068]/15 text-[#00B068] dark:text-[#14C57C]">
             {
               t.projects.types[
@@ -73,18 +76,35 @@ function ProjectDetailContent() {
               ]
             }
           </span>
+
+          <span className="inline-block px-3 py-1 rounded-md text-xs font-medium uppercase tracking-wider bg-black/5 dark:bg-white/10 text-[#292929] dark:text-[#F0F0F0]">
+            {t.projects.appTypes[project.appType]}
+          </span>
+
+          <span
+            className={`inline-block px-3 py-1 rounded-md text-xs font-medium uppercase tracking-wider ${
+              isFullstack
+                ? "bg-amber-500/15 text-amber-700 dark:text-amber-400"
+                : "bg-sky-500/15 text-sky-700 dark:text-sky-400"
+            }`}>
+            {isFullstack
+              ? t.projects.stackBadges.fullstack
+              : t.projects.stackBadges.frontend}
+          </span>
         </div>
 
-        <div className="text-xs sm:text-sm font-medium uppercase tracking-wider opacity-80 mb-6">
-          {project.role[locale]}
+        <div className="text-xs sm:text-sm font-medium uppercase tracking-wider mb-6">
+          <span className="text-[#00B068] dark:text-[#14C57C]">
+            {t.projects.roleLabel}:
+          </span>{" "}
+          <span className="opacity-80">{project.role[locale]}</span>
         </div>
 
         <div className="flex flex-wrap gap-2 mb-8">
           {project.technologies.map((tech) => (
             <span
               key={tech}
-              className="px-3 py-1 rounded-lg text-xs font-medium bg-[#E4E5E6] dark:bg-[#2A2D32]"
-            >
+              className="px-3 py-1 rounded-lg text-xs font-medium bg-[#E4E5E6] dark:bg-[#2A2D32]">
               {tech}
             </span>
           ))}
@@ -95,8 +115,7 @@ function ProjectDetailContent() {
             href={project.githubUrl}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#E4E5E6] dark:bg-[#2A2D32] hover:text-[#00B068] text-sm font-medium transition-colors"
-          >
+            className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#E4E5E6] dark:bg-[#2A2D32] hover:text-[#00B068] text-sm font-medium transition-colors">
             <GithubIcon className="w-4 h-4" />
             {project.backendGithubUrl
               ? locale === "en"
@@ -110,8 +129,7 @@ function ProjectDetailContent() {
               href={project.backendGithubUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#E4E5E6] dark:bg-[#2A2D32] hover:text-[#00B068] text-sm font-medium transition-colors"
-            >
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#E4E5E6] dark:bg-[#2A2D32] hover:text-[#00B068] text-sm font-medium transition-colors">
               <GithubIcon className="w-4 h-4" />
               {locale === "en" ? "Backend GitHub" : "GitHub (Сервер)"}
             </a>
@@ -122,8 +140,7 @@ function ProjectDetailContent() {
               href={project.liveUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#00B068] hover:bg-[#009156] text-white text-sm font-medium transition-colors"
-            >
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#00B068] hover:bg-[#009156] text-white text-sm font-medium transition-colors">
               <ExternalLink className="w-4 h-4" />
               {t.projects.liveDemo}
             </a>
@@ -177,8 +194,7 @@ function ProjectDetailContent() {
                     href={href}
                     target="_blank"
                     rel="noreferrer"
-                    className="text-[#00B068] dark:text-[#14C57C] underline hover:opacity-80"
-                  >
+                    className="text-[#00B068] dark:text-[#14C57C] underline hover:opacity-80">
                     {children}
                   </a>
                 ),
@@ -189,8 +205,7 @@ function ProjectDetailContent() {
                     className="w-full rounded-2xl border border-black/10 dark:border-white/10 shadow-lg my-6"
                   />
                 ),
-              }}
-            >
+              }}>
               {markdown}
             </ReactMarkdown>
           </article>
@@ -236,8 +251,7 @@ export default function ProjectDetailPage() {
         <div className="min-h-screen flex items-center justify-center opacity-60">
           Loading...
         </div>
-      }
-    >
+      }>
       <ProjectDetailContent />
     </Suspense>
   );

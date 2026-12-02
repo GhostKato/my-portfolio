@@ -3,6 +3,7 @@ import type { ProjectItem } from "../profile";
 export const phonebookProject: ProjectItem = {
   slug: "phonebook",
   title: "Phonebook",
+  appType: "webapp",
   categories: ["fullstack", "individual"],
   role: {
     en: "Full-Stack Developer",

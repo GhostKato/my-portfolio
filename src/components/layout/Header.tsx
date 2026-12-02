@@ -34,14 +34,14 @@ export function Header({ onOpenCommand }: HeaderProps) {
 
   return (
     <>
-      <header className="sticky top-0 z-40 w-full backdrop-blur-md bg-[#F0F0F0]/80 dark:bg-[#1E2023]/80 border-b border-black/5 dark:border-white/5">
+      <header className="sticky top-0 z-40 w-full backdrop-blur-md bg-bg-light/80 dark:bg-bg-dark/80 border-b border-black/5 dark:border-white/5">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
           <Link
             href="/"
-            className="font-display text-2xl sm:text-3xl tracking-wider uppercase text-[#292929] dark:text-[#F0F0F0]"
+            className="font-display text-2xl sm:text-3xl tracking-wider uppercase text-ink-light dark:text-ink-dark"
           >
             {PERSONAL_INFO.logo.first}
-            <span className="text-[#00B068] dark:text-[#14C57C]">
+            <span className="text-accent dark:text-accent-bright">
               {PERSONAL_INFO.logo.second}
             </span>
           </Link>
@@ -51,7 +51,7 @@ export function Header({ onOpenCommand }: HeaderProps) {
               <Link
                 key={item.href}
                 href={item.href}
-                className="text-sm font-normal tracking-wide hover:text-[#00B068] dark:hover:text-[#14C57C] transition-colors"
+                className="text-sm font-normal tracking-wide hover:text-accent dark:hover:text-accent-bright transition-colors"
               >
                 {item.label}
               </Link>
@@ -63,9 +63,9 @@ export function Header({ onOpenCommand }: HeaderProps) {
             <button
               onClick={onOpenCommand}
               type="button"
-              className="hidden sm:inline-flex items-center justify-center gap-2 h-9 px-3 rounded-lg text-xs bg-[#E4E5E6] dark:bg-[#2A2D32] text-[#292929]/80 dark:text-[#F0F0F0]/80 hover:text-[#00B068] dark:hover:text-[#14C57C] transition-colors"
+              className="hidden sm:inline-flex items-center justify-center gap-2 h-9 px-3 rounded-lg text-xs bg-surface-light dark:bg-surface-dark text-ink-light/80 dark:text-ink-dark/80 hover:text-accent dark:hover:text-accent-bright transition-colors"
             >
-              <Search className="w-4 h-4 text-[#00B068] dark:text-[#14C57C]" />
+              <Search className="w-4 h-4 text-accent dark:text-accent-bright" />
               <span>{t.nav.cmdHint}</span>
             </button>
 
@@ -73,7 +73,7 @@ export function Header({ onOpenCommand }: HeaderProps) {
             <button
               onClick={() => setLocale(locale === "en" ? "ua" : "en")}
               type="button"
-              className="inline-flex items-center justify-center h-9 w-9 rounded-lg text-xs font-medium uppercase bg-[#E4E5E6] dark:bg-[#2A2D32] hover:text-[#00B068] dark:hover:text-[#14C57C] transition-colors"
+              className="inline-flex items-center justify-center h-9 w-9 rounded-lg text-xs font-medium uppercase bg-surface-light dark:bg-surface-dark hover:text-accent dark:hover:text-accent-bright transition-colors"
             >
               {locale === "en" ? "UA" : "EN"}
             </button>
@@ -84,19 +84,19 @@ export function Header({ onOpenCommand }: HeaderProps) {
                 onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
                 aria-label="Toggle theme"
                 type="button"
-                className="inline-flex items-center justify-center h-9 w-9 rounded-lg bg-[#E4E5E6] dark:bg-[#2A2D32] hover:text-[#00B068] dark:hover:text-[#14C57C] transition-colors"
+                className="inline-flex items-center justify-center h-9 w-9 rounded-lg bg-surface-light dark:bg-surface-dark hover:text-accent dark:hover:text-accent-bright transition-colors"
               >
                 {theme === "dark" ? (
-                  <Sun className="w-4 h-4 text-[#14C57C]" />
+                  <Sun className="w-4 h-4 text-accent-bright" />
                 ) : (
-                  <Moon className="w-4 h-4 text-[#00B068]" />
+                  <Moon className="w-4 h-4 text-accent" />
                 )}
               </button>
             )}
 
             <Link
               href="/#contact"
-              className="hidden md:inline-flex items-center justify-center h-9 px-5 rounded-lg bg-[#00B068] hover:bg-[#009156] text-white text-xs font-medium uppercase tracking-wider transition-colors"
+              className="hidden md:inline-flex items-center justify-center h-9 px-5 rounded-lg bg-accent hover:bg-accent-hover text-white text-xs font-medium uppercase tracking-wider transition-colors"
             >
               {t.nav.order}
             </Link>

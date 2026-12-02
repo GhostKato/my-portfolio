@@ -103,7 +103,7 @@ export function ProjectsSection() {
       <div className="flex flex-col xl:flex-row xl:items-end justify-between gap-4 mb-12">
         <h2 className="font-display text-4xl sm:text-6xl lg:text-7xl uppercase tracking-wide shrink-0">
           {t.projects.titleMain}{" "}
-          <span className="text-[#00B068] dark:text-[#14C57C]">
+          <span className="text-accent dark:text-accent-bright">
             {t.projects.titleAccent}
           </span>
         </h2>
@@ -134,7 +134,7 @@ export function ProjectsSection() {
             type="button"
             onClick={resetFilters}
             disabled={!hasActiveFilters}
-            className="inline-flex items-center justify-center gap-1.5 h-10 px-3.5 rounded-xl text-xs font-medium leading-none whitespace-nowrap shrink-0 border border-transparent bg-[#E4E5E6] dark:bg-[#2A2D32] transition-colors enabled:hover:border-[#00B068]/60 enabled:hover:text-[#00B068] enabled:dark:hover:text-[#14C57C] disabled:opacity-40 disabled:cursor-not-allowed"
+            className="inline-flex items-center justify-center gap-1.5 h-10 px-3.5 rounded-xl text-xs font-medium leading-none whitespace-nowrap shrink-0 border border-transparent bg-surface-light dark:bg-surface-dark transition-colors enabled:hover:border-accent/60 enabled:hover:text-accent enabled:dark:hover:text-accent-bright disabled:opacity-40 disabled:cursor-not-allowed"
           >
             <RotateCcw className="w-3.5 h-3.5 shrink-0" />
             <span>{t.projects.filters.reset}</span>
@@ -149,7 +149,7 @@ export function ProjectsSection() {
           ))}
         </div>
       ) : (
-        <div className="p-12 rounded-2xl bg-[#E4E5E6]/50 dark:bg-[#2A2D32]/50 border border-black/5 dark:border-white/5 text-center space-y-4">
+        <div className="p-12 rounded-2xl bg-surface-light/50 dark:bg-surface-dark/50 border border-black/5 dark:border-white/5 text-center space-y-4">
           <p className="text-base sm:text-lg opacity-75">
             {locale === "en"
               ? "No projects match the selected filters."
@@ -158,7 +158,7 @@ export function ProjectsSection() {
           <button
             type="button"
             onClick={resetFilters}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#00B068] text-white text-sm font-medium hover:bg-[#009156] transition-colors"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-accent text-white text-sm font-medium hover:bg-accent-hover transition-colors"
           >
             <RotateCcw className="w-4 h-4" />
             <span>{t.projects.filters.reset}</span>

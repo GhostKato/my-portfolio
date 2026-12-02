@@ -16,11 +16,11 @@ export function ProjectCard({ project }: ProjectCardProps) {
   const { locale, t } = useLocale();
 
   return (
-    <article className="group rounded-2xl bg-[#E4E5E6]/70 dark:bg-[#2A2D32]/70 border border-black/5 dark:border-white/5 hover:border-[#00B068]/50 transition-all overflow-hidden flex flex-col justify-between p-6">
+    <article className="group rounded-2xl bg-surface-light/70 dark:bg-surface-dark/70 border border-black/5 dark:border-white/5 hover:border-accent/50 transition-all overflow-hidden flex flex-col justify-between p-6">
       <div>
         <Link
           href={`/projects/${project.slug}`}
-          className="relative h-52 sm:h-60 rounded-xl bg-gradient-to-br from-[#00B068]/20 to-[#1E2023] mb-6 overflow-hidden flex items-center justify-center"
+          className="relative h-52 sm:h-60 rounded-xl bg-gradient-to-br from-accent/20 to-bg-dark mb-6 overflow-hidden flex items-center justify-center"
         >
           <img
             src={project.image}
@@ -37,7 +37,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
 
         <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 mb-2">
           <Link href={`/projects/${project.slug}`}>
-            <h3 className="text-2xl font-medium uppercase group-hover:text-[#00B068] dark:group-hover:text-[#14C57C] transition-colors">
+            <h3 className="text-2xl font-medium uppercase group-hover:text-accent dark:group-hover:text-accent-bright transition-colors">
               {project.title}
             </h3>
           </Link>
@@ -46,7 +46,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
         </div>
 
         <div className="text-xs font-medium uppercase tracking-wider mb-4">
-          <span className="text-[#00B068] dark:text-[#14C57C]">
+          <span className="text-accent dark:text-accent-bright">
             {t.projects.roleLabel}:
           </span>{" "}
           <span className="opacity-80">{project.role[locale]}</span>
@@ -60,7 +60,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
           {project.technologies.map((tech) => (
             <span
               key={tech}
-              className="px-2.5 py-1 rounded-md text-xs bg-[#F0F0F0] dark:bg-[#1E2023] opacity-85"
+              className="px-2.5 py-1 rounded-md text-xs bg-bg-light dark:bg-bg-dark opacity-85"
             >
               {tech}
             </span>
@@ -71,7 +71,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
       <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-black/10 dark:border-white/10">
         <Link
           href={`/projects/${project.slug}`}
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-[#00B068] dark:text-[#14C57C] hover:underline"
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-accent dark:text-accent-bright hover:underline"
         >
           {t.projects.viewCase}
           <ArrowUpRight className="w-4 h-4" />

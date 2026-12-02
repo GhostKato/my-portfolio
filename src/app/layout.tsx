@@ -17,9 +17,9 @@ const anton = Anton({
 });
 
 export const metadata: Metadata = {
-  title: "Maksym Osadchenko | Fullstack & Front-End Developer",
+  title: "Maksym Osadchenko | Portfolio",
   description:
-    "Portfolio of Maksym Osadchenko — Junior Full-Stack & Front-End Developer specializing in Next.js, React, Vue.js, TypeScript, and Node.js.",
+    "Portfolio of Maksym Osadchenko — Junior Full-Stack & Front-End Developer specializing in TypeScript, React, Next.js, Vue.js, Nuxt.js, React Native, Node.js",
 };
 
 export default function RootLayout({
@@ -30,7 +30,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning className="scroll-smooth">
       <body
-        className={`${poppins.variable} ${anton.variable} font-sans bg-[#F0F0F0] text-[#292929] dark:bg-[#1E2023] dark:text-[#F0F0F0] transition-colors duration-300 antialiased selection:bg-[#00B068] selection:text-white`}
+        className={`${poppins.variable} ${anton.variable} font-sans bg-bg-light text-ink-light dark:bg-bg-dark dark:text-ink-dark transition-colors duration-300 antialiased selection:bg-accent selection:text-white`}
       >
         <Providers>
           {children}

@@ -19,12 +19,12 @@ export function MarkdownViewer({
         remarkPlugins={[remarkGfm]}
         components={{
           h1: ({ children }) => (
-            <h2 className="font-display text-3xl sm:text-4xl uppercase tracking-wide mt-10 mb-4 text-[#00B068] dark:text-[#14C57C]">
+            <h2 className="font-display text-3xl sm:text-4xl uppercase tracking-wide mt-10 mb-4 text-accent dark:text-accent-bright">
               {children}
             </h2>
           ),
           h2: ({ children }) => (
-            <h3 className="text-xl sm:text-2xl font-medium uppercase mt-8 mb-3 text-[#00B068] dark:text-[#14C57C]">
+            <h3 className="text-xl sm:text-2xl font-medium uppercase mt-8 mb-3 text-accent dark:text-accent-bright">
               {children}
             </h3>
           ),
@@ -46,12 +46,12 @@ export function MarkdownViewer({
           ),
           li: ({ children }) => <li className="pl-1">{children}</li>,
           code: ({ children }) => (
-            <code className="px-1.5 py-0.5 rounded bg-[#E4E5E6] dark:bg-[#2A2D32] font-mono text-xs sm:text-sm text-[#00B068] dark:text-[#14C57C]">
+            <code className="px-1.5 py-0.5 rounded bg-surface-light dark:bg-surface-dark font-mono text-xs sm:text-sm text-accent dark:text-accent-bright">
               {children}
             </code>
           ),
           pre: ({ children }) => (
-            <pre className="p-4 rounded-xl bg-[#E4E5E6] dark:bg-[#2A2D32] overflow-x-auto text-xs sm:text-sm font-mono my-4">
+            <pre className="p-4 rounded-xl bg-surface-light dark:bg-surface-dark overflow-x-auto text-xs sm:text-sm font-mono my-4">
               {children}
             </pre>
           ),
@@ -60,7 +60,7 @@ export function MarkdownViewer({
               href={href}
               target="_blank"
               rel="noreferrer"
-              className="text-[#00B068] dark:text-[#14C57C] underline hover:opacity-80"
+              className="text-accent dark:text-accent-bright underline hover:opacity-80"
             >
               {children}
             </a>

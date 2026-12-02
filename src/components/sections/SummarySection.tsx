@@ -31,13 +31,13 @@ export function SummarySection() {
     >
       <h2 className="font-display text-4xl sm:text-6xl lg:text-7xl uppercase tracking-wide mb-12">
         {t.about.titleMain}{" "}
-        <span className="text-[#00B068] dark:text-[#14C57C]">
+        <span className="text-accent dark:text-accent-bright">
           {t.about.titleAccent}
         </span>
       </h2>
 
-      <div className="p-6 sm:p-10 rounded-2xl bg-[#E4E5E6]/70 dark:bg-[#2A2D32]/70 border border-black/5 dark:border-white/5">
-        <h3 className="text-xl sm:text-2xl font-medium uppercase mb-5 text-[#00B068] dark:text-[#14C57C]">
+      <div className="p-6 sm:p-10 rounded-2xl bg-surface-light/70 dark:bg-surface-dark/70 border border-black/5 dark:border-white/5">
+        <h3 className="text-xl sm:text-2xl font-medium uppercase mb-5 text-accent dark:text-accent-bright">
           {t.about.bioTitle}
         </h3>
 
@@ -48,10 +48,10 @@ export function SummarySection() {
 
         <div className="mt-8 pt-6 border-t border-black/10 dark:border-white/10 flex flex-wrap items-center justify-between gap-4 text-sm">
           <span className="inline-flex items-center gap-2 opacity-80">
-            <MapPin className="w-4 h-4 text-[#00B068]" />
+            <MapPin className="w-4 h-4 text-accent" />
             {PERSONAL_INFO.location[locale]}
           </span>
-          <span className="inline-flex items-center gap-2 font-mono text-[#00B068] dark:text-[#14C57C]">
+          <span className="inline-flex items-center gap-2 font-mono text-accent dark:text-accent-bright">
             <Clock className="w-4 h-4" />
             {t.about.localTimeLabel}: {time || "12:00:00"}
           </span>

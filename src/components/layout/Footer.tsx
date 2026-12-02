@@ -18,10 +18,10 @@ export function Footer() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
         <Link
           href="/"
-          className="font-display text-2xl tracking-wider uppercase text-[#292929] dark:text-[#F0F0F0]"
+          className="font-display text-2xl tracking-wider uppercase text-ink-light dark:text-ink-dark"
         >
           {PERSONAL_INFO.logo.first}
-          <span className="text-[#00B068] dark:text-[#14C57C]">
+          <span className="text-accent dark:text-accent-bright">
             {PERSONAL_INFO.logo.second}
           </span>
         </Link>
@@ -31,7 +31,7 @@ export function Footer() {
             href={PERSONAL_INFO.socials.github}
             target="_blank"
             rel="noreferrer"
-            className="hover:text-[#00B068]"
+            className="hover:text-accent"
           >
             GitHub
           </a>
@@ -39,7 +39,7 @@ export function Footer() {
             href={PERSONAL_INFO.socials.linkedin}
             target="_blank"
             rel="noreferrer"
-            className="hover:text-[#00B068]"
+            className="hover:text-accent"
           >
             LinkedIn
           </a>
@@ -47,7 +47,7 @@ export function Footer() {
             href={PERSONAL_INFO.socials.telegram}
             target="_blank"
             rel="noreferrer"
-            className="hover:text-[#00B068]"
+            className="hover:text-accent"
           >
             Telegram
           </a>

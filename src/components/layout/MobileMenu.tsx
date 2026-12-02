@@ -24,15 +24,15 @@ export function MobileMenu({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex flex-col justify-between bg-[#F0F0F0] dark:bg-[#1E2023] p-6 lg:hidden">
+    <div className="fixed inset-0 z-50 flex flex-col justify-between bg-bg-light dark:bg-bg-dark p-6 lg:hidden">
       <div className="flex items-center justify-between">
         <Link
           href="/"
           onClick={onClose}
-          className="font-display text-2xl tracking-wider uppercase text-[#292929] dark:text-[#F0F0F0]"
+          className="font-display text-2xl tracking-wider uppercase text-ink-light dark:text-ink-dark"
         >
           {PERSONAL_INFO.logo.first}
-          <span className="text-[#00B068] dark:text-[#14C57C]">
+          <span className="text-accent dark:text-accent-bright">
             {PERSONAL_INFO.logo.second}
           </span>
         </Link>
@@ -47,7 +47,7 @@ export function MobileMenu({
             key={item.href}
             href={item.href}
             onClick={onClose}
-            className="text-xl font-normal hover:text-[#00B068] transition-colors"
+            className="text-xl font-normal hover:text-accent transition-colors"
           >
             {item.label}
           </Link>
@@ -58,22 +58,22 @@ export function MobileMenu({
             onClose();
             onOpenCommand();
           }}
-          className="flex items-center gap-2 px-4 py-2 rounded-lg bg-[#E4E5E6] dark:bg-[#2A2D32] text-sm"
+          className="flex items-center gap-2 px-4 py-2 rounded-lg bg-surface-light dark:bg-surface-dark text-sm"
         >
-          <Search className="w-4 h-4 text-[#00B068]" />
+          <Search className="w-4 h-4 text-accent" />
           <span>{t.nav.cmdHint}</span>
         </button>
 
         <Link
           href="/#contact"
           onClick={onClose}
-          className="w-full max-w-xs text-center py-3 rounded-lg bg-[#00B068] hover:bg-[#009156] text-white font-medium uppercase tracking-wider"
+          className="w-full max-w-xs text-center py-3 rounded-lg bg-accent hover:bg-accent-hover text-white font-medium uppercase tracking-wider"
         >
           {t.nav.order}
         </Link>
       </nav>
 
-      <div className="flex justify-center gap-6 text-sm text-[#292929]/70 dark:text-[#F0F0F0]/70 border-t border-black/10 dark:border-white/10 pt-6">
+      <div className="flex justify-center gap-6 text-sm text-ink-light/70 dark:text-ink-dark/70 border-t border-black/10 dark:border-white/10 pt-6">
         <a href={PERSONAL_INFO.socials.github} target="_blank" rel="noreferrer">
           GitHub
         </a>

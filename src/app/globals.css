@@ -5,18 +5,41 @@
 @theme {
   --font-sans: var(--font-poppins), sans-serif;
   --font-display: var(--font-impact), Impact, sans-serif;
+
+  /* Основные фоны и поверхности */
+  --color-bg-light: #e8e8e9;
+  --color-bg-dark: #1e2023;
+  --color-surface-light: #f0f0f0;
+  --color-surface-dark: #2a2d32;
+
+  /* Основной текст */
+  --color-ink-light: #292929;
+  --color-ink-dark: #e8e8e9;
+
+  /* Акцентные цвета */
   --color-accent: #00b068;
   --color-accent-bright: #14c57c;
   --color-accent-hover: #009156;
-  --color-surface-light: #e4e5e6;
-  --color-surface-dark: #2a2d32;
+  --color-accent-active-text: #008f54;
+
+  /* Полосы бегущей строки */
+  --color-marquee-light: #bcdfd1;
+  --color-marquee-dark: #214136;
 }
 
 .bg-tech-grid {
   background-size: 40px 40px;
   background-image:
-    linear-gradient(to right, rgba(0, 176, 104, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(0, 176, 104, 0.06) 1px, transparent 1px);
+    linear-gradient(
+      to right,
+      color-mix(in srgb, var(--color-accent) 6%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--color-accent) 6%, transparent) 1px,
+      transparent 1px
+    );
 }
 
 @keyframes marquee {

@@ -49,7 +49,7 @@ function ProjectDetailContent() {
       <main className="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20">
         <Link
           href="/#projects"
-          className="inline-flex items-center gap-2 text-sm opacity-75 hover:text-[#00B068] mb-8"
+          className="inline-flex items-center gap-2 text-sm opacity-75 hover:text-accent mb-8"
         >
           <ArrowLeft className="w-4 h-4" />
           {locale === "en" ? "Back to projects" : "Назад до проєктів"}
@@ -64,7 +64,7 @@ function ProjectDetailContent() {
         </div>
 
         <div className="text-xs sm:text-sm font-medium uppercase tracking-wider mb-6">
-          <span className="text-[#00B068] dark:text-[#14C57C]">
+          <span className="text-accent dark:text-accent-bright">
             {t.projects.roleLabel}:
           </span>{" "}
           <span className="opacity-80">{project.role[locale]}</span>
@@ -74,7 +74,7 @@ function ProjectDetailContent() {
           {project.technologies.map((tech) => (
             <span
               key={tech}
-              className="px-3 py-1 rounded-lg text-xs font-medium bg-[#E4E5E6] dark:bg-[#2A2D32]"
+              className="px-3 py-1 rounded-lg text-xs font-medium bg-surface-light dark:bg-surface-dark"
             >
               {tech}
             </span>
@@ -107,7 +107,7 @@ function ProjectDetailContent() {
               <ul className="space-y-3">
                 {project.highlights[locale].map((item) => (
                   <li key={item} className="flex items-start gap-3 font-light">
-                    <CheckCircle2 className="w-5 h-5 text-[#00B068] shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-5 h-5 text-accent shrink-0 mt-0.5" />
                     <span>{item}</span>
                   </li>
                 ))}

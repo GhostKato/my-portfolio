@@ -20,8 +20,8 @@ export function ProjectLinks({ project, size = "sm" }: ProjectLinksProps) {
     : "inline-flex items-center justify-center gap-2 h-11 px-5 rounded-xl text-sm font-medium leading-none";
   const iconClass = isSmall ? "w-3.5 h-3.5 shrink-0" : "w-4 h-4 shrink-0";
   const repoBgClass = isSmall
-    ? "bg-[#F0F0F0] dark:bg-[#1E2023] hover:text-[#00B068] transition-colors"
-    : "bg-[#E4E5E6] dark:bg-[#2A2D32] hover:text-[#00B068] transition-colors";
+    ? "bg-bg-light dark:bg-bg-dark hover:text-accent transition-colors"
+    : "bg-surface-light dark:bg-surface-dark hover:text-accent transition-colors";
 
   const frontendLabel = project.backendGithubUrl
     ? isSmall
@@ -68,7 +68,7 @@ export function ProjectLinks({ project, size = "sm" }: ProjectLinksProps) {
           href={project.liveUrl}
           target="_blank"
           rel="noreferrer"
-          className={`${btnClass} bg-[#00B068] text-white hover:bg-[#009156] transition-colors`}
+          className={`${btnClass} bg-accent text-white hover:bg-accent-hover transition-colors`}
         >
           <ExternalLink className={iconClass} />
           <span>{t.projects.liveDemo}</span>

@@ -20,8 +20,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
       <div>
         <Link
           href={`/projects/${project.slug}`}
-          className="relative h-52 sm:h-60 rounded-xl bg-gradient-to-br from-accent/20 to-bg-dark mb-6 overflow-hidden flex items-center justify-center"
-        >
+          className="relative h-52 sm:h-60 rounded-xl bg-gradient-to-br from-accent/20 to-bg-dark mb-6 overflow-hidden flex items-center justify-center">
           <img
             src={project.image}
             alt={project.title}
@@ -60,24 +59,24 @@ export function ProjectCard({ project }: ProjectCardProps) {
           {project.technologies.map((tech) => (
             <span
               key={tech}
-              className="px-2.5 py-1 rounded-md text-xs bg-bg-light dark:bg-bg-dark opacity-85"
-            >
+              className="px-2.5 py-1 rounded-md text-xs bg-bg-light dark:bg-bg-dark opacity-85">
               {tech}
             </span>
           ))}
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-black/10 dark:border-white/10">
-        <Link
-          href={`/projects/${project.slug}`}
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-accent dark:text-accent-bright hover:underline"
-        >
-          {t.projects.viewCase}
-          <ArrowUpRight className="w-4 h-4" />
-        </Link>
+      <div className="@container pt-4 border-t border-black/10 dark:border-white/10">
+        <div className="flex flex-col items-center @[435px]:flex-row @[435px]:justify-between gap-3">
+          <Link
+            href={`/projects/${project.slug}`}
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-accent dark:text-accent-bright hover:underline shrink-0">
+            {t.projects.viewCase}
+            <ArrowUpRight className="w-4 h-4" />
+          </Link>
 
-        <ProjectLinks project={project} size="sm" />
+          <ProjectLinks project={project} size="sm" />
+        </div>
       </div>
     </article>
   );

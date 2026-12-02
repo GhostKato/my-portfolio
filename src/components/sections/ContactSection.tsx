@@ -49,8 +49,7 @@ export function ContactSection() {
   return (
     <section
       id="contact"
-      className="py-20 sm:py-28 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
-    >
+      className="py-20 sm:py-28 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <h2 className="font-display text-4xl sm:text-6xl lg:text-7xl uppercase tracking-wide mb-12">
         {t.contact.titleMain}{" "}
         <span className="text-accent dark:text-accent-bright">
@@ -60,8 +59,7 @@ export function ContactSection() {
 
       <form
         onSubmit={handleSubmit}
-        className="grid grid-cols-1 lg:grid-cols-2 gap-x-12 gap-y-5"
-      >
+        className="grid grid-cols-1 lg:grid-cols-2 gap-x-12 gap-y-5">
         {/* Левая колонка — растягивается строго по высоте блока с полями ввода */}
         <div className="flex flex-col justify-between gap-6">
           <p className="text-lg font-light leading-relaxed opacity-85">
@@ -71,8 +69,7 @@ export function ContactSection() {
           <div className="space-y-4">
             <a
               href={PERSONAL_INFO.phoneHref}
-              className="flex items-center gap-4 p-4 rounded-xl bg-surface-light/70 dark:bg-surface-dark/70 border border-black/5 dark:border-white/5 hover:text-accent transition-colors"
-            >
+              className="flex items-center gap-4 p-4 rounded-xl bg-surface-light/70 dark:bg-surface-dark/70 border border-black/5 dark:border-white/5 hover:text-accent transition-colors">
               <Phone className="w-5 h-5 text-accent" />
               <span>{PERSONAL_INFO.phone}</span>
             </a>
@@ -80,16 +77,14 @@ export function ContactSection() {
             <div className="flex items-center justify-between gap-4 p-4 rounded-xl bg-surface-light/70 dark:bg-surface-dark/70 border border-black/5 dark:border-white/5">
               <a
                 href={`mailto:${PERSONAL_INFO.email}`}
-                className="flex items-center gap-4 hover:text-accent transition-colors truncate"
-              >
+                className="flex items-center gap-4 hover:text-accent transition-colors truncate">
                 <Mail className="w-5 h-5 text-accent shrink-0" />
                 <span className="truncate">{PERSONAL_INFO.email}</span>
               </a>
               <button
                 onClick={handleCopyEmail}
                 type="button"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs bg-bg-light dark:bg-bg-dark hover:text-accent shrink-0"
-              >
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs bg-bg-light dark:bg-bg-dark hover:text-accent shrink-0">
                 {copied ? (
                   <Check className="w-3.5 h-3.5 text-accent" />
                 ) : (
@@ -118,8 +113,7 @@ export function ContactSection() {
                   key={tpl.label}
                   type="button"
                   onClick={() => setMessage(tpl.text)}
-                  className="px-3 py-1.5 rounded-lg text-xs bg-surface-light/70 dark:bg-surface-dark/70 hover:border-accent border border-black/5 dark:border-white/5 transition-all"
-                >
+                  className="px-3 py-1.5 rounded-lg text-xs bg-surface-light/70 dark:bg-surface-dark/70 hover:border-accent border border-black/5 dark:border-white/5 transition-all">
                   + {tpl.label}
                 </button>
               ))}
@@ -153,13 +147,12 @@ export function ContactSection() {
           />
         </div>
 
-        {/* Кнопка отправки — отдельным рядом под правой колонкой */}
-        <div className="lg:col-start-2">
+        {/* Кнопка отправки — всегда по центру под полями ввода */}
+        <div className="lg:col-start-2 flex justify-center">
           <button
             type="submit"
             disabled={loading}
-            className="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-accent hover:bg-accent-hover disabled:opacity-50 text-white font-medium uppercase text-sm tracking-wider transition-colors"
-          >
+            className="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-accent hover:bg-accent-hover disabled:opacity-50 text-white font-medium uppercase text-sm tracking-wider transition-colors">
             <Send className="w-4 h-4" />
             {loading ? t.contact.form.sending : t.contact.form.submit}
           </button>

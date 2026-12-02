@@ -7,7 +7,7 @@ import { ArrowDownRight, FileDown, Send } from "lucide-react";
 import { PERSONAL_INFO } from "@/data/profile";
 import { useLocale } from "@/components/providers/Providers";
 import { GithubIcon, LinkedinIcon } from "@/components/ui/BrandIcons";
-import { RunningSkills } from "@/components/sections/RunningSkills";
+import { RunningSkills } from "@/components/ui/RunningSkills";
 
 export function HeroSection() {
   const { locale, t } = useLocale();

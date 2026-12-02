@@ -99,8 +99,9 @@ export const DICT_EN = {
       mobileapp: "Mobile App",
     },
     stackBadges: {
-      fullstack: "Full-Stack (Front + Back)",
-      frontend: "Front-End",
+      fullstack: "Front + Back",
+      frontend: "Front",
+      backend: "Back",
     },
     viewCase: "Case Study",
     liveDemo: "Live Demo",
@@ -243,8 +244,9 @@ export const DICT_UA = {
       mobileapp: "Мобільний додаток",
     },
     stackBadges: {
-      fullstack: "Full-Stack (Front + Back)",
-      frontend: "Front-End",
+      fullstack: "Front + Back",
+      frontend: "Front",
+      backend: "Back",
     },
     viewCase: "Детальніше",
     liveDemo: "Live Demo",

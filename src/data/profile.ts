@@ -12,7 +12,7 @@ import { greenHarvestProject } from "./green-harvest";
 export type Locale = "en" | "ua";
 
 export type ProjectCategory =
-  "fullstack" | "frontend" | "individual" | "team" | "team-lead";
+  "fullstack" | "frontend" | "backend" | "individual" | "team" | "team-lead";
 
 export type ProjectAppType = "website" | "webapp" | "mobileapp";
 

@@ -51,7 +51,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
           <span className="opacity-80">{project.role[locale]}</span>
         </div>
 
-        <p className="text-sm font-light opacity-80 leading-relaxed mb-5">
+        <p className="text-sm font-normal opacity-80 leading-relaxed mb-5">
           {project.shortDescription[locale]}
         </p>
 

@@ -27,8 +27,7 @@ export function SummarySection() {
   return (
     <section
       id="about"
-      className="py-20 sm:py-28 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
-    >
+      className="py-20 sm:py-28 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <h2 className="font-display text-4xl sm:text-6xl lg:text-7xl uppercase tracking-wide mb-12">
         {t.about.titleMain}{" "}
         <span className="text-accent dark:text-accent-bright">
@@ -41,7 +40,7 @@ export function SummarySection() {
           {t.about.bioTitle}
         </h3>
 
-        <div className="space-y-4 font-light text-base sm:text-lg leading-relaxed opacity-90 max-w-4xl">
+        <div className="space-y-4 font-normal text-base sm:text-lg leading-relaxed opacity-90 max-w-4xl">
           <p>{t.about.bioP1}</p>
           <p>{t.about.bioP2}</p>
         </div>

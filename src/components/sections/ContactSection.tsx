@@ -62,7 +62,7 @@ export function ContactSection() {
         className="grid grid-cols-1 lg:grid-cols-2 gap-x-12 gap-y-5">
         {/* Левая колонка — растягивается строго по высоте блока с полями ввода */}
         <div className="flex flex-col justify-between gap-6">
-          <p className="text-lg font-light leading-relaxed opacity-85">
+          <p className="text-lg font-normal leading-relaxed opacity-85">
             {t.contact.subtitle}
           </p>
 

@@ -28,7 +28,7 @@ export const DICT_EN = {
     titleAccent: "Me",
     bioTitle: "Engineering DNA & Web Craft",
     bioP1:
-      "I'm Maksym Osadchenko, a Full-Stack & Front-End developer with 18 months of practical experience building end-to-end web applications using TypeScript, React, Next.js, Vue.js, and Node.js.",
+      "I'm Maksym Osadchenko, a Full-Stack & Front-End developer with 18 months of practical experience building end-to-end web applications using TypeScript, React, Next.js, Vue.js, Nuxt.js, and Node.js.",
     bioP2:
       "Before web development, I spent 5+ years working as a Network Technician and Radio Engineer. That technical background gives me a deep understanding of how networks, protocols, and WebSockets work under the hood — helping me write cleaner, faster, and more resilient code.",
     educationTitle: "Education",

@@ -14,7 +14,7 @@ export function MarkdownViewer({
   fallbackAlt = "Project preview",
 }: MarkdownViewerProps) {
   return (
-    <article className="space-y-4 font-light leading-relaxed">
+    <article className="space-y-4 font-normal leading-relaxed">
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
         components={{
@@ -60,8 +60,7 @@ export function MarkdownViewer({
               href={href}
               target="_blank"
               rel="noreferrer"
-              className="text-accent dark:text-accent-bright underline hover:opacity-80"
-            >
+              className="text-accent dark:text-accent-bright underline hover:opacity-80">
               {children}
             </a>
           ),
@@ -72,8 +71,7 @@ export function MarkdownViewer({
               className="w-full rounded-2xl border border-black/10 dark:border-white/10 shadow-lg my-6"
             />
           ),
-        }}
-      >
+        }}>
         {content}
       </ReactMarkdown>
     </article>

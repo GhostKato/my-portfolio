@@ -60,3 +60,9 @@
 .animate-marquee:hover {
   animation-play-state: paused;
 }
+
+@layer base {
+  body {
+    font-weight: 500;
+  }
+}

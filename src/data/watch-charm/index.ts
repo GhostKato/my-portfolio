@@ -3,8 +3,11 @@ import type { ProjectItem } from "../profile";
 export const watchCharmProject: ProjectItem = {
   slug: "watch-charm",
   title: "Watch Charm",
-  appType: "website",
-  categories: ["frontend", "individual"],
+  projectType: "website",
+  stackType: "frontend",
+  collaborationType: "individual",
+  roleType: "frontend",
+  isTeamLead: false,
   role: {
     en: "Front-End Developer",
     ua: "Front-End розробник",

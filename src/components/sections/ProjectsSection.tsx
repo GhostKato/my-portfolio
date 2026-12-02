@@ -1,65 +1,170 @@
 "use client";
 
 import React, { useState } from "react";
-import { ALL_PROJECTS, type ProjectCategory } from "@/data/profile";
+import { RotateCcw } from "lucide-react";
+import {
+  ALL_PROJECTS,
+  type ProjectCollaborationType,
+  type ProjectRoleType,
+  type ProjectStackType,
+} from "@/data/profile";
 import { useLocale } from "@/components/providers/Providers";
 import { ProjectCard } from "@/components/ui/ProjectCard";
+import { FilterSelect, type FilterOption } from "@/components/ui/FilterSelect";
 
-type FilterType = "all" | ProjectCategory;
+type ProjectStackFilter = "all" | ProjectStackType;
+type CollaborationFilter = "all" | ProjectCollaborationType;
+type MyRoleFilter = "all" | ProjectRoleType | "team-lead";
 
 export function ProjectsSection() {
-  const { t } = useLocale();
-  const [filter, setFilter] = useState<FilterType>("all");
+  const { locale, t } = useLocale();
+  const [stackFilter, setStackFilter] = useState<ProjectStackFilter>("all");
+  const [collaborationFilter, setCollaborationFilter] =
+    useState<CollaborationFilter>("all");
+  const [roleFilter, setRoleFilter] = useState<MyRoleFilter>("all");
 
-  const filtered =
-    filter === "all"
-      ? ALL_PROJECTS
-      : ALL_PROJECTS.filter((p) => p.categories.includes(filter));
+  const hasBackendProjects = ALL_PROJECTS.some(
+    (p) => p.stackType === "backend",
+  );
+  const hasBackendRole = ALL_PROJECTS.some((p) => p.roleType === "backend");
 
-  const filterButtons: { key: FilterType; label: string }[] = [
-    { key: "all", label: t.projects.filters.all },
-    { key: "fullstack", label: t.projects.filters.fullstack },
-    { key: "frontend", label: t.projects.filters.frontend },
-    { key: "individual", label: t.projects.filters.individual },
-    { key: "team", label: t.projects.filters.team },
-    { key: "team-lead", label: t.projects.filters["team-lead"] },
+  const stackOptions: FilterOption<ProjectStackFilter>[] = [
+    { value: "all", label: t.projects.filters.all },
+    { value: "fullstack", label: t.projects.filters.fullstack },
+    { value: "frontend", label: t.projects.filters.frontend },
+    ...(hasBackendProjects
+      ? [{ value: "backend" as const, label: t.projects.filters.backend }]
+      : []),
   ];
+
+  const collaborationOptions: FilterOption<CollaborationFilter>[] = [
+    { value: "all", label: t.projects.filters.all },
+    { value: "individual", label: t.projects.filters.individual },
+    { value: "team", label: t.projects.filters.team },
+  ];
+
+  const roleOptions: FilterOption<MyRoleFilter>[] = [
+    { value: "all", label: t.projects.filters.all },
+    { value: "fullstack", label: t.projects.filters.fullstackDev },
+    { value: "frontend", label: t.projects.filters.frontendDev },
+    ...(hasBackendRole
+      ? [{ value: "backend" as const, label: t.projects.filters.backendDev }]
+      : []),
+    { value: "team-lead", label: t.projects.filters.teamLead },
+  ];
+
+  const handleCollaborationChange = (val: CollaborationFilter) => {
+    setCollaborationFilter(val);
+    if (val === "individual" && roleFilter === "team-lead") {
+      setRoleFilter("all");
+    }
+  };
+
+  const handleRoleChange = (val: MyRoleFilter) => {
+    setRoleFilter(val);
+    if (val === "team-lead") {
+      setCollaborationFilter("team");
+    }
+  };
+
+  const filtered = ALL_PROJECTS.filter((project) => {
+    const matchStack =
+      stackFilter === "all" || project.stackType === stackFilter;
+
+    const matchCollaboration =
+      collaborationFilter === "all" ||
+      project.collaborationType === collaborationFilter;
+
+    const matchRole =
+      roleFilter === "all" ||
+      (roleFilter === "team-lead"
+        ? Boolean(project.isTeamLead)
+        : project.roleType === roleFilter);
+
+    return matchStack && matchCollaboration && matchRole;
+  });
+
+  const hasActiveFilters =
+    stackFilter !== "all" ||
+    collaborationFilter !== "all" ||
+    roleFilter !== "all";
+
+  const resetFilters = () => {
+    setStackFilter("all");
+    setCollaborationFilter("all");
+    setRoleFilter("all");
+  };
 
   return (
     <section
       id="projects"
       className="py-20 sm:py-28 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
     >
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-        <h2 className="font-display text-4xl sm:text-6xl lg:text-7xl uppercase tracking-wide">
+      <div className="flex flex-col xl:flex-row xl:items-end justify-between gap-4 mb-12">
+        <h2 className="font-display text-4xl sm:text-6xl lg:text-7xl uppercase tracking-wide shrink-0">
           {t.projects.titleMain}{" "}
           <span className="text-[#00B068] dark:text-[#14C57C]">
             {t.projects.titleAccent}
           </span>
         </h2>
 
-        <div className="flex flex-wrap gap-2">
-          {filterButtons.map((btn) => (
-            <button
-              key={btn.key}
-              onClick={() => setFilter(btn.key)}
-              className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all ${
-                filter === btn.key
-                  ? "bg-[#00B068] text-white"
-                  : "bg-[#E4E5E6] dark:bg-[#2A2D32] hover:border-[#00B068] border border-transparent"
-              }`}
-            >
-              {btn.label}
-            </button>
-          ))}
+        <div className="flex flex-wrap xl:flex-nowrap items-center gap-2">
+          <FilterSelect
+            prefix={t.projects.filters.stackLabel}
+            value={stackFilter}
+            onChange={setStackFilter}
+            options={stackOptions}
+          />
+
+          <FilterSelect
+            prefix={t.projects.filters.formatLabel}
+            value={collaborationFilter}
+            onChange={handleCollaborationChange}
+            options={collaborationOptions}
+          />
+
+          <FilterSelect
+            prefix={t.projects.filters.roleLabel}
+            value={roleFilter}
+            onChange={handleRoleChange}
+            options={roleOptions}
+          />
+
+          <button
+            type="button"
+            onClick={resetFilters}
+            disabled={!hasActiveFilters}
+            className="inline-flex items-center justify-center gap-1.5 h-10 px-3.5 rounded-xl text-xs font-medium leading-none whitespace-nowrap shrink-0 border border-transparent bg-[#E4E5E6] dark:bg-[#2A2D32] transition-colors enabled:hover:border-[#00B068]/60 enabled:hover:text-[#00B068] enabled:dark:hover:text-[#14C57C] disabled:opacity-40 disabled:cursor-not-allowed"
+          >
+            <RotateCcw className="w-3.5 h-3.5 shrink-0" />
+            <span>{t.projects.filters.reset}</span>
+          </button>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-        {filtered.map((project) => (
-          <ProjectCard key={project.slug} project={project} />
-        ))}
-      </div>
+      {filtered.length > 0 ? (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          {filtered.map((project) => (
+            <ProjectCard key={project.slug} project={project} />
+          ))}
+        </div>
+      ) : (
+        <div className="p-12 rounded-2xl bg-[#E4E5E6]/50 dark:bg-[#2A2D32]/50 border border-black/5 dark:border-white/5 text-center space-y-4">
+          <p className="text-base sm:text-lg opacity-75">
+            {locale === "en"
+              ? "No projects match the selected filters."
+              : "Немає проєктів за обраними фільтрами."}
+          </p>
+          <button
+            type="button"
+            onClick={resetFilters}
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#00B068] text-white text-sm font-medium hover:bg-[#009156] transition-colors"
+          >
+            <RotateCcw className="w-4 h-4" />
+            <span>{t.projects.filters.reset}</span>
+          </button>
+        </div>
+      )}
     </section>
   );
 }

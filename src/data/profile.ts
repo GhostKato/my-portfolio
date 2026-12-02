@@ -11,16 +11,19 @@ import { greenHarvestProject } from "./green-harvest";
 
 export type Locale = "en" | "ua";
 
-export type ProjectCategory =
-  "fullstack" | "frontend" | "backend" | "individual" | "team" | "team-lead";
-
-export type ProjectAppType = "website" | "webapp" | "mobileapp";
+export type ProjectType = "website" | "webapp" | "mobileapp";
+export type ProjectStackType = "fullstack" | "frontend" | "backend";
+export type ProjectCollaborationType = "individual" | "team";
+export type ProjectRoleType = "fullstack" | "frontend" | "backend";
 
 export interface ProjectItem {
   slug: string;
   title: string;
-  appType: ProjectAppType;
-  categories: ProjectCategory[];
+  projectType: ProjectType;
+  stackType: ProjectStackType;
+  collaborationType: ProjectCollaborationType;
+  roleType: ProjectRoleType;
+  isTeamLead?: boolean;
   role: Record<Locale, string>;
   technologies: string[];
   shortDescription: Record<Locale, string>;
@@ -164,13 +167,13 @@ export const LANGUAGES = [
 export const ALL_PROJECTS: ProjectItem[] = [
   fitSetProject,
   filmHubProject,
-  messengerProject,
   tasksProject,
-  taskProProject,
-  phonebookProject,
   travelTrucksProject,
-  portfolioProject,
+  messengerProject,
+  phonebookProject,
+  taskProProject,
   watchCharmProject,
+  portfolioProject,
   greenHarvestProject,
 ];
 

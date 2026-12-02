@@ -55,11 +55,11 @@ function ProjectDetailContent() {
           {locale === "en" ? "Back to projects" : "Назад до проєктів"}
         </Link>
 
-        <h1 className="font-display text-4xl sm:text-6xl uppercase tracking-wide mb-3">
-          {project.title}
-        </h1>
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 mb-3">
+          <h1 className="font-display text-4xl sm:text-6xl uppercase tracking-wide">
+            {project.title}
+          </h1>
 
-        <div className="mb-2">
           <ProjectBadges project={project} size="md" />
         </div>
 

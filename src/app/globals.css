@@ -17,14 +17,47 @@
   --color-ink-dark: #e8e8e9;
 
   /* Акцентные цвета */
-  --color-accent: #00b068;
-  --color-accent-bright: #14c57c;
-  --color-accent-hover: #009156;
-  --color-accent-active-text: #008f54;
+  --color-accent: #d97706;
+  --color-accent-bright: #f59e0b;
+  --color-accent-hover: #b45309;
+  --color-accent-active-text: #92400e;
 
   /* Полосы бегущей строки */
-  --color-marquee-light: #bcdfd1;
-  --color-marquee-dark: #214136;
+  --color-marquee-light: #fef3c7;
+  --color-marquee-dark: #451a03;
+
+  /* Бейджи проектов */
+  --color-badge-team: #0891b2;
+  --color-badge-team-light: #0e7490;
+  --color-badge-team-dark: #22d3ee;
+
+  --color-badge-individual: #9333ea;
+  --color-badge-individual-light: #7e22ce;
+  --color-badge-individual-dark: #c084fc;
+
+  --color-badge-webapp: #65a30d;
+  --color-badge-webapp-light: #4d7c0f;
+  --color-badge-webapp-dark: #a3e635;
+
+  --color-badge-mobileapp: #e11d48;
+  --color-badge-mobileapp-light: #be123c;
+  --color-badge-mobileapp-dark: #fda4af;
+
+  --color-badge-website: #71717a;
+  --color-badge-website-light: #3f3f46;
+  --color-badge-website-dark: #d4d4d8;
+
+  --color-badge-frontend: #10b981;
+  --color-badge-frontend-light: #047857;
+  --color-badge-frontend-dark: #6ee7b7;
+
+  --color-badge-fullstack: #3b82f6;
+  --color-badge-fullstack-light: #1d4ed8;
+  --color-badge-fullstack-dark: #93c5fd;
+
+  --color-badge-backend: #9a5b25;
+  --color-badge-backend-light: #7c4314;
+  --color-badge-backend-dark: #e3a876;
 }
 
 .bg-tech-grid {

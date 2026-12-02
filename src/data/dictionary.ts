@@ -11,9 +11,9 @@ export const DICT_EN = {
   hero: {
     badge: "Open to work • Odesa / Remote",
     greeting: "Hello, I am",
-    title: "Fullstack Developer",
+    title: "Full-Stack Developer",
     subtitle:
-      "I build fast, responsive, and reliable web applications — from clean pixel-accurate interfaces in Next.js, React & Vue to real-time Node.js backends.",
+      "I build fast, responsive, and reliable web applications — from clean pixel-accurate interfaces in Next.js, React, Vue.js & Nuxt.js to real-time Node.js backends.",
     ctaPrimary: "View Projects",
     ctaFullstack: "CV Full-Stack",
     ctaFrontend: "CV Front-End",
@@ -35,7 +35,7 @@ export const DICT_EN = {
     education: [
       {
         period: "2023 – 2024",
-        title: "Full-stack developer",
+        title: "Full-Stack developer",
         place: "IT School GoIT",
       },
       {
@@ -83,12 +83,16 @@ export const DICT_EN = {
     roleLabel: "Role",
     filters: {
       stackLabel: "Stack",
-      formatLabel: "Type",
+      projectTypeLabel: "Product",
+      formatLabel: "Format",
       roleLabel: "My Role",
       all: "All",
       fullstack: "Front + Back",
       frontend: "Front",
       backend: "Back",
+      website: "Website",
+      webapp: "Web App",
+      mobileapp: "Mobile App",
       individual: "Individual",
       team: "Team",
       fullstackDev: "Full-Stack",
@@ -164,9 +168,9 @@ export const DICT_UA = {
   hero: {
     badge: "Відкритий до пропозицій • Одеса / Remote",
     greeting: "Привіт, я",
-    title: "Fullstack розробник",
+    title: "Full-Stack розробник",
     subtitle:
-      "Створюю швидкі, адаптивні та надійні вебзастосунки — від чистого UI на Next.js, React та Vue.js до серверної частини на Node.js та WebSockets.",
+      "Створюю швидкі, адаптивні та надійні вебзастосунки — від чистого UI на Next.js, React, Vue.js та Nuxt.js до серверної частини на Node.js та WebSockets.",
     ctaPrimary: "Дивитись проєкти",
     ctaFullstack: "CV Full-Stack",
     ctaFrontend: "CV Front-End",
@@ -181,14 +185,14 @@ export const DICT_UA = {
     titleAccent: "Мене",
     bioTitle: "Інженерний бекграунд та веб-розробка",
     bioP1:
-      "Я Максим Осадченко — Full-Stack та Front-End розробник із 18-місячним практичним досвідом створення вебзастосунків на TypeScript, React, Next.js, Vue.js та Node.js.",
+      "Я Максим Осадченко — Full-Stack та Front-End розробник із 18-місячним практичним досвідом створення вебзастосунків на TypeScript, React, Next.js, Vue.js, Nuxt.js та Node.js.",
     bioP2:
       "До веб-розробки понад 5 років працював техніком мереж та радіоінженером. Цей досвід дає мені глибоке розуміння того, як працюють мережі, протоколи та WebSockets «під капотом», що допомагає писати надійний і швидкий код.",
     educationTitle: "Освіта",
     education: [
       {
         period: "2023 – 2024",
-        title: "Full-stack розробник",
+        title: "Full-Stack розробник",
         place: "IT School GoIT",
       },
       {
@@ -236,12 +240,16 @@ export const DICT_UA = {
     roleLabel: "Роль",
     filters: {
       stackLabel: "Стек",
-      formatLabel: "Тип",
+      projectTypeLabel: "Продукт",
+      formatLabel: "Формат",
       roleLabel: "Моя роль",
       all: "Усі",
       fullstack: "Front + Back",
       frontend: "Front",
       backend: "Back",
+      website: "Вебсайт",
+      webapp: "Вебдодаток",
+      mobileapp: "Мобільний додаток",
       individual: "Індивідуальні",
       team: "Командні",
       fullstackDev: "Full-Stack",

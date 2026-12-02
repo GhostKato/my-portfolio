@@ -3,8 +3,8 @@ import type { ProjectItem } from "../profile";
 export const travelTrucksProject: ProjectItem = {
   slug: "travel-trucks",
   title: "Travel Trucks",
-  projectType: "website",
   stackType: "frontend",
+  projectType: "website",
   collaborationType: "individual",
   roleType: "frontend",
   isTeamLead: false,

@@ -29,7 +29,8 @@ export function MobileMenu({
         <Link
           href="/"
           onClick={onClose}
-          className="font-display text-2xl tracking-wider uppercase text-ink-light dark:text-ink-dark">
+          className="font-display text-2xl tracking-wider uppercase text-ink-light dark:text-ink-dark"
+        >
           {PERSONAL_INFO.logo.first}
           <span className="text-accent dark:text-accent-bright">
             {PERSONAL_INFO.logo.second}
@@ -46,7 +47,8 @@ export function MobileMenu({
             key={item.href}
             href={item.href}
             onClick={onClose}
-            className="text-xl font-normal hover:text-accent transition-colors">
+            className="text-xl font-normal hover:text-accent transition-colors"
+          >
             {item.label}
           </Link>
         ))}
@@ -56,7 +58,8 @@ export function MobileMenu({
             onClose();
             onOpenCommand();
           }}
-          className="flex items-center gap-2 px-4 py-2 rounded-lg bg-surface-light dark:bg-surface-dark text-sm">
+          className="flex items-center gap-2 px-4 py-2 rounded-lg bg-surface-light dark:bg-surface-dark text-sm"
+        >
           <Search className="w-4 h-4 text-accent" />
           <span>{t.nav.cmdHint}</span>
         </button>
@@ -64,7 +67,8 @@ export function MobileMenu({
         <Link
           href="/#contact"
           onClick={onClose}
-          className="w-full max-w-xs text-center py-3 rounded-lg bg-accent hover:bg-accent-hover text-white font-medium uppercase tracking-wider">
+          className="w-full max-w-xs text-center py-3 rounded-lg bg-accent hover:bg-accent-hover text-white font-medium uppercase tracking-wider"
+        >
           {t.nav.order}
         </Link>
       </nav>
@@ -76,13 +80,15 @@ export function MobileMenu({
         <a
           href={PERSONAL_INFO.socials.linkedin}
           target="_blank"
-          rel="noreferrer">
+          rel="noreferrer"
+        >
           LinkedIn
         </a>
         <a
           href={PERSONAL_INFO.socials.telegram}
           target="_blank"
-          rel="noreferrer">
+          rel="noreferrer"
+        >
           Telegram
         </a>
       </div>

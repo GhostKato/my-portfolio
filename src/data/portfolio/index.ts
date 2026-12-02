@@ -3,8 +3,8 @@ import type { ProjectItem } from "../profile";
 export const portfolioProject: ProjectItem = {
   slug: "portfolio",
   title: "Portfolio",
-  projectType: "website",
   stackType: "frontend",
+  projectType: "website",
   collaborationType: "team",
   roleType: "frontend",
   isTeamLead: true,

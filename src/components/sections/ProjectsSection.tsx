@@ -7,18 +7,22 @@ import {
   type ProjectCollaborationType,
   type ProjectRoleType,
   type ProjectStackType,
+  type ProjectType,
 } from "@/data/profile";
 import { useLocale } from "@/components/providers/Providers";
 import { ProjectCard } from "@/components/ui/ProjectCard";
 import { FilterSelect, type FilterOption } from "@/components/ui/FilterSelect";
 
 type ProjectStackFilter = "all" | ProjectStackType;
+type ProjectTypeFilter = "all" | ProjectType;
 type CollaborationFilter = "all" | ProjectCollaborationType;
 type MyRoleFilter = "all" | ProjectRoleType | "team-lead";
 
 export function ProjectsSection() {
   const { locale, t } = useLocale();
   const [stackFilter, setStackFilter] = useState<ProjectStackFilter>("all");
+  const [projectTypeFilter, setProjectTypeFilter] =
+    useState<ProjectTypeFilter>("all");
   const [collaborationFilter, setCollaborationFilter] =
     useState<CollaborationFilter>("all");
   const [roleFilter, setRoleFilter] = useState<MyRoleFilter>("all");
@@ -35,6 +39,13 @@ export function ProjectsSection() {
     ...(hasBackendProjects
       ? [{ value: "backend" as const, label: t.projects.filters.backend }]
       : []),
+  ];
+
+  const projectTypeOptions: FilterOption<ProjectTypeFilter>[] = [
+    { value: "all", label: t.projects.filters.all },
+    { value: "website", label: t.projects.filters.website },
+    { value: "webapp", label: t.projects.filters.webapp },
+    { value: "mobileapp", label: t.projects.filters.mobileapp },
   ];
 
   const collaborationOptions: FilterOption<CollaborationFilter>[] = [
@@ -71,6 +82,9 @@ export function ProjectsSection() {
     const matchStack =
       stackFilter === "all" || project.stackType === stackFilter;
 
+    const matchProjectType =
+      projectTypeFilter === "all" || project.projectType === projectTypeFilter;
+
     const matchCollaboration =
       collaborationFilter === "all" ||
       project.collaborationType === collaborationFilter;
@@ -81,16 +95,18 @@ export function ProjectsSection() {
         ? Boolean(project.isTeamLead)
         : project.roleType === roleFilter);
 
-    return matchStack && matchCollaboration && matchRole;
+    return matchStack && matchProjectType && matchCollaboration && matchRole;
   });
 
   const hasActiveFilters =
     stackFilter !== "all" ||
+    projectTypeFilter !== "all" ||
     collaborationFilter !== "all" ||
     roleFilter !== "all";
 
   const resetFilters = () => {
     setStackFilter("all");
+    setProjectTypeFilter("all");
     setCollaborationFilter("all");
     setRoleFilter("all");
   };
@@ -100,20 +116,27 @@ export function ProjectsSection() {
       id="projects"
       className="py-20 sm:py-28 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
     >
-      <div className="flex flex-col xl:flex-row xl:items-end justify-between gap-4 mb-12">
-        <h2 className="font-display text-4xl sm:text-6xl lg:text-7xl uppercase tracking-wide shrink-0">
+      <div className="flex flex-col gap-6 mb-12">
+        <h2 className="font-display text-4xl sm:text-6xl lg:text-7xl uppercase tracking-wide">
           {t.projects.titleMain}{" "}
           <span className="text-accent dark:text-accent-bright">
             {t.projects.titleAccent}
           </span>
         </h2>
 
-        <div className="flex flex-wrap xl:flex-nowrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2.5">
           <FilterSelect
             prefix={t.projects.filters.stackLabel}
             value={stackFilter}
             onChange={setStackFilter}
             options={stackOptions}
+          />
+
+          <FilterSelect
+            prefix={t.projects.filters.projectTypeLabel}
+            value={projectTypeFilter}
+            onChange={setProjectTypeFilter}
+            options={projectTypeOptions}
           />
 
           <FilterSelect

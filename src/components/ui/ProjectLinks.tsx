@@ -39,12 +39,14 @@ export function ProjectLinks({ project, size = "sm" }: ProjectLinksProps) {
 
   return (
     <div
-      className={`flex flex-wrap items-center ${isSmall ? "justify-center gap-2" : "gap-4"}`}>
+      className={`flex flex-wrap items-center ${isSmall ? "justify-center gap-2" : "gap-4"}`}
+    >
       <a
         href={project.githubUrl}
         target="_blank"
         rel="noreferrer"
-        className={`${btnClass} ${repoBgClass}`}>
+        className={`${btnClass} ${repoBgClass}`}
+      >
         <GithubIcon className={iconClass} />
         <span>{frontendLabel}</span>
       </a>
@@ -54,7 +56,8 @@ export function ProjectLinks({ project, size = "sm" }: ProjectLinksProps) {
           href={project.backendGithubUrl}
           target="_blank"
           rel="noreferrer"
-          className={`${btnClass} ${repoBgClass}`}>
+          className={`${btnClass} ${repoBgClass}`}
+        >
           <GithubIcon className={iconClass} />
           <span>{backendLabel}</span>
         </a>
@@ -65,7 +68,8 @@ export function ProjectLinks({ project, size = "sm" }: ProjectLinksProps) {
           href={project.liveUrl}
           target="_blank"
           rel="noreferrer"
-          className={`${btnClass} bg-accent text-white hover:bg-accent-hover transition-colors`}>
+          className={`${btnClass} bg-accent text-white hover:bg-accent-hover transition-colors`}
+        >
           <ExternalLink className={iconClass} />
           <span>{t.projects.liveDemo}</span>
         </a>

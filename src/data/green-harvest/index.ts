@@ -3,8 +3,8 @@ import type { ProjectItem } from "../profile";
 export const greenHarvestProject: ProjectItem = {
   slug: "green-harvest",
   title: "Green Harvest",
-  projectType: "website",
   stackType: "frontend",
+  projectType: "website",
   collaborationType: "team",
   roleType: "frontend",
   isTeamLead: true,

@@ -1,58 +1,63 @@
-# Individual project: 🚐 travel trucks
-
-### Description:
+## Description:
 
 Is a convenient web application for searching and renting campers (travel trucks).  
 The project is designed to help users quickly and easily find vehicles with the desired features to plan comfortable trips.
 
 ![Home Page](/img/travel-trucks/home.png)
 
-### Key Features:
+---
 
-1. **Interface:**
-   - Intuitive and user-friendly design.
-   - Search trucks by various parameters.
-   - Filters by location, fuel type, transmission, and amenities.
-   - Date selection for booking through an interactive Date Picker.
+## Key Features:
+
+1\. **Interface:**
+
+- Intuitive and user-friendly design.
+- Search trucks by various parameters.
+- Filters by location, fuel type, transmission, and amenities.
+- Date selection for booking through an interactive `Date Picker`.
 
 ![Catalog Page](/img/travel-trucks/catalog.png)
 
-2. **Truck Details:**
-   - Detailed information for each truck (photos, description, equipment).
-   - User reviews.
-   - Ability to add trucks to favorites.
+2\. **Truck Details:**
+
+- Detailed information for each truck (photos, description, equipment).
+- User reviews.
+- Ability to add trucks to favorites.
 
 ![Truck Details Page](/img/travel-trucks/details.png)
 ![Features](/img/travel-trucks/features.png)
 ![Reviews](/img/travel-trucks/reviews.png)
 
-3.  **Booking Form:**
-    - Fill in a form with name, email, date, and comment for the manager.
-    - Data validation using Formik + Yup.
+3\. **Booking Form:**
+
+- Fill in a form with `name`, `email`, `date`, and `comment` for the manager.
+- Data validation using `Formik` + `Yup`.
 
 ![Booking Form](/img/travel-trucks/form.png)
 
-4.  **Favorite Trucks:**
-    - Saving selected trucks locally using redux-persist.
+4\. **Favorite Trucks:**
+
+- Saving selected trucks locally using `redux-persist`.
 
 ![Favorite Page](/img/travel-trucks/favorite.png)
 
-5. **Responsive Design:**
-   - Proper display and usability on mobile devices, tablets, and desktops.
+5\. **Responsive Design:**
+
+- Proper display and usability on `mobile devices`, `tablets`, and `desktops`.
 
 ---
 
-### Development Stages:
+## Development Stages:
 
 1. **Interface Design:**
-   - Style selection, layout creation, and UX/UI planning.
+   - Style selection, layout creation, and `UX/UI` planning.
 
 2. **Functionality Development:**
    - Implementation of filters, detail pages, booking forms.
-   - Setting up Redux state management including favorites.
+   - Setting up `Redux` state management including favorites.
 
 3. **API Integration:**
-   - Using Axios for backend requests.
+   - Using `Axios` for backend requests.
 
 4. **Testing:**
    - Checking responsiveness, form validation, and functionality on various devices.
@@ -62,7 +67,7 @@ The project is designed to help users quickly and easily find vehicles with the 
 
 ---
 
-### Benefits:
+## Benefits:
 
 - Fast and convenient camper search with multiple filter options.
 - Ability to view detailed information and user reviews.
@@ -72,24 +77,24 @@ The project is designed to help users quickly and easily find vehicles with the 
 
 ---
 
-### Technologies Used:
+## Technologies Used:
 
 1. **Programming Languages:**
-   - TypeScript
-   - JavaScript
+   - `TypeScript`
+   - `JavaScript`
 
 2. **Frameworks and Libraries:**
-   - React
-   - Redux Toolkit + redux-persist
-   - Formik + Yup
-   - React Date Picker
-   - React Icons
-   - clsx
-   - Axios
+   - `React`
+   - `Redux Toolkit` + `redux-persist`
+   - `Formik` + `Yup`
+   - `React Date Picker`
+   - `React Icons`
+   - `clsx`
+   - `Axios`
 
 3. **Other Tools:**
-   - CSS (responsive design)
-   - Git
+   - `CSS` (responsive design)
+   - `Git`
 
 ---
 

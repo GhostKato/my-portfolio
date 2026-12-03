@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import { Poppins, Anton } from "next/font/google";
+import { Inter, Anton } from "next/font/google";
 import { Providers } from "@/components/providers/Providers";
 import { Toaster } from "sonner";
 import "./globals.css";
 
-const poppins = Poppins({
-  subsets: ["latin"],
+const inter = Inter({
+  subsets: ["latin", "cyrillic"],
   weight: ["300", "400", "500", "600"],
   variable: "--font-poppins",
 });
@@ -28,10 +28,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" suppressHydrationWarning className="scroll-smooth">
-      <body
-        className={`${poppins.variable} ${anton.variable} font-sans bg-bg-light text-ink-light dark:bg-bg-dark dark:text-ink-dark transition-colors duration-300 antialiased selection:bg-accent selection:text-white`}
-      >
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${inter.variable} ${anton.variable} scroll-smooth`}>
+      <body className="font-sans bg-bg-light text-ink-light dark:bg-bg-dark dark:text-ink-dark antialiased selection:bg-accent selection:text-white">
         <Providers>
           {children}
           <Toaster position="bottom-right" richColors />

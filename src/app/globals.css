@@ -2,11 +2,36 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+:root {
+  color-scheme: light;
+  --theme-bg: #e8e8e9;
+  --theme-surface: #f0f0f0;
+  --theme-ink: #292929;
+  --theme-accent: #d97706;
+  --theme-marquee: #fef3c7;
+}
+
+.dark {
+  color-scheme: dark;
+  --theme-bg: #1e2023;
+  --theme-surface: #2a2d32;
+  --theme-ink: #e8e8e9;
+  --theme-accent: #f59e0b;
+  --theme-marquee: #92400e;
+}
+
 @theme {
   --font-sans: var(--font-poppins), sans-serif;
   --font-display: var(--font-impact), Impact, sans-serif;
 
-  /* Основные фоны и поверхности */
+  /* Автоматические семантические токены */
+  --color-bg: var(--theme-bg);
+  --color-surface: var(--theme-surface);
+  --color-ink: var(--theme-ink);
+  --color-accent-auto: var(--theme-accent);
+  --color-marquee: var(--theme-marquee);
+
+  /* Основные фоны и поверхности (полная совместимость со старыми классами) */
   --color-bg-light: #e8e8e9;
   --color-bg-dark: #1e2023;
   --color-surface-light: #f0f0f0;
@@ -65,12 +90,12 @@
   background-image:
     linear-gradient(
       to right,
-      color-mix(in srgb, var(--color-accent) 6%, transparent) 1px,
+      color-mix(in srgb, var(--theme-accent) 6%, transparent) 1px,
       transparent 1px
     ),
     linear-gradient(
       to bottom,
-      color-mix(in srgb, var(--color-accent) 6%, transparent) 1px,
+      color-mix(in srgb, var(--theme-accent) 6%, transparent) 1px,
       transparent 1px
     );
 }
@@ -95,6 +120,12 @@
 }
 
 @layer base {
+  html,
+  body {
+    background-color: var(--theme-bg);
+    color: var(--theme-ink);
+  }
+
   body {
     font-weight: 500;
   }

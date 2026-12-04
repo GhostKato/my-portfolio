@@ -4,8 +4,8 @@
 
 :root {
   color-scheme: light;
-  --theme-bg: #dcdce0;
-  --theme-surface: #ebebef;
+  --theme-bg: #e6e6ed;
+  --theme-surface: #dcdce2;
   --theme-ink: #292929;
   --theme-accent: #d97706;
   --theme-marquee: #fef3c7;
@@ -32,9 +32,9 @@
   --color-marquee: var(--theme-marquee);
 
   /* Основные фоны и поверхности */
-  --color-bg-light: #dcdce0;
+  --color-bg-light: #e6e6ed;
   --color-bg-dark: #1e2023;
-  --color-surface-light: #ebebef;
+  --color-surface-light: #dcdce2;
   --color-surface-dark: #2a2d32;
 
   /* Основной текст */

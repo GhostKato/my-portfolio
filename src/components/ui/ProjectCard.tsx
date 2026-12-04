@@ -1,7 +1,8 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import type { ProjectItem } from "@/data/profile";
 import { useLocale } from "@/components/providers/Providers";
@@ -10,10 +11,13 @@ import { ProjectLinks } from "@/components/ui/ProjectLinks";
 
 interface ProjectCardProps {
   project: ProjectItem;
+  priority?: boolean;
 }
 
-export function ProjectCard({ project }: ProjectCardProps) {
+export function ProjectCard({ project, priority = false }: ProjectCardProps) {
   const { locale, t } = useLocale();
+  const [imgError, setImgError] = useState(false);
+  const [imgLoaded, setImgLoaded] = useState(false);
 
   return (
     <article className="group rounded-2xl bg-surface-light/70 dark:bg-surface-dark/70 border border-black/5 dark:border-white/5 hover:border-accent/50 transition-all overflow-hidden flex flex-col justify-between p-6">
@@ -22,14 +26,38 @@ export function ProjectCard({ project }: ProjectCardProps) {
           href={`/projects/${project.slug}`}
           className="relative h-52 sm:h-60 rounded-xl bg-gradient-to-br from-accent/20 to-bg-dark mb-6 overflow-hidden flex items-center justify-center"
         >
-          <img
-            src={project.imageTitle}
-            alt={project.title}
-            onError={(e) => {
-              e.currentTarget.style.display = "none";
-            }}
-            className="absolute inset-0 w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500 z-10"
-          />
+          {!imgLoaded && !imgError && (
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 z-20 animate-pulse bg-surface-light dark:bg-bg-dark flex flex-col justify-between p-4"
+            >
+              <div className="flex items-center gap-1.5">
+                <span className="w-2.5 h-2.5 rounded-full bg-black/15 dark:bg-white/15" />
+                <span className="w-2.5 h-2.5 rounded-full bg-black/15 dark:bg-white/15" />
+                <span className="w-2.5 h-2.5 rounded-full bg-black/15 dark:bg-white/15" />
+              </div>
+              <div className="space-y-2">
+                <div className="h-3 w-1/3 rounded bg-black/10 dark:bg-white/10" />
+                <div className="h-2.5 w-2/3 rounded bg-black/10 dark:bg-white/10" />
+              </div>
+            </div>
+          )}
+
+          {!imgError && (
+            <Image
+              src={project.imageTitle}
+              alt={project.title}
+              fill
+              priority={priority}
+              sizes="(max-width: 768px) 100vw, 50vw"
+              onLoad={() => setImgLoaded(true)}
+              onError={() => setImgError(true)}
+              className={`object-cover object-top group-hover:scale-105 transition-all duration-500 z-10 ${
+                imgLoaded ? "opacity-100" : "opacity-0"
+              }`}
+            />
+          )}
+
           <span className="font-display text-3xl sm:text-4xl uppercase tracking-wider opacity-40">
             {project.title}
           </span>

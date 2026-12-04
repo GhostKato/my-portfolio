@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useSyncExternalStore } from "react";
 import { RotateCcw } from "lucide-react";
 import {
   ALL_PROJECTS,
@@ -18,14 +18,79 @@ type ProjectTypeFilter = "all" | ProjectType;
 type CollaborationFilter = "all" | ProjectCollaborationType;
 type MyRoleFilter = "all" | ProjectRoleType | "team-lead";
 
+interface StoredFilters {
+  stack: ProjectStackFilter;
+  projectType: ProjectTypeFilter;
+  collaboration: CollaborationFilter;
+  role: MyRoleFilter;
+}
+
+const DEFAULT_FILTERS: StoredFilters = {
+  stack: "all",
+  projectType: "all",
+  collaboration: "all",
+  role: "all",
+};
+
+const STORAGE_KEY = "portfolio-project-filters";
+const emptySubscribe = () => () => {};
+
+function readStoredFilters(): StoredFilters {
+  try {
+    const raw = sessionStorage.getItem(STORAGE_KEY);
+    if (!raw) return DEFAULT_FILTERS;
+    const parsed = JSON.parse(raw);
+    return {
+      stack: parsed.stack ?? "all",
+      projectType: parsed.projectType ?? "all",
+      collaboration: parsed.collaboration ?? "all",
+      role: parsed.role ?? "all",
+    };
+  } catch {
+    return DEFAULT_FILTERS;
+  }
+}
+
 export function ProjectsSection() {
   const { locale, t } = useLocale();
-  const [stackFilter, setStackFilter] = useState<ProjectStackFilter>("all");
-  const [projectTypeFilter, setProjectTypeFilter] =
-    useState<ProjectTypeFilter>("all");
-  const [collaborationFilter, setCollaborationFilter] =
-    useState<CollaborationFilter>("all");
-  const [roleFilter, setRoleFilter] = useState<MyRoleFilter>("all");
+  const [overrideFilters, setOverrideFilters] = useState<StoredFilters | null>(
+    null,
+  );
+
+  const savedRaw = useSyncExternalStore(
+    emptySubscribe,
+    () => {
+      try {
+        return sessionStorage.getItem(STORAGE_KEY);
+      } catch {
+        return null;
+      }
+    },
+    () => null,
+  );
+
+  const filters: StoredFilters =
+    overrideFilters ?? (savedRaw ? readStoredFilters() : DEFAULT_FILTERS);
+
+  const {
+    stack: stackFilter,
+    projectType: projectTypeFilter,
+    collaboration: collaborationFilter,
+    role: roleFilter,
+  } = filters;
+
+  const updateFilters = (updater: (prev: StoredFilters) => StoredFilters) => {
+    setOverrideFilters((prev) => {
+      const current = prev ?? readStoredFilters();
+      const next = updater(current);
+      try {
+        sessionStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+      } catch {
+        // Игнорируем ошибки приватного режима или переполнения storage
+      }
+      return next;
+    });
+  };
 
   const hasBackendProjects = ALL_PROJECTS.some(
     (p) => p.stackType === "backend",
@@ -34,8 +99,8 @@ export function ProjectsSection() {
 
   const stackOptions: FilterOption<ProjectStackFilter>[] = [
     { value: "all", label: t.projects.filters.all },
-    { value: "fullstack", label: t.projects.filters.fullstack },
     { value: "frontend", label: t.projects.filters.frontend },
+    { value: "fullstack", label: t.projects.filters.fullstack },
     ...(hasBackendProjects
       ? [{ value: "backend" as const, label: t.projects.filters.backend }]
       : []),
@@ -56,8 +121,8 @@ export function ProjectsSection() {
 
   const roleOptions: FilterOption<MyRoleFilter>[] = [
     { value: "all", label: t.projects.filters.all },
-    { value: "fullstack", label: t.projects.filters.fullstackDev },
     { value: "frontend", label: t.projects.filters.frontendDev },
+    { value: "fullstack", label: t.projects.filters.fullstackDev },
     ...(hasBackendRole
       ? [{ value: "backend" as const, label: t.projects.filters.backendDev }]
       : []),
@@ -65,17 +130,20 @@ export function ProjectsSection() {
   ];
 
   const handleCollaborationChange = (val: CollaborationFilter) => {
-    setCollaborationFilter(val);
-    if (val === "individual" && roleFilter === "team-lead") {
-      setRoleFilter("all");
-    }
+    updateFilters((prev) => ({
+      ...prev,
+      collaboration: val,
+      role:
+        val === "individual" && prev.role === "team-lead" ? "all" : prev.role,
+    }));
   };
 
   const handleRoleChange = (val: MyRoleFilter) => {
-    setRoleFilter(val);
-    if (val === "team-lead") {
-      setCollaborationFilter("team");
-    }
+    updateFilters((prev) => ({
+      ...prev,
+      role: val,
+      collaboration: val === "team-lead" ? "team" : prev.collaboration,
+    }));
   };
 
   const filtered = ALL_PROJECTS.filter((project) => {
@@ -105,10 +173,7 @@ export function ProjectsSection() {
     roleFilter !== "all";
 
   const resetFilters = () => {
-    setStackFilter("all");
-    setProjectTypeFilter("all");
-    setCollaborationFilter("all");
-    setRoleFilter("all");
+    updateFilters(() => DEFAULT_FILTERS);
   };
 
   return (
@@ -128,14 +193,18 @@ export function ProjectsSection() {
           <FilterSelect
             prefix={t.projects.filters.stackLabel}
             value={stackFilter}
-            onChange={setStackFilter}
+            onChange={(val) =>
+              updateFilters((prev) => ({ ...prev, stack: val }))
+            }
             options={stackOptions}
           />
 
           <FilterSelect
             prefix={t.projects.filters.projectTypeLabel}
             value={projectTypeFilter}
-            onChange={setProjectTypeFilter}
+            onChange={(val) =>
+              updateFilters((prev) => ({ ...prev, projectType: val }))
+            }
             options={projectTypeOptions}
           />
 
@@ -167,8 +236,12 @@ export function ProjectsSection() {
 
       {filtered.length > 0 ? (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {filtered.map((project) => (
-            <ProjectCard key={project.slug} project={project} />
+          {filtered.map((project, index) => (
+            <ProjectCard
+              key={project.slug}
+              project={project}
+              priority={index < 2}
+            />
           ))}
         </div>
       ) : (

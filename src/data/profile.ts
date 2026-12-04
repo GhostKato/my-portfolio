@@ -8,6 +8,7 @@ import { travelTrucksProject } from "./travel-trucks";
 import { portfolioProject } from "./portfolio";
 import { watchCharmProject } from "./watch-charm";
 import { greenHarvestProject } from "./green-harvest";
+import { myPortfolioProject } from "./my-portfolio";
 
 export type Locale = "en" | "ua";
 
@@ -165,16 +166,17 @@ export const LANGUAGES = [
 ] as const;
 
 export const ALL_PROJECTS: ProjectItem[] = [
+  myPortfolioProject,
   fitSetProject,
   filmHubProject,
   tasksProject,
-  travelTrucksProject,
   messengerProject,
   phonebookProject,
   taskProProject,
-  watchCharmProject,
   portfolioProject,
   greenHarvestProject,
+  watchCharmProject,
+  travelTrucksProject,
 ];
 
 export { DICT_EN, DICT_UA, DICTIONARY } from "./dictionary";

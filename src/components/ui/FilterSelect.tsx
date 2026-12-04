@@ -51,33 +51,31 @@ export function FilterSelect<T extends string>({
   const isFiltered = value !== "all";
 
   return (
-    <div ref={containerRef} className="relative inline-flex">
+    <div ref={containerRef} className="relative inline-flex w-full lg:w-auto">
       <button
         type="button"
         onClick={() => setOpen((prev) => !prev)}
         aria-expanded={open}
-        className={`inline-flex items-center justify-between gap-2 h-10 px-3.5 rounded-xl text-xs font-medium leading-none border transition-colors ${
+        className={`w-full inline-flex items-center justify-between gap-2 h-10 px-3.5 rounded-xl text-xs font-medium leading-none border transition-colors ${
           isFiltered
             ? "bg-accent/15 border-accent text-accent-active-text dark:text-accent-bright"
             : "bg-surface-light dark:bg-surface-dark border-transparent hover:border-accent/60"
-        }`}
-      >
-        <span className="grid grid-rows-[1fr] text-left">
+        }`}>
+        <span className="grid grid-rows-[1fr] text-left min-w-0">
           {/* Видимое текущее значение */}
-          <span className="col-start-1 row-start-1 whitespace-nowrap">
+          <span className="col-start-1 row-start-1 truncate">
             {prefix && (
               <span className="opacity-60 font-normal mr-1">{prefix}:</span>
             )}
             {selectedOption?.label}
           </span>
 
-          {/* Невидимые все варианты — фиксируют ширину кнопки по самому длинному тексту */}
+          {/* Невидимые все варианты — фиксируют ширину кнопки на десктопе */}
           {options.map((opt) => (
             <span
               key={opt.value}
               aria-hidden="true"
-              className="col-start-1 row-start-1 invisible h-0 overflow-hidden whitespace-nowrap pointer-events-none"
-            >
+              className="col-start-1 row-start-1 invisible h-0 overflow-hidden whitespace-nowrap pointer-events-none">
               {prefix && <span className="font-normal mr-1">{prefix}:</span>}
               {opt.label}
             </span>
@@ -96,8 +94,7 @@ export function FilterSelect<T extends string>({
       {open && (
         <div
           role="listbox"
-          className="absolute left-0 top-full mt-2 w-full z-30 rounded-xl bg-bg-light dark:bg-surface-dark border border-black/10 dark:border-white/10 shadow-xl py-1.5 backdrop-blur-md"
-        >
+          className="absolute left-0 top-full mt-2 min-w-full w-max z-30 rounded-xl bg-bg-light dark:bg-surface-dark border border-black/10 dark:border-white/10 shadow-xl py-1.5 backdrop-blur-md">
           {options.map((opt) => {
             const active = opt.value === value;
             return (
@@ -114,8 +111,7 @@ export function FilterSelect<T extends string>({
                   active
                     ? "bg-accent text-white font-medium"
                     : "hover:bg-black/5 dark:hover:bg-white/5"
-                }`}
-              >
+                }`}>
                 <span className="whitespace-nowrap">{opt.label}</span>
                 {active && <Check className="w-3.5 h-3.5 shrink-0" />}
               </button>

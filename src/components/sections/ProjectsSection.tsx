@@ -221,7 +221,7 @@ export function ProjectsSection() {
           </span>
         </h2>
 
-        <div className="flex flex-wrap items-center gap-2.5">
+        <div className="grid grid-cols-2 lg:flex lg:flex-wrap lg:items-center gap-2.5">
           <FilterSelect
             prefix={t.projects.filters.stackLabel}
             value={stackFilter}
@@ -266,7 +266,7 @@ export function ProjectsSection() {
             type="button"
             onClick={resetFilters}
             disabled={!hasActiveFilters}
-            className="inline-flex items-center justify-center gap-1.5 h-10 px-3.5 rounded-xl text-xs font-medium leading-none whitespace-nowrap shrink-0 border border-transparent bg-surface-light dark:bg-surface-dark transition-colors enabled:hover:border-accent/60 enabled:hover:text-accent enabled:dark:hover:text-accent-bright disabled:opacity-40 disabled:cursor-not-allowed">
+            className="col-span-2 lg:col-span-1 inline-flex items-center justify-center gap-1.5 h-10 px-3.5 rounded-xl text-xs font-medium leading-none whitespace-nowrap shrink-0 border border-transparent bg-surface-light dark:bg-surface-dark transition-colors enabled:hover:border-accent/60 enabled:hover:text-accent enabled:dark:hover:text-accent-bright disabled:opacity-40 disabled:cursor-not-allowed">
             <RotateCcw className="w-3.5 h-3.5 shrink-0" />
             <span>{t.projects.filters.reset}</span>
           </button>

@@ -4,8 +4,6 @@ Task Pro is a web-based task planning application that helps users organize thei
 
 ![welcome](/img/task-pro/welcome.png)
 
----
-
 ## Features
 
 ### 1. Interface:
@@ -49,8 +47,6 @@ Task Pro is a web-based task planning application that helps users organize thei
 
 ![need-help](/img/task-pro/need-help.png)
 
----
-
 ## Stages of implementation
 
 ### 1. Interface design:
@@ -79,16 +75,12 @@ Task Pro is a web-based task planning application that helps users organize thei
 - Deploying a project on `Vercel`.
 - Regular updates based on user feedback and testing of new features.
 
----
-
 ## Advantages of using
 
 - **Task Management:** Create tasks, assign them to priorities and deadlines, and get reminders.
 - **Flexibility:** Easily customize boards and speakers to display your workflow.
 - **Personalization:** Choose an interface theme and customize the boards to your needs.
 - **Intuitive design:** Simple and intuitive interface with dynamic task management.
-
----
 
 ## Technologies used
 
@@ -115,8 +107,6 @@ Task Pro is a web-based task planning application that helps users organize thei
 - `axios` — for working with `API`.
 - `dayjs` — for working with dates and times.
 - `react-datepicker` — to select dates.
-
----
 
 ## Additional features
 

@@ -9,8 +9,6 @@ interaction.
 
 ![hero](/img/green-harvest/hero.png)
 
----
-
 ## Features:
 
 1\. **Interface:**
@@ -52,8 +50,6 @@ interaction.
 
 ![how-it-works](/img/green-harvest/how-it-works.png)
 
----
-
 ## Stages of implementation:
 
 1\. **Interface design:**
@@ -78,8 +74,6 @@ interaction.
 
 ![menu](/img/green-harvest/menu.png)
 
----
-
 ## Advantages of using:
 
 - **Convenience of shopping**: Easy access to all available vegetables, theirs
@@ -90,8 +84,6 @@ interaction.
   vegetables and their impact on health.
 - **Adaptability**: Convenient use on any device - `smartphones`, `tablets`,
   `desktops`.
-
----
 
 ## Technologies used:
 

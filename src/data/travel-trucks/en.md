@@ -5,8 +5,6 @@ The project is designed to help users quickly and easily find vehicles with the 
 
 ![Home Page](/img/travel-trucks/home.png)
 
----
-
 ## Key Features:
 
 1\. **Interface:**
@@ -45,8 +43,6 @@ The project is designed to help users quickly and easily find vehicles with the 
 
 - Proper display and usability on `mobile devices`, `tablets`, and `desktops`.
 
----
-
 ## Development Stages:
 
 1. **Interface Design:**
@@ -65,8 +61,6 @@ The project is designed to help users quickly and easily find vehicles with the 
 5. **Launch and Support:**
    - Project release, collecting user feedback, bug fixes, and feature improvements.
 
----
-
 ## Benefits:
 
 - Fast and convenient camper search with multiple filter options.
@@ -74,8 +68,6 @@ The project is designed to help users quickly and easily find vehicles with the 
 - Easy booking with confirmation through a form.
 - Saving favorite trucks for quick access.
 - Mobile-friendly thanks to responsive design.
-
----
 
 ## Technologies Used:
 

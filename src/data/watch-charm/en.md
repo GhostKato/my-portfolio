@@ -4,8 +4,6 @@ This project is a website designed to showcase a collection of wristwatches. The
 
 ![header-hero](/img/watch-charm/header-hero.png)
 
----
-
 ## Features:
 
 1\. **Interface:**
@@ -56,8 +54,6 @@ This project is a website designed to showcase a collection of wristwatches. The
 
 ![contact-us](/img/watch-charm/contact-us.png)
 
----
-
 ## Advantages of using:
 
 - Easy access to complete information about the watch model.
@@ -65,8 +61,6 @@ This project is a website designed to showcase a collection of wristwatches. The
 - Responsive design for easy viewing across devices.
 
 ![footer](/img/watch-charm/footer.png)
-
----
 
 ## Technologies used:
 

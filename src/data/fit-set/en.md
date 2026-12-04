@@ -4,8 +4,6 @@ Fit Set is a web application for managing personal workout programs, tracking se
 
 ![Homepage](/img/fit-set/home-page.png)
 
----
-
 ## Features:
 
 1\. **Authentication page:**
@@ -91,16 +89,12 @@ Fit Set is a web application for managing personal workout programs, tracking se
 
 ![Dark-theme](/img/fit-set/dark-theme.png)
 
----
-
 ## Color coding:
 
 - **Workout Timer & Progress:**
   - Green (`#28a745` / `#2ea043`) — active work phase, completed sets, and active navigation states
   - Blue (`#0d6efd` / `#4493f8`) — rest phase between sets or exercises
   - Red (`#dc3545` / `#e55353`) — final 10-second preparation countdown before the next set, inactive exercises, and destructive actions
-
----
 
 ## Stages of implementation:
 
@@ -125,8 +119,6 @@ Fit Set is a web application for managing personal workout programs, tracking se
    - Build and deploy the production bundle via `Vite`.
    - Maintain and expand exercise templates, radio presets, and localization dictionaries.
 
----
-
 ## Advantages of using:
 
 - Complete all-in-one fitness workspace combining workouts, rest timers, nutrition, and music.
@@ -137,8 +129,6 @@ Fit Set is a web application for managing personal workout programs, tracking se
 - Smart automatic time-based (`07:00 – 20:00`) or manual Light/Dark theme switching without page reloads.
 - Full multi-language support (`EN`, `UA`, `RU`).
 - Responsive and adaptive layout for mobile phones, tablets, desktops, and ultrawide (`2K/4K`) displays.
-
----
 
 ## Technologies used:
 

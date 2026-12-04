@@ -6,8 +6,6 @@ All user data is stored securely in `Firebase`, while global state is managed us
 
 ![home](/img/tasks/main.png)
 
----
-
 ## Features:
 
 1\. **User Interface:**
@@ -63,8 +61,6 @@ All user data is stored securely in `Firebase`, while global state is managed us
 - Smooth animations and optimized performance even with large data sets.
 - Responsive interface for various screen sizes.
 
----
-
 ## Stages of Implementation:
 
 1. **Interface Design:**
@@ -84,8 +80,6 @@ All user data is stored securely in `Firebase`, while global state is managed us
 5. **Release:**
    - Building a release `APK` and publishing the project on `GitHub`.
 
----
-
 ## Advantages of Using:
 
 - Organized task management.
@@ -93,8 +87,6 @@ All user data is stored securely in `Firebase`, while global state is managed us
 - Convenient deadline control.
 - Data synchronization via `Firebase`.
 - Smooth user experience with loading indicators and animations.
-
----
 
 ## Technologies Used:
 

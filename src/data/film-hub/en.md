@@ -4,8 +4,6 @@ Film Hub is a website for searching and exploring movies and TV series. The plat
 
 ![Homepage](/img/film-hub/home-page.png)
 
----
-
 ## Features:
 
 1\. **Homepage:**
@@ -84,8 +82,6 @@ Film Hub is a website for searching and exploring movies and TV series. The plat
 
 ![Chat](/img/film-hub/chat.png)
 
----
-
 ## Color coding:
 
 - **Release date:**
@@ -96,8 +92,6 @@ Film Hub is a website for searching and exploring movies and TV series. The plat
   - Green — `8–10`
   - Orange — `5–7`
   - Red — `0–4`
-
----
 
 ## Stages of implementation:
 
@@ -128,8 +122,6 @@ Film Hub is a website for searching and exploring movies and TV series. The plat
 - Publish the site.
 - Monitor and update features based on user feedback.
 
----
-
 ## Advantages of using:
 
 - Quick access to movies and TV series information.
@@ -140,8 +132,6 @@ Film Hub is a website for searching and exploring movies and TV series. The plat
 - Color coding for easy visual perception of ratings and release dates.
 - Detailed information about media and people involved.
 - Responsive and adaptive design for different devices.
-
----
 
 ## Technologies used:
 

@@ -4,8 +4,6 @@ A site that demonstrates the skills, experience and implemented projects of the 
 
 ![header-hero](/img/portfolio/header-hero.png)
 
----
-
 ## Features:
 
 1\. **Interface:**
@@ -80,8 +78,6 @@ A site that demonstrates the skills, experience and implemented projects of the 
 
 ![skils](/img/portfolio/skills.png)
 
----
-
 ## Stages of implementation:
 
 1\. **Interface design:**
@@ -109,8 +105,6 @@ A site that demonstrates the skills, experience and implemented projects of the 
 
 ![menu](/img/portfolio/menu.png)
 
----
-
 ## Advantages of using:
 
 - Stylish design and adaptability for any device.
@@ -121,8 +115,6 @@ A site that demonstrates the skills, experience and implemented projects of the 
   convenient format.
 - Smooth animations and interactive elements that improve interaction with the
   site.
-
----
 
 ## Technologies used:
 

@@ -2,22 +2,22 @@
 
 ## Description:
 
-Maksym Osadchenko Portfolio is a modern personal developer portfolio website built with `Next.js` and `TypeScript`. The platform showcases full-stack, front-end, and mobile engineering projects with multi-criteria filtering, interactive case studies, a command palette (`Cmd+K`), bilingual support (EN/UA), and direct Telegram contact integration.
+Maksym Osadchenko Portfolio is a modern personal developer portfolio website built with `Next.js` and `TypeScript`. The platform showcases full-stack, front-end, and mobile engineering projects with multi-criteria filtering, interactive case studies, a command palette (`Cmd+K`), bilingual support (`EN`/`UA`), and direct Telegram contact integration.
 
 ## Features:
 
 1\. **Header & Navigation:**
 
-- Sticky header with smooth section navigation (Summary, Skills, Projects, Experience, Contacts).
-- Quick search & actions button (`Cmd+K` / `Ctrl+K`), instant language switcher (EN/UA), dark/light theme toggle, and Let's talk CTA button.
+- Sticky header with smooth section navigation (`Summary`, `Skills`, `Projects`, `Experience`, `Contacts`).
+- Quick search & actions button (`Cmd+K` / `Ctrl+K`), instant language switcher (`EN`/`UA`), dark/light theme toggle, and `Let's talk` CTA button.
 - Adaptive mobile drawer menu for smartphones and tablets.
 
 ![Header](./public/img/my-portfolio/header.png)
 
 2\. **Hero Section:**
 
-- Engineering status badge (Open to work • Odesa / Remote), animated headline, and role summary.
-- Direct CV downloads (CV Full-Stack and CV Front-End in EN/UA), View Projects button, and social links (GitHub, LinkedIn, Telegram).
+- Engineering status badge (`Open to work • Odesa / Remote`), animated headline, and role summary.
+- Direct `CV` downloads (`CV Full-Stack` and `CV Front-End` in `EN`/`UA`), `View Projects` button, and social links (`GitHub`, `LinkedIn`, `Telegram`).
 - Key experience statistics cards and an infinite dual-row tech-stack marquee.
 
 ![Hero](./public/img/my-portfolio/hero.png)
@@ -31,21 +31,21 @@ Maksym Osadchenko Portfolio is a modern personal developer portfolio website bui
 
 4\. **My Skills:**
 
-- Categorized technical skills matrix (Front-End, Back-End & Databases, Tools & Workflow).
+- Categorized technical skills matrix (`Front-End`, `Back-End & Databases`, `Tools & Workflow`).
 - Dedicated blocks for spoken languages with proficiency levels and soft skills.
 
 ![Skills](./public/img/my-portfolio/skills.png)
 
 5\. **My Projects:**
 
-- Interactive multi-criteria filtering by Stack (Front + Back, Front), Product (Website, Web App, Mobile App), Format (Individual, Team), and My Role (Full-Stack, Front-End, Team Lead), plus a one-click reset button.
-- Project cards displaying preview images, color-coded badges, role labels, technology tags, Case Study link, GitHub (Frontend & Backend), and Live Demo buttons.
+- Interactive multi-criteria filtering by `Stack` (`Front + Back`, `Front`), `Product` (`Website`, `Web App`, `Mobile App`), `Format` (`Individual`, `Team`), and `My Role` (`Full-Stack`, `Front-End`, `Team Lead`), plus a one-click reset button.
+- Project cards displaying preview images, color-coded badges, role labels, technology tags, `Case Study` link, `GitHub` (`Frontend` & `Backend`), and `Live Demo` buttons.
 
 ![Projects](./public/img/my-portfolio/projects.png)
 
 6\. **Project Details (`/projects/[slug]`):**
 
-- Dynamic case study pages rendering localized Markdown documentation (`en.md` / `ua.md`) via `react-markdown` and `remark-gfm`.
+- Dynamic case study pages rendering localized `Markdown` documentation (`en.md` / `ua.md`) via `react-markdown` and `remark-gfm`.
 - Displays full project architecture, REST API routes, screenshots, feature breakdowns, and direct repository/demo links.
 
 ![Project-details](./public/img/my-portfolio/project-details.png)
@@ -58,9 +58,9 @@ Maksym Osadchenko Portfolio is a modern personal developer portfolio website bui
 
 8\. **Let's Work Together (Contacts):**
 
-- Direct contact cards (Phone, Email with one-click copy and toast notification, Location).
-- Quick message templates (Job Offer, Project Inquiry, Just Say Hi) to speed up outreach.
-- Validated contact form (`Zod`) connected to a custom `/api/contact` route handler that sanitizes HTML input and delivers messages directly to a personal Telegram bot.
+- Direct contact cards (`Phone`, `Email` with one-click copy and toast notification, `Location`).
+- Quick message templates (`Job Offer`, `Project Inquiry`, `Just Say Hi`) to speed up outreach.
+- Validated contact form (`Zod`) connected to a custom `/api/contact` route handler that sanitizes HTML input and delivers messages directly to a personal `Telegram` bot.
 
 ![Contact](./public/img/my-portfolio/contact.png)
 
@@ -74,16 +74,16 @@ Maksym Osadchenko Portfolio is a modern personal developer portfolio website bui
 ## Color coding:
 
 - **Project Stack Badges:**
-  - Blue — Front + Back (Full-Stack)
-  - Emerald — Front (Front-End)
-  - Amber/Brown — Back (Back-End)
+  - Blue — `Front + Back` (`Full-Stack`)
+  - Emerald — `Front` (`Front-End`)
+  - Amber/Brown — `Back` (`Back-End`)
 - **Product Type Badges:**
-  - Lime — Web App
-  - Rose — Mobile App
-  - Zinc — Website
+  - Lime — `Web App`
+  - Rose — `Mobile App`
+  - Zinc — `Website`
 - **Collaboration Format Badges:**
-  - Cyan — Team
-  - Purple — Individual
+  - Cyan — `Team`
+  - Purple — `Individual`
 
 ## Stages of implementation:
 
@@ -95,9 +95,9 @@ Maksym Osadchenko Portfolio is a modern personal developer portfolio website bui
 2\. **Functionality Development:**
 
 - Built modular sections, responsive mobile drawer navigation, and multi-parameter project filtering.
-- Implemented bilingual EN/UA localization with `localStorage` persistence and dynamic Markdown case study loading.
+- Implemented bilingual `EN`/`UA` localization with `localStorage` persistence and dynamic `Markdown` case study loading.
 - Developed the `Cmd+K` command palette (`cmdk`) and footer-aware `ScrollToTopButton` (`Framer Motion`).
-- Created the `/api/contact` serverless endpoint with `Zod` schema validation, HTML escaping, and Telegram Bot API integration.
+- Created the `/api/contact` serverless endpoint with `Zod` schema validation, HTML escaping, and `Telegram Bot API` integration.
 
 3\. **Testing:**
 
@@ -105,14 +105,14 @@ Maksym Osadchenko Portfolio is a modern personal developer portfolio website bui
 
 4\. **Launch and support:**
 
-- Deployed on Vercel with environment variables configured for production Telegram notifications.
+- Deployed on `Vercel` with environment variables configured for production Telegram notifications.
 
 ## Advantages of using:
 
 - Fast, intuitive presentation of full-stack, front-end, and mobile projects with detailed technical case studies.
 - Multi-criteria filtering allowing recruiters and clients to quickly find relevant projects by stack, role, or format.
-- Instant communication via quick templates and real-time Telegram bot delivery without leaving the page.
-- Full EN/UA localization and dark/light theme support tailored for comfortable viewing on any device.
+- Instant communication via quick templates and real-time `Telegram` bot delivery without leaving the page.
+- Full `EN`/`UA` localization and dark/light theme support tailored for comfortable viewing on any device.
 
 ## Technologies used:
 
@@ -121,7 +121,7 @@ Maksym Osadchenko Portfolio is a modern personal developer portfolio website bui
    - `JavaScript`
 
 2. **Frameworks and Libraries:**
-   - `Next.js`
+   - `Next.js` (`App Router`)
    - `React`
    - `Tailwind CSS`
    - `Framer Motion`
@@ -133,12 +133,12 @@ Maksym Osadchenko Portfolio is a modern personal developer portfolio website bui
 
 3. **Validation & API Integration:**
    - `Zod`
-   - `Next.js Route Handlers` (REST API)
+   - `Next.js Route Handlers` (`REST API`)
    - `Telegram Bot API`
 
 4. **Safety:**
    - `HTTPS`
-   - Server-side input validation (`Zod`) & HTML escaping
+   - Server-side input validation (`Zod`) & `HTML` escaping
    - Environment variables isolation (`.env.local`)
 
 5. **Other technologies:**

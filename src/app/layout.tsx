@@ -31,7 +31,8 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${inter.variable} ${anton.variable} scroll-smooth`}>
+      className={`${inter.variable} ${anton.variable} scroll-smooth`}
+    >
       <body className="font-sans bg-bg-light text-ink-light dark:bg-bg-dark dark:text-ink-dark antialiased selection:bg-accent selection:text-white">
         <Providers>
           {children}

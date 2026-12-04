@@ -4,8 +4,8 @@
 
 :root {
   color-scheme: light;
-  --theme-bg: #e8e8e9;
-  --theme-surface: #f0f0f0;
+  --theme-bg: #dcdce0;
+  --theme-surface: #ebebef;
   --theme-ink: #292929;
   --theme-accent: #d97706;
   --theme-marquee: #fef3c7;
@@ -31,10 +31,10 @@
   --color-accent-auto: var(--theme-accent);
   --color-marquee: var(--theme-marquee);
 
-  /* Основные фоны и поверхности (полная совместимость со старыми классами) */
-  --color-bg-light: #e8e8e9;
+  /* Основные фоны и поверхности */
+  --color-bg-light: #dcdce0;
   --color-bg-dark: #1e2023;
-  --color-surface-light: #f0f0f0;
+  --color-surface-light: #ebebef;
   --color-surface-dark: #2a2d32;
 
   /* Основной текст */
@@ -90,12 +90,12 @@
   background-image:
     linear-gradient(
       to right,
-      color-mix(in srgb, var(--theme-accent) 6%, transparent) 1px,
+      color-mix(in srgb, var(--theme-accent) 8%, transparent) 1px,
       transparent 1px
     ),
     linear-gradient(
       to bottom,
-      color-mix(in srgb, var(--theme-accent) 6%, transparent) 1px,
+      color-mix(in srgb, var(--theme-accent) 8%, transparent) 1px,
       transparent 1px
     );
 }
@@ -128,5 +128,10 @@
 
   body {
     font-weight: 500;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
   }
 }

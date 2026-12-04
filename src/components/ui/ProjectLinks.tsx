@@ -1,10 +1,11 @@
 "use client";
 
-import React from "react";
-import { ExternalLink } from "lucide-react";
+import React, { useState } from "react";
+import { ExternalLink, Play } from "lucide-react";
 import type { ProjectItem } from "@/data/profile";
 import { useLocale } from "@/components/providers/Providers";
 import { GithubIcon } from "@/components/ui/BrandIcons";
+import { VideoDemoModal } from "@/components/ui/VideoDemoModal";
 
 interface ProjectLinksProps {
   project: ProjectItem;
@@ -12,68 +13,98 @@ interface ProjectLinksProps {
 }
 
 export function ProjectLinks({ project, size = "sm" }: ProjectLinksProps) {
-  const { locale, t } = useLocale();
+  const { t } = useLocale();
+  const [videoOpen, setVideoOpen] = useState(false);
+
+  const linksCount = [
+    project.frontendGithubUrl,
+    project.backendGithubUrl,
+    project.videoDemoUrl,
+    project.liveDemoUrl,
+  ].filter(Boolean).length;
 
   const isSmall = size === "sm";
   const btnClass = isSmall
-    ? "inline-flex items-center justify-center gap-1.5 h-8 px-3 rounded-lg text-xs leading-none"
-    : "inline-flex items-center justify-center gap-2 h-11 px-5 rounded-xl text-sm font-medium leading-none";
+    ? `inline-flex items-center justify-center ${
+        linksCount >= 4 ? "gap-1 px-2.5" : "gap-1.5 px-3"
+      } h-8 rounded-lg text-xs leading-none whitespace-nowrap`
+    : "inline-flex items-center justify-center gap-2 h-11 px-5 rounded-xl text-sm font-medium leading-none whitespace-nowrap";
   const iconClass = isSmall ? "w-3.5 h-3.5 shrink-0" : "w-4 h-4 shrink-0";
   const repoBgClass = isSmall
     ? "bg-bg-light dark:bg-bg-dark hover:text-accent transition-colors"
     : "bg-surface-light dark:bg-surface-dark hover:text-accent transition-colors";
 
-  const frontendLabel = project.backendGithubUrl
-    ? isSmall
-      ? "Frontend"
-      : locale === "en"
-        ? "Frontend GitHub"
-        : "GitHub (Клієнт)"
-    : t.projects.sourceCode;
-
-  const backendLabel = isSmall
-    ? "Backend"
-    : locale === "en"
-      ? "Backend GitHub"
-      : "GitHub (Сервер)";
+  const containerLayout = !isSmall
+    ? linksCount >= 4
+      ? "grid grid-cols-2 sm:flex sm:flex-wrap sm:items-center sm:justify-end gap-3 sm:gap-4"
+      : "flex flex-wrap items-center justify-center sm:justify-end gap-3 sm:gap-4"
+    : linksCount >= 4
+      ? "grid grid-cols-2 @[510px]:flex @[510px]:items-center @[510px]:justify-end gap-1.5"
+      : "flex flex-wrap items-center justify-center @[435px]:justify-end gap-2";
 
   return (
-    <div
-      className={`flex flex-wrap items-center ${isSmall ? "justify-center gap-2" : "gap-4"}`}
-    >
-      <a
-        href={project.githubUrl}
-        target="_blank"
-        rel="noreferrer"
-        className={`${btnClass} ${repoBgClass}`}
-      >
-        <GithubIcon className={iconClass} />
-        <span>{frontendLabel}</span>
-      </a>
+    <>
+      <div className={containerLayout}>
+        {project.frontendGithubUrl && (
+          <a
+            href={project.frontendGithubUrl}
+            target="_blank"
+            rel="noreferrer"
+            className={`${btnClass} ${repoBgClass}`}
+          >
+            <GithubIcon className={iconClass} />
+            <span>Frontend</span>
+          </a>
+        )}
 
-      {project.backendGithubUrl && (
-        <a
-          href={project.backendGithubUrl}
-          target="_blank"
-          rel="noreferrer"
-          className={`${btnClass} ${repoBgClass}`}
-        >
-          <GithubIcon className={iconClass} />
-          <span>{backendLabel}</span>
-        </a>
-      )}
+        {project.backendGithubUrl && (
+          <a
+            href={project.backendGithubUrl}
+            target="_blank"
+            rel="noreferrer"
+            className={`${btnClass} ${repoBgClass}`}
+          >
+            <GithubIcon className={iconClass} />
+            <span>Backend</span>
+          </a>
+        )}
 
-      {project.liveUrl && (
-        <a
-          href={project.liveUrl}
-          target="_blank"
-          rel="noreferrer"
-          className={`${btnClass} bg-accent text-white hover:bg-accent-hover transition-colors`}
-        >
-          <ExternalLink className={iconClass} />
-          <span>{t.projects.liveDemo}</span>
-        </a>
+        {project.videoDemoUrl && (
+          <button
+            type="button"
+            onClick={() => setVideoOpen(true)}
+            className={`${btnClass} ${
+              !project.liveDemoUrl
+                ? "bg-accent text-white hover:bg-accent-hover transition-colors"
+                : repoBgClass
+            }`}
+          >
+            <Play className={iconClass} />
+            <span>Video Demo</span>
+          </button>
+        )}
+
+        {project.liveDemoUrl && (
+          <a
+            href={project.liveDemoUrl}
+            target="_blank"
+            rel="noreferrer"
+            className={`${btnClass} bg-accent text-white hover:bg-accent-hover transition-colors`}
+          >
+            <ExternalLink className={iconClass} />
+            <span>{t.projects.liveDemo}</span>
+          </a>
+        )}
+      </div>
+
+      {project.videoDemoUrl && (
+        <VideoDemoModal
+          open={videoOpen}
+          onClose={() => setVideoOpen(false)}
+          title={project.title}
+          videoUrl={project.videoDemoUrl}
+        />
       )}
-    </div>
+    </>
   );
 }

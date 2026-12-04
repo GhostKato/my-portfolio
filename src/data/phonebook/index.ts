@@ -50,8 +50,8 @@ export const phonebookProject: ProjectItem = {
       "Миттєвий пошук, фільтрація обраних контактів та адаптивний дизайн для всіх пристроїв",
     ],
   },
-  githubUrl: "https://github.com/GhostKato/phonebook",
+  frontendGithubUrl: "https://github.com/GhostKato/phonebook",
   backendGithubUrl: "https://github.com/GhostKato/server-phonebook",
-  liveUrl: "https://phonebook-seven-mu.vercel.app",
-  image: "/img/phonebook/title.png",
+  liveDemoUrl: "https://phonebook-seven-mu.vercel.app",
+  imageTitle: "/img/phonebook/title.png",
 };

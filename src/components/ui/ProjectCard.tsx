@@ -23,7 +23,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
           className="relative h-52 sm:h-60 rounded-xl bg-gradient-to-br from-accent/20 to-bg-dark mb-6 overflow-hidden flex items-center justify-center"
         >
           <img
-            src={project.image}
+            src={project.imageTitle}
             alt={project.title}
             onError={(e) => {
               e.currentTarget.style.display = "none";

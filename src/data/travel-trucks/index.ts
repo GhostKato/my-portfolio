@@ -44,7 +44,7 @@ export const travelTrucksProject: ProjectItem = {
       "Інтерактивна форма бронювання з календарем та валідацією через Formik + Yup",
     ],
   },
-  githubUrl: "https://github.com/GhostKato/travel-trucks",
-  liveUrl: "https://travel-trucks-one-phi.vercel.app",
-  image: "/img/travel-trucks/title.png",
+  frontendGithubUrl: "https://github.com/GhostKato/travel-trucks",
+  liveDemoUrl: "https://travel-trucks-one-phi.vercel.app",
+  imageTitle: "/img/travel-trucks/title.png",
 };

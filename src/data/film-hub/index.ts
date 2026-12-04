@@ -45,7 +45,7 @@ export const filmHubProject: ProjectItem = {
       "Вбудований чат реального часу з індикаторами набору тексту, статусом прочитання та рекомендаціями",
     ],
   },
-  githubUrl: "https://github.com/GhostKato/film-hub",
-  liveUrl: "https://film-hub-two.vercel.app",
-  image: "/img/film-hub/title.png",
+  frontendGithubUrl: "https://github.com/GhostKato/film-hub",
+  liveDemoUrl: "https://film-hub-two.vercel.app",
+  imageTitle: "/img/film-hub/title.png",
 };

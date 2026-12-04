@@ -115,6 +115,18 @@ function ProjectDetailContent() {
             </div>
           </div>
         )}
+
+        <div className="mt-12 pt-8 border-t border-black/10 dark:border-white/10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
+          <Link
+            href="/#projects"
+            className="inline-flex items-center justify-center sm:justify-start gap-2 text-sm opacity-75 hover:text-accent transition-colors shrink-0"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            {locale === "en" ? "Back to projects" : "Назад до проєктів"}
+          </Link>
+
+          <ProjectLinks project={project} size="md" />
+        </div>
       </main>
     </PageShell>
   );

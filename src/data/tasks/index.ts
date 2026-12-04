@@ -43,7 +43,8 @@ export const tasksProject: ProjectItem = {
       "Збереження темної/світлої теми та мови (EN/UA) локально через Redux Persist",
     ],
   },
-  githubUrl: "https://github.com/GhostKato/tasks",
-  liveUrl: "https://appetize.io/app/b_wvyzgxkztwgywd6ybo4bahagpm",
-  image: "/img/tasks/title.png",
+  frontendGithubUrl: "https://github.com/GhostKato/tasks",
+  liveDemoUrl: "https://appetize.io/app/b_wvyzgxkztwgywd6ybo4bahagpm",
+  videoDemoUrl: "https://youtu.be/r7Qv2aw3nQ0",
+  imageTitle: "/img/tasks/title.png",
 };

@@ -41,7 +41,7 @@ export const watchCharmProject: ProjectItem = {
       "Повністю адаптивна верстка для смартфонів, планшетів та десктопів",
     ],
   },
-  githubUrl: "https://github.com/GhostKato/watch-charm",
-  liveUrl: "https://watch-charm.vercel.app",
-  image: "/img/watch-charm/title.png",
+  frontendGithubUrl: "https://github.com/GhostKato/watch-charm",
+  liveDemoUrl: "https://watch-charm.vercel.app",
+  imageTitle: "/img/watch-charm/title.png",
 };

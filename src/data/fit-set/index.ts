@@ -46,7 +46,7 @@ export const fitSetProject: ProjectItem = {
       "Автоматичне перемикання денної/нічної теми за часом доби (07:00–20:00) та мультимовність (EN/UA/RU)",
     ],
   },
-  githubUrl: "https://github.com/GhostKato/fit-set",
-  liveUrl: "https://fit-set.vercel.app",
-  image: "/img/fit-set/title.png",
+  frontendGithubUrl: "https://github.com/GhostKato/fit-set",
+  liveDemoUrl: "https://fit-set.vercel.app",
+  imageTitle: "/img/fit-set/title.png",
 };

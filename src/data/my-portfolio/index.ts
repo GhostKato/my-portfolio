@@ -45,7 +45,7 @@ export const myPortfolioProject: ProjectItem = {
       "Валідований API-роут /api/contact із Zod, екрануванням HTML та миттєвою доставкою у Telegram-бот",
     ],
   },
-  githubUrl: "https://github.com/GhostKato/my-portfolio",
-  liveUrl: "https://my-portfolio-omega-six-32.vercel.app",
-  image: "/img/my-portfolio/title.png",
+  frontendGithubUrl: "https://github.com/GhostKato/my-portfolio",
+  liveDemoUrl: "https://my-portfolio-omega-six-32.vercel.app",
+  imageTitle: "/img/my-portfolio/title.png",
 };

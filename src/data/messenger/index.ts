@@ -52,8 +52,8 @@ export const messengerProject: ProjectItem = {
       "Глибока персоналізація інтерфейсу: вибір кольору панелі, фону чату та звукових сповіщень",
     ],
   },
-  githubUrl: "https://github.com/GhostKato/messenger",
+  frontendGithubUrl: "https://github.com/GhostKato/messenger",
   backendGithubUrl: "https://github.com/GhostKato/server-messenger",
-  liveUrl: "https://messenger-uau5.vercel.app",
-  image: "/img/messenger/title.png",
+  liveDemoUrl: "https://messenger-uau5.vercel.app",
+  imageTitle: "/img/messenger/title.png",
 };

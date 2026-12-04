@@ -49,8 +49,8 @@ export const taskProProject: ProjectItem = {
       "Інтеграція Google-авторизації, кастомні шпалери для дощок та збереження тем інтерфейсу",
     ],
   },
-  githubUrl: "https://github.com/MaksymOvcharenko/TaskProFrontend",
+  frontendGithubUrl: "https://github.com/MaksymOvcharenko/TaskProFrontend",
   backendGithubUrl: "https://github.com/BilousPM/task-manager-backend",
-  liveUrl: "https://task-pro-frontend-iota.vercel.app",
-  image: "/img/task-pro/title.png",
+  liveDemoUrl: "https://task-pro-frontend-iota.vercel.app",
+  imageTitle: "/img/task-pro/title.png",
 };

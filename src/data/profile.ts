@@ -30,10 +30,11 @@ export interface ProjectItem {
   shortDescription: Record<Locale, string>;
   fullDescription: Record<Locale, string>;
   highlights: Record<Locale, string[]>;
-  githubUrl: string;
+  frontendGithubUrl?: string;
   backendGithubUrl?: string;
-  liveUrl?: string;
-  image: string;
+  liveDemoUrl?: string;
+  videoDemoUrl?: string;
+  imageTitle: string;
 }
 
 export const PERSONAL_INFO = {

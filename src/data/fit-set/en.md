@@ -54,6 +54,7 @@ Fit Set is a web application for managing personal workout programs, tracking se
 ![Exercises](/img/fit-set/exercises-page.png)
 
 ![Exercise-form](/img/fit-set/exercise-form.png)
+
 5\. **Nutrition page:**
 
 - Structured food and meal database categorized into 8 groups: `Simple Carbs`, `Complex Carbs`, `Protein`, `Fats`, `Fiber`, `Sauce`, `Shakes`, and `Dessert`.

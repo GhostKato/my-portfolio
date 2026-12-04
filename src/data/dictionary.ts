@@ -118,6 +118,8 @@ export const DICT_EN = {
     viewCase: "Case Study",
     liveDemo: "Live Demo",
     sourceCode: "GitHub",
+    showMore: "Show more",
+    showLess: "Show less",
   },
   contact: {
     titleMain: "Let's",
@@ -275,6 +277,8 @@ export const DICT_UA = {
     viewCase: "Детальніше",
     liveDemo: "Live Demo",
     sourceCode: "GitHub",
+    showMore: "Показати ще",
+    showLess: "Згорнути",
   },
   contact: {
     titleMain: "Працюймо",

@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useSyncExternalStore } from "react";
-import { RotateCcw } from "lucide-react";
+import { RotateCcw, ChevronDown, ChevronUp } from "lucide-react";
 import {
   ALL_PROJECTS,
   type ProjectCollaborationType,
@@ -18,11 +18,15 @@ type ProjectTypeFilter = "all" | ProjectType;
 type CollaborationFilter = "all" | ProjectCollaborationType;
 type MyRoleFilter = "all" | ProjectRoleType | "team-lead";
 
+const INITIAL_VISIBLE = 4;
+const LOAD_STEP = 4;
+
 interface StoredFilters {
   stack: ProjectStackFilter;
   projectType: ProjectTypeFilter;
   collaboration: CollaborationFilter;
   role: MyRoleFilter;
+  visibleCount: number;
 }
 
 const DEFAULT_FILTERS: StoredFilters = {
@@ -30,6 +34,7 @@ const DEFAULT_FILTERS: StoredFilters = {
   projectType: "all",
   collaboration: "all",
   role: "all",
+  visibleCount: INITIAL_VISIBLE,
 };
 
 const STORAGE_KEY = "portfolio-project-filters";
@@ -45,6 +50,11 @@ function readStoredFilters(): StoredFilters {
       projectType: parsed.projectType ?? "all",
       collaboration: parsed.collaboration ?? "all",
       role: parsed.role ?? "all",
+      visibleCount:
+        typeof parsed.visibleCount === "number" &&
+        parsed.visibleCount >= INITIAL_VISIBLE
+          ? parsed.visibleCount
+          : INITIAL_VISIBLE,
     };
   } catch {
     return DEFAULT_FILTERS;
@@ -77,6 +87,7 @@ export function ProjectsSection() {
     projectType: projectTypeFilter,
     collaboration: collaborationFilter,
     role: roleFilter,
+    visibleCount,
   } = filters;
 
   const updateFilters = (updater: (prev: StoredFilters) => StoredFilters) => {
@@ -135,6 +146,7 @@ export function ProjectsSection() {
       collaboration: val,
       role:
         val === "individual" && prev.role === "team-lead" ? "all" : prev.role,
+      visibleCount: INITIAL_VISIBLE,
     }));
   };
 
@@ -143,6 +155,7 @@ export function ProjectsSection() {
       ...prev,
       role: val,
       collaboration: val === "team-lead" ? "team" : prev.collaboration,
+      visibleCount: INITIAL_VISIBLE,
     }));
   };
 
@@ -166,6 +179,12 @@ export function ProjectsSection() {
     return matchStack && matchProjectType && matchCollaboration && matchRole;
   });
 
+  const visibleProjects = filtered.slice(0, visibleCount);
+  const remainingCount = filtered.length - visibleProjects.length;
+  const canShowLess =
+    filtered.length > INITIAL_VISIBLE &&
+    visibleProjects.length > INITIAL_VISIBLE;
+
   const hasActiveFilters =
     stackFilter !== "all" ||
     projectTypeFilter !== "all" ||
@@ -176,6 +195,20 @@ export function ProjectsSection() {
     updateFilters(() => DEFAULT_FILTERS);
   };
 
+  const handleShowMore = () => {
+    updateFilters((prev) => ({
+      ...prev,
+      visibleCount: prev.visibleCount + LOAD_STEP,
+    }));
+  };
+
+  const handleShowLess = () => {
+    updateFilters((prev) => ({
+      ...prev,
+      visibleCount: INITIAL_VISIBLE,
+    }));
+    document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" });
+  };
   return (
     <section
       id="projects"
@@ -193,7 +226,11 @@ export function ProjectsSection() {
             prefix={t.projects.filters.stackLabel}
             value={stackFilter}
             onChange={(val) =>
-              updateFilters((prev) => ({ ...prev, stack: val }))
+              updateFilters((prev) => ({
+                ...prev,
+                stack: val,
+                visibleCount: INITIAL_VISIBLE,
+              }))
             }
             options={stackOptions}
           />
@@ -202,7 +239,11 @@ export function ProjectsSection() {
             prefix={t.projects.filters.projectTypeLabel}
             value={projectTypeFilter}
             onChange={(val) =>
-              updateFilters((prev) => ({ ...prev, projectType: val }))
+              updateFilters((prev) => ({
+                ...prev,
+                projectType: val,
+                visibleCount: INITIAL_VISIBLE,
+              }))
             }
             options={projectTypeOptions}
           />
@@ -232,16 +273,44 @@ export function ProjectsSection() {
         </div>
       </div>
 
-      {filtered.length > 0 ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {filtered.map((project, index) => (
-            <ProjectCard
-              key={project.slug}
-              project={project}
-              priority={index < 4}
-            />
-          ))}
-        </div>
+      {visibleProjects.length > 0 ? (
+        <>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            {visibleProjects.map((project, index) => (
+              <ProjectCard
+                key={project.slug}
+                project={project}
+                priority={index < 4}
+              />
+            ))}
+          </div>
+
+          {(remainingCount > 0 || canShowLess) && (
+            <div className="mt-10 flex flex-col w-full max-w-[220px] mx-auto sm:max-w-none sm:w-auto sm:flex-row items-center justify-center gap-3 sm:gap-4">
+              {canShowLess && (
+                <button
+                  type="button"
+                  onClick={handleShowLess}
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 h-11 px-5 rounded-xl text-sm font-medium leading-none whitespace-nowrap bg-surface-light dark:bg-surface-dark hover:text-accent transition-colors">
+                  <span>{t.projects.showLess}</span>
+                  <ChevronUp className="w-4 h-4 shrink-0" />
+                </button>
+              )}
+
+              {remainingCount > 0 && (
+                <button
+                  type="button"
+                  onClick={handleShowMore}
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 h-11 px-5 rounded-xl text-sm font-medium leading-none whitespace-nowrap bg-accent text-white hover:bg-accent-hover transition-colors">
+                  <span>
+                    {t.projects.showMore} ({remainingCount})
+                  </span>
+                  <ChevronDown className="w-4 h-4 shrink-0" />
+                </button>
+              )}
+            </div>
+          )}
+        </>
       ) : (
         <div className="p-12 rounded-2xl bg-surface-light/50 dark:bg-surface-dark/50 border border-black/5 dark:border-white/5 text-center space-y-4">
           <p className="text-base sm:text-lg opacity-75">

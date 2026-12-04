@@ -51,18 +51,11 @@ export function HeroSection() {
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.3 }}
-          className="flex flex-wrap items-center gap-3 sm:gap-4 mb-12">
-          <Link
-            href="#projects"
-            className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-accent hover:bg-accent-hover text-white font-medium uppercase text-xs sm:text-sm tracking-wider transition-colors">
-            {t.hero.ctaPrimary}
-            <ArrowDownRight className="w-4 h-4" />
-          </Link>
-
+          className="flex flex-wrap items-center justify-center sm:justify-start gap-3 sm:gap-4 mb-12">
           <a
             href={PERSONAL_INFO.cvFiles.fullstack[locale]}
             download
-            className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-surface-light dark:bg-surface-dark hover:border-accent border border-transparent font-medium uppercase text-xs sm:text-sm tracking-wider transition-all">
+            className="order-1 inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-surface-light dark:bg-surface-dark hover:border-accent border border-transparent font-medium uppercase text-xs sm:text-sm tracking-wider transition-all">
             <FileDown className="w-4 h-4 text-accent" />
             {t.hero.ctaFullstack}
           </a>
@@ -70,12 +63,21 @@ export function HeroSection() {
           <a
             href={PERSONAL_INFO.cvFiles.frontend[locale]}
             download
-            className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-surface-light dark:bg-surface-dark hover:border-accent border border-transparent font-medium uppercase text-xs sm:text-sm tracking-wider transition-all">
+            className="order-1 inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-surface-light dark:bg-surface-dark hover:border-accent border border-transparent font-medium uppercase text-xs sm:text-sm tracking-wider transition-all">
             <FileDown className="w-4 h-4 text-accent" />
             {t.hero.ctaFrontend}
           </a>
 
-          <div className="flex items-center gap-2 lg:ml-auto">
+          <div className="order-3 lg:order-2 basis-full lg:basis-auto flex justify-center sm:justify-start">
+            <Link
+              href="#projects"
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-accent hover:bg-accent-hover text-white font-medium uppercase text-xs sm:text-sm tracking-wider transition-colors">
+              {t.hero.ctaPrimary}
+              <ArrowDownRight className="w-4 h-4" />
+            </Link>
+          </div>
+
+          <div className="order-2 lg:order-3 basis-full sm:basis-auto flex items-center justify-center gap-2 sm:ml-auto">
             <a
               href={PERSONAL_INFO.socials.linkedin}
               target="_blank"

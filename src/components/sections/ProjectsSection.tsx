@@ -179,8 +179,7 @@ export function ProjectsSection() {
   return (
     <section
       id="projects"
-      className="py-20 sm:py-28 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
-    >
+      className="py-20 sm:py-28 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div className="flex flex-col gap-6 mb-12">
         <h2 className="font-display text-4xl sm:text-6xl lg:text-7xl uppercase tracking-wide">
           {t.projects.titleMain}{" "}
@@ -226,8 +225,7 @@ export function ProjectsSection() {
             type="button"
             onClick={resetFilters}
             disabled={!hasActiveFilters}
-            className="inline-flex items-center justify-center gap-1.5 h-10 px-3.5 rounded-xl text-xs font-medium leading-none whitespace-nowrap shrink-0 border border-transparent bg-surface-light dark:bg-surface-dark transition-colors enabled:hover:border-accent/60 enabled:hover:text-accent enabled:dark:hover:text-accent-bright disabled:opacity-40 disabled:cursor-not-allowed"
-          >
+            className="inline-flex items-center justify-center gap-1.5 h-10 px-3.5 rounded-xl text-xs font-medium leading-none whitespace-nowrap shrink-0 border border-transparent bg-surface-light dark:bg-surface-dark transition-colors enabled:hover:border-accent/60 enabled:hover:text-accent enabled:dark:hover:text-accent-bright disabled:opacity-40 disabled:cursor-not-allowed">
             <RotateCcw className="w-3.5 h-3.5 shrink-0" />
             <span>{t.projects.filters.reset}</span>
           </button>
@@ -240,7 +238,7 @@ export function ProjectsSection() {
             <ProjectCard
               key={project.slug}
               project={project}
-              priority={index < 2}
+              priority={index < 4}
             />
           ))}
         </div>
@@ -254,8 +252,7 @@ export function ProjectsSection() {
           <button
             type="button"
             onClick={resetFilters}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-accent text-white text-sm font-medium hover:bg-accent-hover transition-colors"
-          >
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-accent text-white text-sm font-medium hover:bg-accent-hover transition-colors">
             <RotateCcw className="w-4 h-4" />
             <span>{t.projects.filters.reset}</span>
           </button>

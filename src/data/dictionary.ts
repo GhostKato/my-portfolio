@@ -34,19 +34,29 @@ export const DICT_EN = {
     educationTitle: "Education",
     education: [
       {
-        period: "2023 – 2024",
-        title: "Full-Stack developer",
-        place: "IT School GoIT",
-      },
-      {
         period: "2009 – 2014",
         title: "Specialist's degree, Computer systems and networks",
         place: "Kherson National Technical University",
+      },
+      {
+        period: "2023 – 2024",
+        title: "Full-Stack developer",
+        place: "IT School GoIT",
       },
     ],
     experienceTitle: "Work Experience",
     achievementLabel: "Achievements",
     experience: [
+      {
+        period: "Aug 2014 – Aug 2015",
+        title: "Radio Engineer",
+        company: "Cobra Guard Service",
+        responsibilities: [
+          "Radio communication equipment maintenance",
+          "Video surveillance system servicing",
+        ],
+        achievement: "Provided reliable radio communication",
+      },
       {
         period: "Jan 2019 – Dec 2023",
         title: "Network Technician",
@@ -58,14 +68,15 @@ export const DICT_EN = {
         achievement: "Strong client communication skills",
       },
       {
-        period: "Aug 2014 – Aug 2015",
-        title: "Radio Engineer",
-        company: "Cobra Guard Service",
+        period: "Nov 2024 – Present",
+        title: "Junior Full-Stack & Front-End Developer",
+        company: "Freelance / Independent Development",
         responsibilities: [
-          "Radio communication equipment maintenance",
-          "Video surveillance system servicing",
+          "Building responsive web & mobile apps with TypeScript, React, Next.js, Vue & Node.js",
+          "Delivered 11 projects (3 team as Team Lead & 8 individual) with REST API & WebSockets",
         ],
-        achievement: "Provided reliable radio communication",
+        achievement:
+          "End-to-end architecture & deployment of full-stack products",
       },
     ],
     localTimeLabel: "Local time in Odesa",
@@ -193,19 +204,29 @@ export const DICT_UA = {
     educationTitle: "Освіта",
     education: [
       {
-        period: "2023 – 2024",
-        title: "Full-Stack розробник",
-        place: "IT School GoIT",
-      },
-      {
         period: "2009 – 2014",
         title: "Спеціаліст, Комп'ютерні системи та мережі",
         place: "Херсонський національний технічний університет",
+      },
+      {
+        period: "2023 – 2024",
+        title: "Full-Stack розробник",
+        place: "IT School GoIT",
       },
     ],
     experienceTitle: "Досвід роботи",
     achievementLabel: "Досягнення",
     experience: [
+      {
+        period: "Серп 2014 – Серп 2015",
+        title: "Радіоінженер",
+        company: "Служба охорони Кобра",
+        responsibilities: [
+          "Технічне обслуговування засобів радіозв'язку",
+          "Обслуговування систем відеоспостереження",
+        ],
+        achievement: "Забезпечення надійного радіозв'язку",
+      },
       {
         period: "Січ 2019 – Груд 2023",
         title: "Технік мереж",
@@ -217,14 +238,14 @@ export const DICT_UA = {
         achievement: "Ефективна комунікація з клієнтами",
       },
       {
-        period: "Серп 2014 – Серп 2015",
-        title: "Радіоінженер",
-        company: "Служба охорони Кобра",
+        period: "Лис 2024 – Теперішній час",
+        title: "Junior Full-Stack та Front-End розробник",
+        company: "Freelance / Незалежна розробка",
         responsibilities: [
-          "Технічне обслуговування засобів радіозв'язку",
-          "Обслуговування систем відеоспостереження",
+          "Розробка адаптивних веб- та мобільних додатків на TypeScript, React, Next.js, Vue та Node.js",
+          "Реалізація 11 проєктів (3 командних у ролі Team Lead та 8 індивідуальних) з REST API та WebSockets",
         ],
-        achievement: "Забезпечення надійного радіозв'язку",
+        achievement: "Повний цикл створення та деплою сучасних продуктів",
       },
     ],
     localTimeLabel: "Місцевий час в Одесі",

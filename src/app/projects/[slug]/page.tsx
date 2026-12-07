@@ -49,13 +49,12 @@ function ProjectDetailContent() {
       <main className="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20">
         <Link
           href="/#projects"
-          className="inline-flex items-center gap-2 text-sm opacity-75 hover:text-accent mb-8"
-        >
+          className="inline-flex items-center gap-2 text-sm opacity-75 hover:text-accent mb-8">
           <ArrowLeft className="w-4 h-4" />
           {locale === "en" ? "Back to projects" : "Назад до проєктів"}
         </Link>
 
-        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 mb-3">
+        <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-x-4 gap-y-3 mb-3">
           <h1 className="font-display text-4xl sm:text-6xl uppercase tracking-wide">
             {project.title}
           </h1>
@@ -74,8 +73,7 @@ function ProjectDetailContent() {
           {project.technologies.map((tech) => (
             <span
               key={tech}
-              className="px-3 py-1 rounded-lg text-xs font-medium bg-surface-light dark:bg-surface-dark"
-            >
+              className="px-3 py-1 rounded-lg text-xs font-medium bg-surface-light dark:bg-surface-dark">
               {tech}
             </span>
           ))}
@@ -119,8 +117,7 @@ function ProjectDetailContent() {
         <div className="mt-12 pt-8 border-t border-black/10 dark:border-white/10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
           <Link
             href="/#projects"
-            className="inline-flex items-center justify-center sm:justify-start gap-2 text-sm opacity-75 hover:text-accent transition-colors shrink-0"
-          >
+            className="inline-flex items-center justify-center sm:justify-start gap-2 text-sm opacity-75 hover:text-accent transition-colors shrink-0">
             <ArrowLeft className="w-4 h-4" />
             {locale === "en" ? "Back to projects" : "Назад до проєктів"}
           </Link>
@@ -139,8 +136,7 @@ export default function ProjectDetailPage() {
         <div className="min-h-screen flex items-center justify-center opacity-60">
           Loading...
         </div>
-      }
-    >
+      }>
       <ProjectDetailContent />
     </Suspense>
   );

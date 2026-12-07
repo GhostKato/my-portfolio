@@ -3,6 +3,7 @@
 import React, {
   createContext,
   useContext,
+  useEffect,
   useState,
   useSyncExternalStore,
 } from "react";
@@ -33,6 +34,10 @@ export function Providers({ children }: { children: React.ReactNode }) {
 
   const locale: Locale = overrideLocale ?? savedLocale;
 
+  useEffect(() => {
+    document.documentElement.lang = locale === "ua" ? "uk" : "en";
+  }, [locale]);
+
   const setLocale = (lang: Locale) => {
     setOverrideLocale(lang);
     localStorage.setItem("portfolio-locale", lang);
@@ -45,8 +50,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
           locale,
           setLocale,
           t: DICTIONARY[locale],
-        }}
-      >
+        }}>
         {children}
       </LocaleContext.Provider>
     </NextThemesProvider>

@@ -41,7 +41,7 @@ export function ProjectLinks({ project, size = "sm" }: ProjectLinksProps) {
       : "flex flex-wrap items-center justify-center lg:justify-end gap-3 lg:gap-4"
     : linksCount >= 4
       ? "grid grid-cols-2 @[560px]:flex @[560px]:items-center @[560px]:justify-end gap-1.5"
-      : "flex flex-wrap items-center justify-center @[435px]:justify-end gap-2";
+      : "flex flex-wrap items-center justify-center @[500px]:justify-end gap-2";
 
   return (
     <>

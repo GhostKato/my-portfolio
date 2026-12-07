@@ -94,7 +94,7 @@ export function ProjectCard({ project, priority = false }: ProjectCardProps) {
       </div>
 
       <div className="pt-4 border-t border-black/10 dark:border-white/10">
-        <div className="flex flex-col-reverse items-center @[435px]:flex-row @[435px]:justify-between gap-7 @[435px]:gap-3">
+        <div className="flex flex-col-reverse items-center @[500px]:flex-row @[500px]:justify-between gap-7 @[500px]:gap-3">
           <Link
             href={`/projects/${project.slug}`}
             className="inline-flex items-center gap-1.5 text-sm font-medium text-accent dark:text-accent-bright hover:underline shrink-0">

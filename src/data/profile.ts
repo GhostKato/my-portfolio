@@ -167,7 +167,6 @@ export const LANGUAGES = [
 ] as const;
 
 export const ALL_PROJECTS: ProjectItem[] = [
-  myPortfolioProject,
   fitSetProject,
   filmHubProject,
   tasksProject,
@@ -176,6 +175,7 @@ export const ALL_PROJECTS: ProjectItem[] = [
   taskProProject,
   portfolioProject,
   greenHarvestProject,
+  myPortfolioProject,
   watchCharmProject,
   travelTrucksProject,
 ];

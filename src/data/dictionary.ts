@@ -181,7 +181,7 @@ export const DICT_UA = {
   hero: {
     badge: "Відкритий до пропозицій • Одеса / Remote",
     greeting: "Привіт, я",
-    title: "Full-Stack розробник",
+    title: "Full-Stack Developer",
     subtitle:
       "Створюю швидкі, адаптивні та надійні вебзастосунки — від чистого UI на Next.js, React, Vue.js та Nuxt.js до серверної частини на Node.js та WebSockets.",
     ctaPrimary: "Дивитись проєкти",

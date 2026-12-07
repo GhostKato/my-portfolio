@@ -44,10 +44,10 @@ export function ProjectBadges({ project, size = "sm" }: ProjectBadgesProps) {
   const sizeClasses =
     size === "sm" ? "h-6 px-2.5 text-[11px]" : "h-7 px-3 text-xs";
 
-  const baseClass = `inline-flex items-center justify-center rounded-md border font-medium uppercase tracking-wider leading-none ${sizeClasses}`;
+  const baseClass = `inline-flex items-center justify-center rounded-md border font-medium uppercase tracking-wider leading-none whitespace-nowrap ${sizeClasses}`;
 
   return (
-    <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+    <div className="flex flex-wrap min-[380px]:flex-nowrap items-center gap-1.5 sm:gap-2">
       {/* 1. Архитектура */}
       <span className={`${baseClass} ${STACK_TYPE_STYLES[project.stackType]}`}>
         {t.projects.stackBadges[project.stackType]}
@@ -55,15 +55,13 @@ export function ProjectBadges({ project, size = "sm" }: ProjectBadgesProps) {
 
       {/* 2. Тип продукта */}
       <span
-        className={`${baseClass} ${PROJECT_TYPE_STYLES[project.projectType]}`}
-      >
+        className={`${baseClass} ${PROJECT_TYPE_STYLES[project.projectType]}`}>
         {t.projects.appTypes[project.projectType]}
       </span>
 
       {/* 3. Формат работы */}
       <span
-        className={`${baseClass} ${COLLABORATION_STYLES[project.collaborationType]}`}
-      >
+        className={`${baseClass} ${COLLABORATION_STYLES[project.collaborationType]}`}>
         {t.projects.types[project.collaborationType]}
       </span>
     </div>

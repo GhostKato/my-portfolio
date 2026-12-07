@@ -10,7 +10,7 @@ export const tasksProject: ProjectItem = {
   isTeamLead: false,
   role: {
     en: "Mobile Developer",
-    ua: "Mobile розробник",
+    ua: "Mobile Developer",
   },
   technologies: [
     "TypeScript",

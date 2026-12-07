@@ -10,7 +10,7 @@ export const messengerProject: ProjectItem = {
   isTeamLead: false,
   role: {
     en: "Full-Stack Developer",
-    ua: "Full-Stack розробник",
+    ua: "Full-Stack Developer",
   },
   technologies: [
     "TypeScript",

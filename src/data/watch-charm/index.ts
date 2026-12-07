@@ -10,7 +10,7 @@ export const watchCharmProject: ProjectItem = {
   isTeamLead: false,
   role: {
     en: "Front-End Developer",
-    ua: "Front-End розробник",
+    ua: "Front-End Developer",
   },
   technologies: [
     "JavaScript",

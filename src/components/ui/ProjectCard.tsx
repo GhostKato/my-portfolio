@@ -20,7 +20,7 @@ export function ProjectCard({ project, priority = false }: ProjectCardProps) {
   const [imgLoaded, setImgLoaded] = useState(false);
 
   return (
-    <article className="group rounded-2xl bg-surface-light/70 dark:bg-surface-dark/70 border border-black/5 dark:border-white/5 hover:border-accent/50 transition-all overflow-hidden flex flex-col justify-between p-6">
+    <article className="@container group rounded-2xl bg-surface-light/70 dark:bg-surface-dark/70 border border-black/5 dark:border-white/5 hover:border-accent/50 transition-all overflow-hidden flex flex-col justify-between p-6">
       <div>
         <Link
           href={`/projects/${project.slug}`}
@@ -61,7 +61,7 @@ export function ProjectCard({ project, priority = false }: ProjectCardProps) {
           </span>
         </Link>
 
-        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 mb-2">
+        <div className="flex flex-col @[510px]:flex-row @[510px]:items-center @[510px]:justify-between gap-x-3 gap-y-2 mb-2.5">
           <Link href={`/projects/${project.slug}`}>
             <h3 className="text-2xl font-medium uppercase group-hover:text-accent dark:group-hover:text-accent-bright transition-colors">
               {project.title}
@@ -93,7 +93,7 @@ export function ProjectCard({ project, priority = false }: ProjectCardProps) {
         </div>
       </div>
 
-      <div className="@container pt-4 border-t border-black/10 dark:border-white/10">
+      <div className="pt-4 border-t border-black/10 dark:border-white/10">
         <div className="flex flex-col items-center @[435px]:flex-row @[435px]:justify-between gap-3">
           <Link
             href={`/projects/${project.slug}`}

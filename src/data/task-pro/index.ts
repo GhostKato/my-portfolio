@@ -10,7 +10,7 @@ export const taskProProject: ProjectItem = {
   isTeamLead: false,
   role: {
     en: "Front-End Developer",
-    ua: "Front-End розробник",
+    ua: "Front-End Developer",
   },
   technologies: [
     "Teamwork",

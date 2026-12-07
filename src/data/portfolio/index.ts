@@ -10,7 +10,7 @@ export const portfolioProject: ProjectItem = {
   isTeamLead: true,
   role: {
     en: "Team Lead & Front-End Developer",
-    ua: "Тімлід та Front-End розробник",
+    ua: "Team Lead & Front-End Developer",
   },
   technologies: [
     "Teamwork",

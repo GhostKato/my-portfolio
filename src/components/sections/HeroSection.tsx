@@ -12,6 +12,8 @@ import { RunningSkills } from "@/components/ui/RunningSkills";
 export function HeroSection() {
   const { locale, t } = useLocale();
 
+  const mainBtnWidth = "w-[215px] justify-center whitespace-nowrap";
+
   return (
     <section
       id="hero"
@@ -55,25 +57,25 @@ export function HeroSection() {
           <a
             href={PERSONAL_INFO.cvFiles.fullstack[locale]}
             download
-            className="order-1 inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-surface-light dark:bg-surface-dark hover:border-accent border border-transparent font-medium uppercase text-xs sm:text-sm tracking-wider transition-all">
-            <FileDown className="w-4 h-4 text-accent" />
-            {t.hero.ctaFullstack}
+            className={`order-1 inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-surface-light dark:bg-surface-dark hover:border-accent border border-transparent font-medium uppercase text-xs sm:text-sm tracking-wider transition-all ${mainBtnWidth}`}>
+            <FileDown className="w-4 h-4 text-accent shrink-0" />
+            <span>{t.hero.ctaFullstack}</span>
           </a>
 
           <a
             href={PERSONAL_INFO.cvFiles.frontend[locale]}
             download
-            className="order-1 inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-surface-light dark:bg-surface-dark hover:border-accent border border-transparent font-medium uppercase text-xs sm:text-sm tracking-wider transition-all">
-            <FileDown className="w-4 h-4 text-accent" />
-            {t.hero.ctaFrontend}
+            className={`order-1 inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-surface-light dark:bg-surface-dark hover:border-accent border border-transparent font-medium uppercase text-xs sm:text-sm tracking-wider transition-all ${mainBtnWidth}`}>
+            <FileDown className="w-4 h-4 text-accent shrink-0" />
+            <span>{t.hero.ctaFrontend}</span>
           </a>
 
-          <div className="order-3 lg:order-2 basis-full lg:basis-auto flex justify-center sm:justify-start">
+          <div className="order-3 lg:order-2 basis-full lg:basis-auto mt-4 lg:mt-0 flex justify-center sm:justify-start">
             <Link
               href="#projects"
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-accent hover:bg-accent-hover text-white font-medium uppercase text-xs sm:text-sm tracking-wider transition-colors">
-              {t.hero.ctaPrimary}
-              <ArrowDownRight className="w-4 h-4" />
+              className={`inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-accent hover:bg-accent-hover text-white font-medium uppercase text-xs sm:text-sm tracking-wider transition-colors ${mainBtnWidth}`}>
+              <span>{t.hero.ctaPrimary}</span>
+              <ArrowDownRight className="w-4 h-4 shrink-0" />
             </Link>
           </div>
 

@@ -24,11 +24,13 @@ export function ProjectCard({ project, priority = false }: ProjectCardProps) {
       <div>
         <Link
           href={`/projects/${project.slug}`}
-          className="relative h-52 sm:h-60 rounded-xl bg-gradient-to-br from-accent/20 to-bg-dark mb-6 overflow-hidden flex items-center justify-center">
+          className="relative h-52 sm:h-60 rounded-xl bg-gradient-to-br from-accent/20 to-bg-dark mb-6 overflow-hidden flex items-center justify-center"
+        >
           {!imgLoaded && !imgError && (
             <div
               aria-hidden="true"
-              className="absolute inset-0 z-20 animate-pulse bg-surface-light dark:bg-bg-dark flex flex-col justify-between p-4">
+              className="absolute inset-0 z-20 animate-pulse bg-surface-light dark:bg-bg-dark flex flex-col justify-between p-4"
+            >
               <div className="flex items-center gap-1.5">
                 <span className="w-2.5 h-2.5 rounded-full bg-black/15 dark:bg-white/15" />
                 <span className="w-2.5 h-2.5 rounded-full bg-black/15 dark:bg-white/15" />
@@ -86,7 +88,8 @@ export function ProjectCard({ project, priority = false }: ProjectCardProps) {
           {project.technologies.map((tech) => (
             <span
               key={tech}
-              className="px-2.5 py-1 rounded-md text-xs bg-bg-light dark:bg-bg-dark opacity-85">
+              className="px-2.5 py-1 rounded-md text-xs bg-bg-light dark:bg-bg-dark opacity-85"
+            >
               {tech}
             </span>
           ))}
@@ -97,7 +100,8 @@ export function ProjectCard({ project, priority = false }: ProjectCardProps) {
         <div className="flex flex-col-reverse items-center @[500px]:flex-row @[500px]:justify-between gap-7 @[500px]:gap-3">
           <Link
             href={`/projects/${project.slug}`}
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-accent dark:text-accent-bright hover:underline shrink-0">
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-accent dark:text-accent-bright hover:underline shrink-0"
+          >
             {t.projects.viewCase}
             <ArrowUpRight className="w-4 h-4" />
           </Link>

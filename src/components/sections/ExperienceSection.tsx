@@ -10,7 +10,8 @@ export function ExperienceSection() {
   return (
     <section
       id="experience"
-      className="py-20 sm:py-28 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      className="py-20 sm:py-28 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
+    >
       <h2 className="font-display text-4xl sm:text-6xl lg:text-7xl uppercase tracking-wide mb-12">
         {locale === "en" ? "Experience &" : "Досвід та"}{" "}
         <span className="text-accent dark:text-accent-bright">
@@ -30,7 +31,8 @@ export function ExperienceSection() {
             {t.about.experience.map((exp) => (
               <div
                 key={exp.title}
-                className="relative pl-4 border-l-2 border-accent flex flex-col justify-between">
+                className="relative pl-4 border-l-2 border-accent flex flex-col justify-between"
+              >
                 <div>
                   <div className="font-medium text-base sm:text-lg">
                     {exp.title}
@@ -76,7 +78,8 @@ export function ExperienceSection() {
             {t.about.education.map((edu) => (
               <div
                 key={edu.title}
-                className="relative pl-4 border-l-2 border-accent">
+                className="relative pl-4 border-l-2 border-accent"
+              >
                 <div className="font-medium text-base sm:text-lg">
                   {edu.place}
                 </div>

@@ -60,7 +60,8 @@ export function FilterSelect<T extends string>({
           isFiltered
             ? "bg-accent/15 border-accent text-accent-active-text dark:text-accent-bright"
             : "bg-surface-light dark:bg-surface-dark border-transparent hover:border-accent/60"
-        }`}>
+        }`}
+      >
         <span className="grid grid-rows-[1fr] text-left min-w-0">
           {/* Видимое текущее значение */}
           <span className="col-start-1 row-start-1 truncate">
@@ -75,7 +76,8 @@ export function FilterSelect<T extends string>({
             <span
               key={opt.value}
               aria-hidden="true"
-              className="col-start-1 row-start-1 invisible h-0 overflow-hidden whitespace-nowrap pointer-events-none">
+              className="col-start-1 row-start-1 invisible h-0 overflow-hidden whitespace-nowrap pointer-events-none"
+            >
               {prefix && <span className="font-normal mr-1">{prefix}:</span>}
               {opt.label}
             </span>
@@ -94,7 +96,8 @@ export function FilterSelect<T extends string>({
       {open && (
         <div
           role="listbox"
-          className="absolute left-0 top-full mt-2 min-w-full w-max z-30 rounded-xl bg-bg-light dark:bg-surface-dark border border-black/10 dark:border-white/10 shadow-xl py-1.5 backdrop-blur-md">
+          className="absolute left-0 top-full mt-2 min-w-full w-max z-30 rounded-xl bg-bg-light dark:bg-surface-dark border border-black/10 dark:border-white/10 shadow-xl py-1.5 backdrop-blur-md"
+        >
           {options.map((opt) => {
             const active = opt.value === value;
             return (
@@ -111,7 +114,8 @@ export function FilterSelect<T extends string>({
                   active
                     ? "bg-accent text-white font-medium"
                     : "hover:bg-black/5 dark:hover:bg-white/5"
-                }`}>
+                }`}
+              >
                 <span className="whitespace-nowrap">{opt.label}</span>
                 {active && <Check className="w-3.5 h-3.5 shrink-0" />}
               </button>

@@ -55,13 +55,15 @@ export function ProjectBadges({ project, size = "sm" }: ProjectBadgesProps) {
 
       {/* 2. Тип продукта */}
       <span
-        className={`${baseClass} ${PROJECT_TYPE_STYLES[project.projectType]}`}>
+        className={`${baseClass} ${PROJECT_TYPE_STYLES[project.projectType]}`}
+      >
         {t.projects.appTypes[project.projectType]}
       </span>
 
       {/* 3. Формат работы */}
       <span
-        className={`${baseClass} ${COLLABORATION_STYLES[project.collaborationType]}`}>
+        className={`${baseClass} ${COLLABORATION_STYLES[project.collaborationType]}`}
+      >
         {t.projects.types[project.collaborationType]}
       </span>
     </div>

@@ -50,7 +50,8 @@ export function Providers({ children }: { children: React.ReactNode }) {
           locale,
           setLocale,
           t: DICTIONARY[locale],
-        }}>
+        }}
+      >
         {children}
       </LocaleContext.Provider>
     </NextThemesProvider>

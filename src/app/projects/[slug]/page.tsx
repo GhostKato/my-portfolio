@@ -49,7 +49,8 @@ function ProjectDetailContent() {
       <main className="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20">
         <Link
           href="/#projects"
-          className="inline-flex items-center gap-2 text-sm opacity-75 hover:text-accent mb-8">
+          className="inline-flex items-center gap-2 text-sm opacity-75 hover:text-accent mb-8"
+        >
           <ArrowLeft className="w-4 h-4" />
           {locale === "en" ? "Back to projects" : "Назад до проєктів"}
         </Link>
@@ -73,7 +74,8 @@ function ProjectDetailContent() {
           {project.technologies.map((tech) => (
             <span
               key={tech}
-              className="px-3 py-1 rounded-lg text-xs font-medium bg-surface-light dark:bg-surface-dark">
+              className="px-3 py-1 rounded-lg text-xs font-medium bg-surface-light dark:bg-surface-dark"
+            >
               {tech}
             </span>
           ))}
@@ -117,7 +119,8 @@ function ProjectDetailContent() {
         <div className="mt-12 pt-8 border-t border-black/10 dark:border-white/10 flex flex-col-reverse lg:flex-row lg:items-center lg:justify-between gap-7 lg:gap-6">
           <Link
             href="/#projects"
-            className="inline-flex items-center justify-center lg:justify-start gap-2 text-sm opacity-75 hover:text-accent transition-colors shrink-0">
+            className="inline-flex items-center justify-center lg:justify-start gap-2 text-sm opacity-75 hover:text-accent transition-colors shrink-0"
+          >
             <ArrowLeft className="w-4 h-4" />
             {locale === "en" ? "Back to projects" : "Назад до проєктів"}
           </Link>
@@ -136,7 +139,8 @@ export default function ProjectDetailPage() {
         <div className="min-h-screen flex items-center justify-center opacity-60">
           Loading...
         </div>
-      }>
+      }
+    >
       <ProjectDetailContent />
     </Suspense>
   );

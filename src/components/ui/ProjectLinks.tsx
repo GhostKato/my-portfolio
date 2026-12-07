@@ -40,8 +40,10 @@ export function ProjectLinks({ project, size = "sm" }: ProjectLinksProps) {
       ? "grid grid-cols-2 w-fit mx-auto lg:w-auto lg:mx-0 lg:flex lg:flex-wrap lg:items-center lg:justify-end gap-3 lg:gap-4"
       : "flex flex-wrap items-center justify-center lg:justify-end gap-3 lg:gap-4"
     : linksCount >= 4
-      ? "grid grid-cols-2 @[560px]:flex @[560px]:items-center @[560px]:justify-end gap-1.5"
-      : "flex flex-wrap items-center justify-center @[500px]:justify-end gap-2";
+      ? "flex flex-col @[236px]:grid @[236px]:grid-cols-2 @[560px]:flex @[560px]:flex-row @[560px]:items-center @[560px]:justify-end gap-2 @[236px]:gap-1.5"
+      : linksCount === 3
+        ? "flex flex-col @[236px]:flex-row @[236px]:flex-wrap items-center justify-center @[500px]:justify-end gap-2"
+        : "flex flex-col @[358px]:flex-row items-center justify-center @[500px]:justify-end gap-2";
 
   return (
     <>
@@ -51,7 +53,8 @@ export function ProjectLinks({ project, size = "sm" }: ProjectLinksProps) {
             href={project.frontendGithubUrl}
             target="_blank"
             rel="noreferrer"
-            className={`${btnClass} ${repoBgClass}`}>
+            className={`${btnClass} ${repoBgClass}`}
+          >
             <GithubIcon className={iconClass} />
             <span>Frontend</span>
           </a>
@@ -62,7 +65,8 @@ export function ProjectLinks({ project, size = "sm" }: ProjectLinksProps) {
             href={project.backendGithubUrl}
             target="_blank"
             rel="noreferrer"
-            className={`${btnClass} ${repoBgClass}`}>
+            className={`${btnClass} ${repoBgClass}`}
+          >
             <GithubIcon className={iconClass} />
             <span>Backend</span>
           </a>
@@ -76,7 +80,8 @@ export function ProjectLinks({ project, size = "sm" }: ProjectLinksProps) {
               !project.liveDemoUrl
                 ? "bg-accent text-white hover:bg-accent-hover transition-colors"
                 : repoBgClass
-            }`}>
+            }`}
+          >
             <Play className={iconClass} />
             <span>Video Demo</span>
           </button>
@@ -87,7 +92,8 @@ export function ProjectLinks({ project, size = "sm" }: ProjectLinksProps) {
             href={project.liveDemoUrl}
             target="_blank"
             rel="noreferrer"
-            className={`${btnClass} bg-accent text-white hover:bg-accent-hover transition-colors`}>
+            className={`${btnClass} bg-accent text-white hover:bg-accent-hover transition-colors`}
+          >
             <ExternalLink className={iconClass} />
             <span>{t.projects.liveDemo}</span>
           </a>

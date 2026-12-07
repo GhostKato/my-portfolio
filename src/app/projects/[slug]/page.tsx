@@ -54,7 +54,7 @@ function ProjectDetailContent() {
           {locale === "en" ? "Back to projects" : "Назад до проєктів"}
         </Link>
 
-        <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-x-4 gap-y-3 mb-3">
+        <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-x-4 gap-y-3 mb-3">
           <h1 className="font-display text-4xl sm:text-6xl uppercase tracking-wide">
             {project.title}
           </h1>
@@ -114,10 +114,10 @@ function ProjectDetailContent() {
           </div>
         )}
 
-        <div className="mt-12 pt-8 border-t border-black/10 dark:border-white/10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
+        <div className="mt-12 pt-8 border-t border-black/10 dark:border-white/10 flex flex-col-reverse lg:flex-row lg:items-center lg:justify-between gap-7 lg:gap-6">
           <Link
             href="/#projects"
-            className="inline-flex items-center justify-center sm:justify-start gap-2 text-sm opacity-75 hover:text-accent transition-colors shrink-0">
+            className="inline-flex items-center justify-center lg:justify-start gap-2 text-sm opacity-75 hover:text-accent transition-colors shrink-0">
             <ArrowLeft className="w-4 h-4" />
             {locale === "en" ? "Back to projects" : "Назад до проєктів"}
           </Link>

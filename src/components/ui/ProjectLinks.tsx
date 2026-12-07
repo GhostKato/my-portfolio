@@ -37,8 +37,8 @@ export function ProjectLinks({ project, size = "sm" }: ProjectLinksProps) {
 
   const containerLayout = !isSmall
     ? linksCount >= 4
-      ? "grid grid-cols-2 sm:flex sm:flex-wrap sm:items-center sm:justify-end gap-3 sm:gap-4"
-      : "flex flex-wrap items-center justify-center sm:justify-end gap-3 sm:gap-4"
+      ? "grid grid-cols-2 w-fit mx-auto lg:w-auto lg:mx-0 lg:flex lg:flex-wrap lg:items-center lg:justify-end gap-3 lg:gap-4"
+      : "flex flex-wrap items-center justify-center lg:justify-end gap-3 lg:gap-4"
     : linksCount >= 4
       ? "grid grid-cols-2 @[560px]:flex @[560px]:items-center @[560px]:justify-end gap-1.5"
       : "flex flex-wrap items-center justify-center @[435px]:justify-end gap-2";

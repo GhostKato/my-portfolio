@@ -84,11 +84,11 @@ Fit Set is a web application for managing personal workout programs, tracking se
 - Instant UI language switching between **English (`EN`)**, **Ukrainian (`UA`)**, and **Russian (`RU`)** persisted in `localStorage`.
 - Reusable confirmation modal (`Escape` key and backdrop click support) for destructive actions and account logout.
 
-![Settings-menu](/img/fit-set/settings-menu.png)
+![Settings-theme](/img/fit-set/settings-theme.png)
 
 ![Confirm-modal](/img/fit-set/confirm-modal.png)
 
-![Dark-theme](/img/fit-set/dark-theme.png)
+![Light-theme](/img/fit-set/light-theme.png)
 
 ## Color coding:
 

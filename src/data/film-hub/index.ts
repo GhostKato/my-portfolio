@@ -21,6 +21,8 @@ export const filmHubProject: ProjectItem = {
     "Firebase",
     "REST API",
     "Git / GitHub",
+    "Figma",
+    "Affinity",
     "Postman",
     "Vercel",
     "TMDB API",

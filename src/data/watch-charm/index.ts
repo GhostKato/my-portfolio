@@ -19,6 +19,7 @@ export const watchCharmProject: ProjectItem = {
     "CSS",
     "Git / GitHub",
     "Figma",
+    "Affinity",
     "Vercel",
   ],
   shortDescription: {

@@ -23,6 +23,8 @@ export const phonebookProject: ProjectItem = {
     "MongoDB",
     "REST API",
     "Git / GitHub",
+    "Figma",
+    "Affinity",
     "Postman",
     "Vercel",
     "Render",

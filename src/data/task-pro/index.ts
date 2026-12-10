@@ -25,6 +25,7 @@ export const taskProProject: ProjectItem = {
     "REST API",
     "Git / GitHub",
     "Figma",
+    "Affinity",
     "Postman",
     "Vercel",
     "Render",

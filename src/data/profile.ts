@@ -97,6 +97,7 @@ export const TECH_SKILLS = [
   "WebSockets",
   "Git / GitHub",
   "Figma",
+  "Affinity",
   "Postman",
   "Vercel",
   "Render",
@@ -137,7 +138,14 @@ export const SKILL_CATEGORIES = [
   {
     id: "tools",
     title: { en: "Tools & Workflow", ua: "Інструменти та процеси" },
-    skills: ["Git / GitHub", "Figma", "Postman", "Vercel", "Render"],
+    skills: [
+      "Git / GitHub",
+      "Figma",
+      "Affinity",
+      "Postman",
+      "Vercel",
+      "Render",
+    ],
   },
 ];
 

@@ -32,8 +32,6 @@ This project is a website designed to showcase a collection of wristwatches. The
 
 ![your-story](/img/watch-charm/your-story.png)
 
----
-
 ## Stages of implementation:
 
 1\. **Interface design:**

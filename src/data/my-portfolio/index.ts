@@ -20,6 +20,8 @@ export const myPortfolioProject: ProjectItem = {
     "CSS",
     "REST API",
     "Git / GitHub",
+    "Figma",
+    "Affinity",
     "Vercel",
     "Zod",
     "Framer Motion",

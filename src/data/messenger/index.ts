@@ -27,6 +27,8 @@ export const messengerProject: ProjectItem = {
     "REST API",
     "WebSockets",
     "Git / GitHub",
+    "Figma",
+    "Affinity",
     "Postman",
     "Vercel",
     "Render",

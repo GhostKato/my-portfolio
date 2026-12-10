@@ -21,6 +21,8 @@ export const tasksProject: ProjectItem = {
     "Firebase",
     "REST API",
     "Git / GitHub",
+    "Figma",
+    "Affinity",
     "Postman",
   ],
   shortDescription: {

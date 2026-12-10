@@ -41,7 +41,7 @@ The phonebook is a digital tool for storing contact information, allowing you to
 - Password recovery via `SMTP` email and `JWT` reset tokens.
 - The ability to change user data through a special form that allows you to edit the `name`, `email` and `photo`.
 
-![security](/img/phonebook/security.png)
+![security](/img/phonebook/login.png)
 
 6\. **Adaptive design:**
 
@@ -92,7 +92,7 @@ The phonebook is a digital tool for storing contact information, allowing you to
 - Developing interface layouts, choosing colors and fonts, creating a convenient menu and navigation.
 - Designing `MongoDB` schemas, defining REST API endpoints, and building authentication and error-handling middleware.
 
-![design](/img/phonebook/design.png)
+![design](/img/phonebook/contacts.png)
 
 2\. **Development of functionality:**
 

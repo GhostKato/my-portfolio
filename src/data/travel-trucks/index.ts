@@ -21,6 +21,7 @@ export const travelTrucksProject: ProjectItem = {
     "REST API",
     "Git / GitHub",
     "Figma",
+    "Affinity",
     "Postman",
     "Vercel",
   ],

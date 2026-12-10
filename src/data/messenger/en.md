@@ -2,7 +2,7 @@
 
 The messenger is a digital communication tool that allows you to always be in touch. This project aims to create a convenient, intuitive application for quick access to the messages of important people in your life or business. It combines a responsive `Next.js` client with a custom `Node.js` + `Express.js` + `MongoDB` backend and real-time `WebSocket` communication.
 
-![Welcome](/img/messenger/welcome.jpg)
+![Welcome](/img/messenger/welcome.png)
 
 ## Features:
 
@@ -22,20 +22,20 @@ The messenger is a digital communication tool that allows you to always be in to
   - Setting a background image for the chat.
   - Personalizing the color scheme of interactive elements.
 
-![Registration](/img/messenger/registration.jpg)
+![Registration](/img/messenger/registration.png)
 
 2\. **Add photos:**
 
 - Each user can set their own photo, which makes it easier to search and recognize.
 - Cloud storage and optimization of user avatars via `Cloudinary`.
 
-![Login](/img/messenger/login.jpg)
+![Login](/img/messenger/login.png)
 
 3\. **Editing and deleting:**
 
 - Easily edit or delete your messages in real time.
 
-![Welcome-user](/img/messenger/welcome-user.jpg)
+![Welcome-user](/img/messenger/welcome-user.png)
 
 4\. **Safety:**
 
@@ -43,13 +43,13 @@ The messenger is a digital communication tool that allows you to always be in to
 - Session management and password recovery via `JWT` tokens.
 - The ability to change user data through a special form that allows you to edit the `name`, `email` and `photo`.
 
-![Message](/img/messenger/message.jpg)
+![Message](/img/messenger/message.png)
 
 5\. **Adaptive design:**
 
 - The application is optimized for various devices such as `smartphones`, `tablets` and `desktops`. Thanks to the adaptive design, users can comfortably use the application on any screen, while maintaining convenience and functionality.
 
-![Registration-variant](/img/messenger/registration-variant.jpg)
+![Registration-variant](/img/messenger/registration-variant.png)
 
 ## Server Architecture & REST API:
 
@@ -85,7 +85,7 @@ The messenger is a digital communication tool that allows you to always be in to
 - `POST /user/:id` — updating user profile data and avatar.
 - `GET /user/all` — retrieving the list of all registered users.
 
-![Login-variant](/img/messenger/login-variant.jpg)
+![Login-variant](/img/messenger/login-variant.png)
 
 ## Stages of implementation:
 
@@ -94,7 +94,7 @@ The messenger is a digital communication tool that allows you to always be in to
 - Developing interface layouts, choosing colors and fonts, creating a convenient menu and navigation.
 - Designing `MongoDB` schemas, defining REST API endpoints, and building authentication and error-handling middleware.
 
-![Sidebar](/img/messenger/sidebar.jpg)
+![Sidebar](/img/messenger/sidebar.png)
 
 2\. **Development of functionality:**
 
@@ -103,13 +103,13 @@ The messenger is a digital communication tool that allows you to always be in to
 - Implementing a notification system with a sound alert and unread message counter.
 - Adding cloud photo uploads via `Cloudinary` and workspace appearance personalization.
 
-![Themes](/img/messenger/themes.jpg)
+![Themes](/img/messenger/themes.png)
 
 3\. **Testing:**
 
 - Conducting tests to ensure stable operation of the client and API across different devices.
 
-![Modal](/img/messenger/modal.jpg)
+![Modal](/img/messenger/modal.png)
 
 4\. **Launch and support:**
 
@@ -123,7 +123,7 @@ The messenger is a digital communication tool that allows you to always be in to
 - Strong security through `HTTPS`, `bcrypt` password hashing, `JWT` sessions, and cloud storage via `Cloudinary`.
 - Personalization options and adaptive layout for a comfortable experience on any device.
 
-![Message1](/img/messenger/message1.jpg)
+![Message1](/img/messenger/message-edit.png)
 
 ## Technologies used:
 

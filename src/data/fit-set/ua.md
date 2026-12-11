@@ -83,11 +83,11 @@ Fit Set — це вебзастосунок для керування персо
 - Миттєве перемикання мови інтерфейсу між **англійською (`EN`)**, **українською (`UA`)** та **російською (`RU`)** зі збереженням у `localStorage`.
 - Універсальне модальне вікно підтвердження (із підтримкою клавіші `Escape` та кліку по фону) для критичних дій і виходу з акаунта.
 
-![Settings-menu](/img/fit-set/settings-menu.png)
+![Settings-theme](/img/fit-set/settings-theme.png)
 
 ![Confirm-modal](/img/fit-set/confirm-modal.png)
 
-![Dark-theme](/img/fit-set/dark-theme.png)
+![Light-theme](/img/fit-set/light-theme.png)
 
 ## Кольорове кодування:
 

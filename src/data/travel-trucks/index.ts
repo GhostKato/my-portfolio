@@ -13,8 +13,8 @@ export const travelTrucksProject: ProjectItem = {
     ua: "Front-End Developer",
   },
   technologies: [
-    "TypeScript",
     "React",
+    "TypeScript",
     "Redux",
     "HTML",
     "CSS",

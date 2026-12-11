@@ -13,8 +13,8 @@ export const messengerProject: ProjectItem = {
     ua: "Full-Stack Developer",
   },
   technologies: [
-    "TypeScript",
     "Next.js",
+    "TypeScript",
     "Redux",
     "Tailwind",
     "SASS",

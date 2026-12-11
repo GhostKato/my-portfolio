@@ -14,8 +14,8 @@ export const taskProProject: ProjectItem = {
   },
   technologies: [
     "Teamwork",
-    "JavaScript",
     "React",
+    "JavaScript",
     "Redux",
     "HTML",
     "CSS",

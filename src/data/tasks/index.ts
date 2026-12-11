@@ -13,8 +13,8 @@ export const tasksProject: ProjectItem = {
     ua: "Mobile Developer",
   },
   technologies: [
-    "TypeScript",
     "React Native",
+    "TypeScript",
     "Redux",
     "HTML",
     "CSS",

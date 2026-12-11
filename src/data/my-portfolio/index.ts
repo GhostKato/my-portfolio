@@ -13,8 +13,8 @@ export const myPortfolioProject: ProjectItem = {
     ua: "Front-End Developer",
   },
   technologies: [
-    "TypeScript",
     "Next.js",
+    "TypeScript",
     "Tailwind",
     "HTML",
     "CSS",

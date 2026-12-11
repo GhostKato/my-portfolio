@@ -13,8 +13,8 @@ export const phonebookProject: ProjectItem = {
     ua: "Full-Stack Developer",
   },
   technologies: [
-    "JavaScript",
     "React",
+    "JavaScript",
     "Redux",
     "HTML",
     "CSS",

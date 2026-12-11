@@ -13,8 +13,8 @@ export const watchCharmProject: ProjectItem = {
     ua: "Front-End Developer",
   },
   technologies: [
-    "JavaScript",
     "React",
+    "JavaScript",
     "HTML",
     "CSS",
     "Git / GitHub",

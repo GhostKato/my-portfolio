@@ -13,8 +13,8 @@ export const filmHubProject: ProjectItem = {
     ua: "Front-End Developer",
   },
   technologies: [
-    "TypeScript",
     "Vue.js",
+    "TypeScript",
     "Pinia",
     "HTML",
     "CSS",

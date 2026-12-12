@@ -9,6 +9,7 @@ import { portfolioProject } from "./portfolio";
 import { watchCharmProject } from "./watch-charm";
 import { greenHarvestProject } from "./green-harvest";
 import { myPortfolioProject } from "./my-portfolio";
+import { joinMeProject } from "./join-me";
 
 export type Locale = "en" | "ua";
 
@@ -175,6 +176,7 @@ export const LANGUAGES = [
 ] as const;
 
 export const ALL_PROJECTS: ProjectItem[] = [
+  joinMeProject,
   fitSetProject,
   filmHubProject,
   tasksProject,

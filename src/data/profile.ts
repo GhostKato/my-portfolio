@@ -31,6 +31,7 @@ export interface ProjectItem {
   shortDescription: Record<Locale, string>;
   fullDescription: Record<Locale, string>;
   highlights: Record<Locale, string[]>;
+  fullstackGithubUrl?: string;
   frontendGithubUrl?: string;
   backendGithubUrl?: string;
   liveDemoUrl?: string;

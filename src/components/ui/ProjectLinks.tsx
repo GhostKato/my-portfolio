@@ -17,6 +17,7 @@ export function ProjectLinks({ project, size = "sm" }: ProjectLinksProps) {
   const [videoOpen, setVideoOpen] = useState(false);
 
   const linksCount = [
+    project.fullstackGithubUrl,
     project.frontendGithubUrl,
     project.backendGithubUrl,
     project.videoDemoUrl,
@@ -48,6 +49,18 @@ export function ProjectLinks({ project, size = "sm" }: ProjectLinksProps) {
   return (
     <>
       <div className={containerLayout}>
+        {project.fullstackGithubUrl && (
+          <a
+            href={project.fullstackGithubUrl}
+            target="_blank"
+            rel="noreferrer"
+            className={`${btnClass} ${repoBgClass}`}
+          >
+            <GithubIcon className={iconClass} />
+            <span>Full-Stack</span>
+          </a>
+        )}
+
         {project.frontendGithubUrl && (
           <a
             href={project.frontendGithubUrl}
@@ -56,7 +69,7 @@ export function ProjectLinks({ project, size = "sm" }: ProjectLinksProps) {
             className={`${btnClass} ${repoBgClass}`}
           >
             <GithubIcon className={iconClass} />
-            <span>Frontend</span>
+            <span>Front-End</span>
           </a>
         )}
 
@@ -68,7 +81,7 @@ export function ProjectLinks({ project, size = "sm" }: ProjectLinksProps) {
             className={`${btnClass} ${repoBgClass}`}
           >
             <GithubIcon className={iconClass} />
-            <span>Backend</span>
+            <span>Back-End</span>
           </a>
         )}
 

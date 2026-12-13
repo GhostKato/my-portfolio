@@ -47,7 +47,7 @@ export const joinMeProject: ProjectItem = {
       "Миттєва фільтрація за містом і категоріями, інтерактивне прев'ю картки та збереження обраного в LocalStorage",
     ],
   },
-  frontendGithubUrl: "https://github.com/GhostKato/join-me",
+  fullstackGithubUrl: "https://github.com/GhostKato/join-me",
   liveDemoUrl: "https://join-me-weld.vercel.app/",
   imageTitle: "/img/join-me/title.png",
 };

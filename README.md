@@ -1,4 +1,4 @@
-# Individual project: my portfolio
+# Individual project: My Portfolio
 
 ## Description:
 

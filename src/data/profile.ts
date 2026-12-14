@@ -63,7 +63,7 @@ export const PERSONAL_INFO = {
   socials: {
     github: "https://github.com/GhostKato",
     linkedin: "https://www.linkedin.com/in/maksym-osadchenko",
-    telegram: "https://t.me/ghost_kato",
+    telegram: "https://t.me/GhostKato",
   },
   cvFiles: {
     fullstack: {

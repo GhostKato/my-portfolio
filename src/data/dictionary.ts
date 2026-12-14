@@ -9,7 +9,7 @@ export const DICT_EN = {
     cmdHint: "Search / Cmd+K",
   },
   hero: {
-    badge: "Open to work • Odesa / Remote",
+    badge: "Open to work • Remote (Odesa, Ukraine)",
     greeting: "Hello, I am",
     title: "Full-Stack Developer",
     subtitle:
@@ -73,7 +73,7 @@ export const DICT_EN = {
         company: "Freelance / Independent Development",
         responsibilities: [
           "Building responsive web & mobile apps with TypeScript, React, Next.js, Vue & Node.js",
-          "Delivered 11 projects (3 team as Team Lead & 8 individual) with REST API & WebSockets",
+          "Delivered 12 projects (3 team as Team Lead & 9 individual) with REST API & WebSockets",
         ],
         achievement:
           "End-to-end architecture & deployment of full-stack products",
@@ -179,7 +179,7 @@ export const DICT_UA = {
     cmdHint: "Пошук / Cmd+K",
   },
   hero: {
-    badge: "Відкритий до пропозицій • Одеса / Remote",
+    badge: "Відкритий до пропозицій • Remote (Одеса, Україна)",
     greeting: "Привіт, я",
     title: "Full-Stack Developer",
     subtitle:
@@ -243,7 +243,7 @@ export const DICT_UA = {
         company: "Freelance / Незалежна розробка",
         responsibilities: [
           "Розробка адаптивних веб- та мобільних додатків на TypeScript, React, Next.js, Vue та Node.js",
-          "Реалізація 11 проєктів (3 командних у ролі Team Lead та 8 індивідуальних) з REST API та WebSockets",
+          "Реалізація 12 проєктів (3 командних у ролі Team Lead та 9 індивідуальних) з REST API та WebSockets",
         ],
         achievement: "Повний цикл створення та деплою сучасних продуктів",
       },

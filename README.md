@@ -16,7 +16,7 @@ Maksym Osadchenko Portfolio is a modern personal developer portfolio website bui
 
 2\. **Hero Section:**
 
-- Engineering status badge (`Open to work • Odesa / Remote`), animated headline, and role summary.
+- Engineering status badge (`Open to work • Remote (Odesa, Ukraine)`), animated headline, and role summary.
 - Direct `CV` downloads (`CV Full-Stack` and `CV Front-End` in `EN`/`UA`), `View Projects` button, and social links (`GitHub`, `LinkedIn`, `Telegram`).
 - Key experience statistics cards and an infinite dual-row tech-stack marquee.
 

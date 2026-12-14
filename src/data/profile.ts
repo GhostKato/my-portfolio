@@ -164,7 +164,7 @@ export const SOFT_SKILLS = {
 export const LANGUAGES = [
   {
     name: { en: "English", ua: "Англійська" },
-    level: { en: "Elementary (A2)", ua: "Початковий (A2)" },
+    level: { en: "Pre-Intermediate (A2)", ua: "Базовий (A2)" },
   },
   {
     name: { en: "Ukrainian", ua: "Українська" },

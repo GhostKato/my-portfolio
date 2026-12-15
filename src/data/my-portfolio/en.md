@@ -1,12 +1,12 @@
 ## Description:
 
-Maksym Osadchenko Portfolio is a modern personal developer portfolio website built with `Next.js` and `TypeScript`. The platform showcases full-stack, front-end, and mobile engineering projects with multi-criteria filtering, interactive case studies, a command palette (`Cmd+K`), bilingual support (`EN`/`UA`), and direct Telegram contact integration.
+**Maksym Osadchenko Portfolio** is a modern personal developer portfolio website built with `Next.js 16` and `TypeScript`. The platform showcases full-stack, front-end, and mobile engineering projects with multi-criteria filtering, interactive case studies, a command palette (`Cmd+K`), bilingual support (`EN`/`UA`), and direct `Telegram` contact integration.
 
 ## Features:
 
 1\. **Header & Navigation:**
 
-- Sticky header with smooth section navigation (`Summary`, `Skills`, `Projects`, `Experience`, `Contacts`).
+- Sticky glassmorphism header with smooth section navigation (`Summary`, `Skills`, `Projects`, `Experience`, `Contacts`).
 - Quick search & actions button (`Cmd+K` / `Ctrl+K`), instant language switcher (`EN`/`UA`), dark/light theme toggle, and `Let's talk` CTA button.
 - Adaptive mobile drawer menu for smartphones and tablets.
 
@@ -36,15 +36,16 @@ Maksym Osadchenko Portfolio is a modern personal developer portfolio website bui
 
 5\. **My Projects:**
 
-- Interactive multi-criteria filtering by `Stack` (`Front + Back`, `Front`), `Product` (`Website`, `Web App`, `Mobile App`), `Format` (`Individual`, `Team`), and `My Role` (`Full-Stack`, `Front-End`, `Team Lead`), plus a one-click reset button.
-- Project cards displaying preview images, color-coded badges, role labels, technology tags, `Case Study` link, `GitHub` (`Frontend` & `Backend`), and `Live Demo` buttons.
+- Interactive multi-criteria filtering by `Stack` (`Front + Back`, `Front`), `Product` (`Website`, `Web App`, `Mobile App`), `Format` (`Individual`, `Team`), and `My Role` (`Full-Stack`, `Front-End`, `Team Lead`) with state persistence in `sessionStorage` and a one-click reset button.
+- Incremental **Show more / Show less** pagination (4 projects per step).
+- Project cards displaying preview images, color-coded badges, role labels, technology tags, `Case Study` link, `GitHub` (`Full-Stack`, `Front-End`, `Back-End`), built-in `Video Demo` modal player, and `Live Demo` buttons.
 
 ![Projects](/img/my-portfolio/projects.png)
 
 6\. **Project Details (`/projects/[slug]`):**
 
 - Dynamic case study pages rendering localized `Markdown` documentation (`en.md` / `ua.md`) via `react-markdown` and `remark-gfm`.
-- Displays full project architecture, REST API routes, screenshots, feature breakdowns, and direct repository/demo links.
+- Displays full project architecture, REST API routes, screenshots, feature breakdowns, and direct repository/video/live demo links.
 
 ![Project-details](/img/my-portfolio/project-details.png)
 
@@ -92,9 +93,9 @@ Maksym Osadchenko Portfolio is a modern personal developer portfolio website bui
 
 2\. **Functionality Development:**
 
-- Built modular sections, responsive mobile drawer navigation, and multi-parameter project filtering.
+- Built modular sections, responsive mobile drawer navigation, and multi-parameter project filtering with `sessionStorage` persistence.
 - Implemented bilingual `EN`/`UA` localization with `localStorage` persistence and dynamic `Markdown` case study loading.
-- Developed the `Cmd+K` command palette (`cmdk`) and footer-aware `ScrollToTopButton` (`Framer Motion`).
+- Developed the `Cmd+K` command palette (`cmdk`), universal `VideoDemoModal` player (YouTube, Vimeo, Loom, Google Drive, MP4), and footer-aware `ScrollToTopButton` (`Framer Motion`).
 - Created the `/api/contact` serverless endpoint with `Zod` schema validation, HTML escaping, and `Telegram Bot API` integration.
 
 3\. **Testing:**
@@ -114,42 +115,48 @@ Maksym Osadchenko Portfolio is a modern personal developer portfolio website bui
 
 ## Technologies used:
 
-1. **Programming languages:**
-   - `TypeScript`
-   - `JavaScript`
+1\. **Programming languages:**
 
-2. **Frameworks and Libraries:**
-   - `Next.js` (`App Router`)
-   - `React`
-   - `Tailwind CSS`
-   - `Framer Motion`
-   - `cmdk`
-   - `react-markdown` & `remark-gfm`
-   - `next-themes`
-   - `Lucide Icons`
-   - `Sonner`
+- `TypeScript`
+- `JavaScript`
 
-3. **Validation & API Integration:**
-   - `Zod`
-   - `Next.js Route Handlers` (`REST API`)
-   - `Telegram Bot API`
+2\. **Frameworks and Libraries:**
 
-4. **Safety:**
-   - `HTTPS`
-   - Server-side input validation (`Zod`) & `HTML` escaping
-   - Environment variables isolation (`.env.local`)
+- `Next.js 16` (`App Router`)
+- `React 19`
+- `Tailwind CSS v4`
+- `Framer Motion`
+- `cmdk`
+- `react-markdown` & `remark-gfm`
+- `next-themes`
+- `Lucide Icons`
+- `Sonner`
 
-5. **Other technologies:**
-   - `Git` & `GitHub`
-   - `Vercel`
-   - `LocalStorage` for theme and language persistence
+3\. **Validation & API Integration:**
 
-6. **Adaptability:**
-   - `Tailwind CSS` responsive breakpoints
-   - `Flexbox`
-   - `CSS Grid`
-   - `Container Queries` (`@container`)
+- `Zod v4`
+- `Next.js Route Handlers` (`REST API`)
+- `Telegram Bot API`
+
+4\. **Safety:**
+
+- `HTTPS`
+- Server-side input validation (`Zod`) & `HTML` escaping
+- Environment variables isolation (`.env.local`)
+
+5\. **Other technologies:**
+
+- `Git` & `GitHub`
+- `Vercel`
+- `LocalStorage` & `SessionStorage` for theme, language, and filter persistence
+
+6\. **Adaptability:**
+
+- `Tailwind CSS` responsive breakpoints
+- `Flexbox`
+- `CSS Grid`
+- `Container Queries` (`@container`)
 
 ---
 
-Maksym Osadchenko Portfolio provides a fast, structured, and interactive showcase of web and mobile development projects. It combines detailed technical case studies, flexible project filtering, bilingual localization, and direct Telegram communication across all devices.
+**Maksym Osadchenko Portfolio** provides a fast, structured, and interactive showcase of web and mobile development projects. It combines detailed technical case studies, flexible project filtering, bilingual localization, and direct Telegram communication across all devices.

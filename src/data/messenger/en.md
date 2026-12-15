@@ -1,175 +1,190 @@
 ## Description:
 
-The messenger is a digital communication tool that allows you to always be in touch. This project aims to create a convenient, intuitive application for quick access to the messages of important people in your life or business. It combines a responsive `Next.js` client with a custom `Node.js` + `Express.js` + `MongoDB` backend and real-time `WebSocket` communication.
+**Messenger** is a real-time digital communication web application that allows you to always stay in touch. It pairs a responsive `Next.js 15` + `React 19` + `TypeScript` client with a custom `Node.js` + `Express.js` + `MongoDB` server and bidirectional `Socket.IO` (`WebSocket`) communication for instant messaging, live online statuses, unread notifications, and deep UI customization.
 
 ![Welcome](/img/messenger/welcome.png)
 
 ## Features:
 
-1\. **Interface:**
+1\. **Welcome Screen & Video Slider:**
 
-- Simple and convenient design.
-- Search by name.
-- Ability to write messages to other users of the application.
-- Access the chat with each user.
-- Display of user status (`online`/`offline`).
-- `WebSocket` integration for real-time updates.
-- New message counter for unread messages.
-- Sound notification for incoming messages.
-- Customizable appearance of the app, including:
-  - Changing the sidebar color.
-  - Modifying the message background color.
-  - Setting a background image for the chat.
-  - Personalizing the color scheme of interactive elements.
-
-![Registration](/img/messenger/registration.png)
-
-2\. **Add photos:**
-
-- Each user can set their own photo, which makes it easier to search and recognize.
-- Cloud storage and optimization of user avatars via `Cloudinary`.
-
-![Login](/img/messenger/login.png)
-
-3\. **Editing and deleting:**
-
-- Easily edit or delete your messages in real time.
+- Interactive welcome page with an auto-playing video carousel (`Slider`) and quick navigation to registration or login.
+- Personalized greeting screen with user avatar and automatic 3-second countdown redirect to chats after signing in.
 
 ![Welcome-user](/img/messenger/welcome-user.png)
 
-4\. **Safety:**
+2\. **User Registration:**
 
-- Protection of personal data through `HTTPS` and password encryption using `bcrypt`.
-- Session management and password recovery via `JWT` tokens.
-- The ability to change user data through a special form that allows you to edit the `name`, `email` and `photo`.
+- Account creation form with email, display name, and password fields (`bcrypt` password hashing on the server).
+
+![Registration](/img/messenger/registration.png)
+
+- Real-time client-side form validation powered by `Formik` and `Yup`.
+
+![Registration-variant](/img/messenger/registration-variant.png)
+
+3\. **User Login & Session Persistence:**
+
+- Secure sign-in form with dual-token `MongoDB` sessions (`15-minute` access token + `30-day` refresh token in `httpOnly` cookies) and automatic token refresh.
+
+![Login](/img/messenger/login.png)
+
+- Instant validation feedback for credentials before submission.
+
+![Login-variant](/img/messenger/login-variant.png)
+
+4\. **Contacts Sidebar & Real-Time Status:**
+
+- Searchable user list with instant filtering by name.
+- Live `online` / `offline` status indicators updated in real time via `Socket.IO` (`WebSocket`).
+- Unread message counters per contact and audio notification alerts (`/sounds/message.mp3`) for incoming messages.
+
+![Sidebar](/img/messenger/sidebar.png)
+
+5\. **Customizable Themes & Appearance:**
+
+- Personalize the interface in real time with settings saved in `localStorage`:
+  - **Main / Sidebar color:** `Midnight Blue`, `Storm Gray`, `Zest Orange`, `Garnet Red`.
+  - **Message color:** `Purple`, `Green`, `Yellow`, `Blue`.
+  - **Interaction color:** `Pulse Red`, `Astral Purple`, `Lightning Yellow`, `Velocity Green`.
+  - **Chat wallpaper:** 4 selectable background images.
+
+![Themes](/img/messenger/themes.png)
+
+6\. **Profile Management & Photo Upload:**
+
+- Update user profile details (`name`, `email`, `password`) and upload a custom avatar with live image preview via a modal form (`Multer` + `Cloudinary` storage).
+
+![Modal](/img/messenger/modal.png)
+
+7\. **Real-Time Messaging:**
+
+- Instant message delivery and live updates synchronized via `Socket.IO` (`newMessage`, `addNotification`).
 
 ![Message](/img/messenger/message.png)
 
-5\. **Adaptive design:**
+8\. **Editing & Deleting Messages:**
 
-- The application is optimized for various devices such as `smartphones`, `tablets` and `desktops`. Thanks to the adaptive design, users can comfortably use the application on any screen, while maintaining convenience and functionality.
+- Inline message editing (`updateMessage`) and deletion (`deleteMessage`) controls with instant real-time updates for both users.
 
-![Registration-variant](/img/messenger/registration-variant.png)
+![Message edit](/img/messenger/message-edit.png)
+
+9\. **Adaptive Design:**
+
+- Responsive mobile-first layout (`ScreenSizeProvider` + CSS Grid + Tailwind CSS) that seamlessly switches between single-pane mobile navigation and split-screen tablet/desktop chat views.
 
 ## Server Architecture & REST API:
 
 1\. **Database (`MongoDB` & `Mongoose`):**
 
-- `users` collection — stores user profiles, credentials, and avatar links.
-- `message` collection — stores message text, sender, recipient, and metadata.
-- `sessions` collection — manages active authentication sessions and refresh tokens.
+- `users` collection — stores user profiles, credentials, avatar links, and `online`/`offline` statuses.
+- `messages` collection — stores message text, sender (`fromId`), recipient (`toId`), and timestamps.
+- `notifications` collection — tracks unread message notifications (`messageId`, `fromId`, `toId`).
+- `sessions` collection — manages active authentication sessions (`accessToken`, `refreshToken`, expiration timestamps).
 
-2\. **Middleware & Cloud Storage:**
+2\. **WebSocket Events (`Socket.IO`) & Middleware:**
 
-- Custom middleware for `JWT` user authentication, request input validation, and centralized error handling.
-- Cloud avatar upload and storage using `Cloudinary`.
+- Real-time event broadcasting (`register`, `disconnect`, `updateUserStatus`, `newMessage`, `updateMessage`, `deleteMessage`, `addNotification`, `deleteNotification`).
+- Custom middleware for session authentication, `Joi` request body validation, `Multer` multipart file uploads (`Cloudinary`), and centralized error handling.
 
 3\. **Authentication Routes:**
 
 - `POST /auth/register` — registering a new user.
-- `POST /auth/login` — user authorization.
-- `POST /auth/logout` — logging out of the account.
-- `POST /auth/refresh` — refreshing the authentication session.
+- `POST /auth/login` — user authorization and online status broadcast.
+- `POST /auth/refresh` — refreshing the authentication session via `refreshToken` cookies.
+- `POST /auth/logout` — logging out, clearing cookies, and setting status to `offline`.
 
 4\. **Message & Notification Routes:**
 
-- `POST /message/:toId` — sending a new message.
-- `GET /message/:toId` — retrieving the message history with a user.
-- `PATCH /message/:messageId` — editing an existing message.
-- `DELETE /message/:messageId` — deleting a message.
-- `GET /message/notifications` — retrieving the unread notifications list.
-- `DELETE /message/notifications` — clearing notifications.
+- `GET /message/:toId` — retrieving the conversation history with a specific user.
+- `POST /message/:toId` — sending a new message and creating an unread notification.
+- `PATCH /message/:messageId` — editing an existing message in real time.
+- `DELETE /message/:messageId` — deleting a message and its associated notifications.
+- `GET /message/notifications` — retrieving unread notifications.
+- `DELETE /message/notifications` — clearing selected notifications.
 
 5\. **User Routes:**
 
-- `POST /user/:id` — updating user profile data and avatar.
-- `GET /user/all` — retrieving the list of all registered users.
-
-![Login-variant](/img/messenger/login-variant.png)
+- `GET /user/all` — retrieving the sorted list of registered users.
+- `PATCH /user/:userId` — updating user profile data and avatar (`Cloudinary`).
 
 ## Stages of implementation:
 
-1\. **Interface & API design:**
+1\. **Interface & API Design:**
 
-- Developing interface layouts, choosing colors and fonts, creating a convenient menu and navigation.
-- Designing `MongoDB` schemas, defining REST API endpoints, and building authentication and error-handling middleware.
+- Developing responsive layouts for welcome, authentication, sidebar, and chat pages alongside a dynamic CSS custom property theme engine (`SASS` + `Tailwind CSS`).
+- Designing `MongoDB` schemas, REST API endpoints, and `Socket.IO` real-time event handlers.
 
-![Sidebar](/img/messenger/sidebar.png)
+2\. **Development of Functionality:**
 
-2\. **Development of functionality:**
-
-- Implementing core client and server features: user search, sending, editing, and deleting messages.
-- Displaying user status (`online`/`offline`) in real time using `WebSocket`.
-- Implementing a notification system with a sound alert and unread message counter.
-- Adding cloud photo uploads via `Cloudinary` and workspace appearance personalization.
-
-![Themes](/img/messenger/themes.png)
+- Implementing client state management (`Redux Toolkit`), `Formik` + `Yup` validation, sound alerts, and theme personalization.
+- Building server authentication, `Joi` validation, `WebSocket` presence/messaging sync, and `Cloudinary` avatar uploads.
 
 3\. **Testing:**
 
-- Conducting tests to ensure stable operation of the client and API across different devices.
+- Testing REST endpoints via `Postman` and verifying cross-device `WebSocket` synchronization across mobile, tablet, and desktop viewports.
 
-![Modal](/img/messenger/modal.png)
+4\. **Launch and Support:**
 
-4\. **Launch and support:**
-
-- Publishing the frontend on `Vercel` and backend on `Render`, followed by updates based on user feedback.
+- Deploying the `Next.js` frontend on `Vercel` and `Node.js` backend on `Render`, followed by updates based on user feedback.
 
 ## Advantages of using:
 
-- Easy access to chats with important people and improved organization of personal and work contacts.
-- Real-time message delivery, online status indicators, unread counters, and sound notifications via `WebSocket`.
-- High scalability of the `Node.js` + `Express.js` + `MongoDB` server to support simultaneous users.
-- Strong security through `HTTPS`, `bcrypt` password hashing, `JWT` sessions, and cloud storage via `Cloudinary`.
-- Personalization options and adaptive layout for a comfortable experience on any device.
-
-![Message1](/img/messenger/message-edit.png)
+- Instant real-time messaging, live `online`/`offline` presence, and unread counters with sound alerts via `Socket.IO`.
+- Deep visual personalization with selectable color themes and chat wallpapers.
+- Easy message editing and deletion in real time, plus profile management with `Cloudinary` avatar uploads.
+- High scalability and security of the `Node.js` + `Express.js` + `MongoDB` server with `httpOnly` cookie sessions and `bcrypt` hashing.
 
 ## Technologies used:
 
-1. **Programming languages:**
-   - `JavaScript`
-   - `TypeScript`
+1\. **Programming languages:**
 
-2. **Front-End Frameworks & Libraries:**
-   - `Next.js`
-   - `App Router`
-   - `Redux`
-   - `SASS`
-   - `Tailwind CSS`
+- `TypeScript`
+- `JavaScript (ES6+)`
 
-3. **Back-End Frameworks & Libraries:**
-   - `Node.js`
-   - `Express.js`
-   - `Mongoose`
+2\. **Front-End Frameworks & Libraries:**
 
-4. **Databases & Cloud Storage:**
-   - `MongoDB`
-   - `Cloudinary`
+- `Next.js 15` (`App Router`)
+- `React 19`
+- `Redux Toolkit` & `React Redux`
+- `Socket.IO Client`
+- `Formik` & `Yup`
+- `Axios`
+- `Tailwind CSS` & `SASS / SCSS`
 
-5. **API Integration:**
-   - `REST API`
-   - `WebSocket`
-   - `SMTP`
+3\. **Back-End Frameworks & Libraries:**
 
-6. **Safety:**
-   - `HTTPS`
-   - `JWT`
-   - `bcrypt`
+- `Node.js`
+- `Express.js`
+- `Socket.IO`
+- `Mongoose`
+- `Joi` (validation)
+- `Multer` (file uploads)
 
-7. **Other technologies:**
-   - `Git`
-   - `Vercel`
-   - `Render`
+4\. **Databases & Cloud Storage:**
 
-8. **Adaptability:**
-   - `CSS Media Queries`
-   - `Flexbox`
-   - `Grid`
-   - `Tailwind CSS Utilities`
+- `MongoDB`
+- `Cloudinary`
+
+5\. **API & Safety:**
+
+- `WebSocket` & `REST API`
+- `JWT` & `httpOnly` Cookies
+- `bcrypt` & `HTTPS`
+
+6\. **Other technologies & Deployment:**
+
+- `Git` & `GitHub`
+- `Postman`
+- `LocalStorage` (theme persistence)
+- `Vercel` (Frontend) & `Render` (Backend)
+
+7\. **Adaptability:**
+
+- `CSS Media Queries`
+- `CSS Grid` & `Flexbox`
+- `Tailwind CSS Utilities`
 
 ---
 
-The project involves the creation of a full-stack real-time communication tool with a `Next.js` client and a `Node.js` + `Express.js` + `MongoDB` server. It provides secure message storage, profile management, cloud avatar uploads via `Cloudinary`, and password recovery.
-
-With `WebSocket` integration, users experience real-time message updates, live online status visibility, and an unread message counter alongside sound notifications, making the messenger fast, scalable, and responsive.
+The project involves the creation of a full-stack real-time communication tool combining a `Next.js 15` client with a `Node.js` + `Express.js` + `MongoDB` server. It provides instant `Socket.IO` messaging, live online status tracking, unread notifications with sound alerts, `Cloudinary` avatar storage, and flexible visual customization across all devices.

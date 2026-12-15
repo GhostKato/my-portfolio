@@ -1,119 +1,173 @@
-## Description
+## Description:
 
-Task Pro is a web-based task planning application that helps users organize their work and manage time effectively. Thanks to the modern interface, dynamic task management and integration with Google authorization, users can create task boards, customize columns, add task cards with priorities and deadlines, and receive reminders about deadlines.
+**Task Pro** is a collaborative full-stack Kanban task planning web application that helps users organize their work and manage time effectively. It pairs a responsive `React 18` + `Redux Toolkit` client with a custom `Node.js` + `Express.js` + `MongoDB` REST API, featuring `Google OAuth 2.0` authorization, drag-and-drop task cards, board customization, 3 UI themes (`Light`, `Dark`, `Violet`), priority filtering, and `Swagger` API documentation.
 
 ![welcome](/img/task-pro/welcome.png)
 
-## Features
+## Features:
 
-### 1. Interface:
+1\. **Registration & Google OAuth:**
 
-- Intuitive design for quick access to all functions.
-- Ability to change the interface theme that is remembered the next time you log in.
-- `Google` authorization implementation for easy login.
+- User account registration with `Formik` and `Yup` validation (`Joi` validation and `bcrypt` password hashing on the server), password visibility toggle, and instant sign-up via `Google` (`@react-oauth/google`).
 
-![login](/img/task-pro/login.png)
 ![registration](/img/task-pro/registration.png)
 
-### 2. Personalization:
+2\. **Login & Persistent Sessions:**
 
-- Users can customize the look of the boards: choosing a name, icon and background for each board.
-- Easy access to all functions through the navigation bar.
+- Secure login flow with `Bearer` token authentication, `MongoDB` sessions, automatic user session restoration on reload (`GET /user/current`), and `Google OAuth 2.0` token verification.
 
-![main-page](/img/task-pro/side-bar.png)
+![login](/img/task-pro/login.png)
 
-### 3. Dynamic task management:
+3\. **Sidebar, Board Personalization & Themes:**
 
-- Boards allow you to create columns for tasks, customize their naming.
-- In the columns, you can create cards, set priorities, description, deadlines and receive notifications about deadlines.
-- Cards can be dragged between columns using drag-and-drop (implemented through the `react-beautiful-dnd` library).
+- Responsive collapsible sidebar (`SideBar`) for creating, editing, switching, and deleting boards, plus user profile editing (`name`, `email`, `password`, and `avatar` upload via `Multer` + `Cloudinary`).
+- Customize each board with a title, **8 SVG icons**, and **15 responsive backgrounds** (`Cloudinary` mobile/tablet/desktop wallpapers).
+- Switch between **3 interface themes** (`Light`, `Dark`, `Violet`) persisted in the user profile (`PATCH /user/theme`).
+
+![side-bar](/img/task-pro/side-bar.png)
+
+4\. **Dynamic Kanban Board & Drag-and-Drop:**
+
+- Create, edit, and delete task columns and cards within an interactive horizontal workspace.
+- Assign card titles, descriptions, deadlines (`React DatePicker`), and **4 priority levels** (`Without priority`, `Low`, `Medium`, `High`) with visual deadline bell indicators.
+- Move cards smoothly between columns via **drag-and-drop** (`react-beautiful-dnd`) or a quick column-transfer menu (`PATCH /cards/replace/:cardId`).
 
 ![board](/img/task-pro/board.png)
 
-### 4. Filtering tasks:
+5\. **Priority Filtering:**
 
-- Ability to filter cards by priority (using `Redux` to save filtering status).
-- Easy sorting of tasks by deadlines and priority.
+- Filter task cards across all board columns by color-coded priority (`Without priority`, `Low`, `Medium`, `High`) or reset with **Show all**.
 
 ![filters](/img/task-pro/filters.png)
 
-### 5. Reminder of deadlines:
+6\. **Quick Support ("Need Help"):**
 
-- Task cards can have a deadline date, and with the help of notifications, users receive reminders before approaching the deadline.
-
-### 6. Quick feedback:
-
-- Built-in feedback form, where users can leave their questions or suggestions, indicating mail and messages.
+- Built-in support modal form (`NeedHelpForm`) with `Formik` & `Yup` validation that delivers user inquiries directly to support email via `Nodemailer` (`SMTP` + `Handlebars`).
 
 ![need-help](/img/task-pro/need-help.png)
 
-## Stages of implementation
+## Color coding:
 
-### 1. Interface design:
+- **Task Card Priorities:**
+  - Green (`#bedbb0`) — `High` priority
+  - Pink (`#e09cb5`) — `Medium` priority
+  - Blue (`#8fa1d0`) — `Low` priority
+  - Gray (`#656565`) — `Without priority`
 
-- Development of layouts for the main pages: navigation panel, page with boards, creation and editing of task cards, profile and theme settings.
-- Using `Figma` to create interface prototypes.
+## Server Architecture & REST API:
 
-### 2. Development of functionality:
+1\. **Database (`MongoDB` & `Mongoose`):**
 
-- Implementation of logic of creation, editing and removal of boards, columns and cards with saving in `Redux`-state.
-- Integrate `Google` authorization and implement theme saving via `redux-persist`.
-- Using `axios` to interact with the backend and `Formik` and `Yup` to validate forms.
+- `users` collection — stores user profiles (`name`, `email`, hashed `password`, `avatarUrl`, `theme`).
+- `boards` collection — stores board titles, icons, backgrounds, and owner references.
+- `columns` collection — stores board columns linked via `boardId`.
+- `cards` collection — stores task titles, descriptions, deadlines, priorities, and `columnId` references.
+- `session` collection — manages active `Bearer` authentication tokens and expiration timestamps.
 
-### 3. Dynamic interaction:
+2\. **Middleware, Documentation & Cloud Storage:**
 
-- Use `react-beautiful-dnd` to drag task cards between columns.
-- Built-in notifications using `react-toastify`.
+- Custom middleware for `Bearer` token authentication, `MongoDB` `ObjectId` validation (`isValidId`), `Joi` request body validation, `Multer` file uploads (`Cloudinary`), and centralized error handling.
+- Interactive `OpenAPI 3.1` documentation served via `Swagger UI` (`/api-docs`) and `ReDoc`.
 
-### 4. Testing and optimization:
+3\. **Authentication Routes:**
 
-- Perform functional testing on different devices and browsers.
-- Use `Postman` to test the `API` and ensure the correct operation of the service.
+- `POST /auth/register` — registering a new user.
+- `POST /auth/login` — user login and session creation.
+- `POST /auth/verify-oauth` — verifying `Google OAuth 2.0` ID token and signing in.
+- `POST /auth/logout` — ending the user session.
 
-### 5. Launch and support:
+4\. **User & Support Routes:**
 
-- Deploying a project on `Vercel`.
-- Regular updates based on user feedback and testing of new features.
+- `GET /user/current` — retrieving current user profile along with all boards, columns, and cards.
+- `PATCH /user/profile` — updating profile details and uploading user avatar (`Cloudinary`).
+- `PATCH /user/theme` — updating the user's preferred UI theme (`light`, `dark`, `violet`).
+- `DELETE /user/delete-user` — deleting user account.
+- `POST /support/send-message` — sending support feedback email via `Handlebars` + `SMTP`.
 
-## Advantages of using
+5\. **Boards, Columns & Cards Routes:**
 
-- **Task Management:** Create tasks, assign them to priorities and deadlines, and get reminders.
-- **Flexibility:** Easily customize boards and speakers to display your workflow.
-- **Personalization:** Choose an interface theme and customize the boards to your needs.
-- **Intuitive design:** Simple and intuitive interface with dynamic task management.
+- `GET /boards` & `POST /boards` — retrieving all user boards and creating a new board.
+- `GET /boards/:boardId`, `PATCH /boards/:boardId`, `DELETE /boards/:boardId` — getting board structure with columns/cards, updating board settings, or cascading delete of board, columns, and cards.
+- `POST /columns/:boardId`, `PATCH /columns/:columnId`, `DELETE /columns/:columnId` — creating, renaming, or deleting a column with its cards.
+- `POST /cards/:columnId`, `PATCH /cards/:cardId`, `DELETE /cards/:cardId` — creating, editing, or deleting task cards.
+- `PATCH /cards/replace/:cardId` — moving a card to another column.
 
-## Technologies used
+## Stages of implementation:
 
-### 1. Programming languages:
+1\. **Interface & API Design:**
 
-- `JavaScript` — for writing interaction logic and data processing.
+- Developing responsive client layouts based on `Figma` prototypes alongside `Mongoose` schemas, `Swagger` (`OpenAPI 3.1`) specs, and REST API endpoints.
 
-### 2. Frameworks and Libraries:
+2\. **Development of Functionality:**
 
-- `React.js` — for building an interface and working with components.
-- `Redux.js` — to control the global state (creation of boards, columns, cards, filtering).
-- `React Router` — to navigate pages without reloading.
-- `Formik` and `Yup` — for form validation.
-- `react-beautiful-dnd` — for drag-and-drop interaction with task cards.
-- `react-toastify` — for notifications.
+- Implementing `Redux Toolkit` state management (`redux-persist`), `react-beautiful-dnd` drag-and-drop, and `Formik` + `Yup` validation on the client.
+- Building server authentication, `Google OAuth 2.0`, cascading CRUD operations, `SMTP` support emails, and `Cloudinary` media storage.
 
-### 3. Tools for testing and development:
+3\. **Testing:**
 
-- `Postman` — for `API` testing.
-- `GitHub` — for version control and project deployment.
+- Validating API endpoints via `Postman` and `Swagger UI`, and verifying responsive client behavior across mobile (`375px`), tablet (`768px`), and desktop (`1440px`) viewports.
 
-### 4. Other technologies:
+4\. **Launch and Support:**
 
-- `axios` — for working with `API`.
-- `dayjs` — for working with dates and times.
-- `react-datepicker` — to select dates.
+- Deploying the frontend on `Vercel` and backend on `Render`, followed by updates based on user feedback.
 
-## Additional features
+## Advantages of using:
 
-- **Change Theme:** Users can switch between topics for comfortable work in different lighting conditions.
-- **Google Authorization:** Easy access to the system through a `Google` account.
-- **Quick addition of tasks:** Built-in form for quick creation of tasks without unnecessary steps.
+- Complete Kanban workflow with boards, columns, drag-and-drop cards, color-coded priorities, and deadline tracking.
+- Flexible personalization with 3 themes (`Light`, `Dark`, `Violet`), 8 board icons, and 15 responsive backgrounds.
+- Fast onboarding with `Google OAuth 2.0` and built-in customer support email integration.
+- Scalable `Node.js` + `Express.js` + `MongoDB` backend documented with `Swagger` and secured with `Bearer` tokens and `bcrypt`.
+
+## Technologies used:
+
+1\. **Programming languages:**
+
+- `JavaScript (ES6+)`
+
+2\. **Front-End Frameworks & Libraries:**
+
+- `React 18`
+- `Redux Toolkit` & `redux-persist`
+- `React Router DOM v6`
+- `Formik` & `Yup`
+- `react-beautiful-dnd`
+- `@react-oauth/google`
+- `Material UI`, `Styled Components`, `React DatePicker`, `React Toastify`, `Axios`, `Vite`
+
+3\. **Back-End Frameworks & Libraries:**
+
+- `Node.js`
+- `Express.js`
+- `Mongoose`
+- `Joi` (validation)
+- `Multer` (file uploads)
+- `Nodemailer` & `Handlebars` (HTML emails)
+- `Swagger UI Express` & `ReDoc` (`OpenAPI 3.1`)
+
+4\. **Databases & Cloud Storage:**
+
+- `MongoDB`
+- `Cloudinary`
+
+5\. **API & Safety:**
+
+- `REST API`
+- `Google OAuth 2.0` (`google-auth-library`)
+- `JWT` & `Bearer` Token Sessions
+- `bcrypt` & `HTTPS`
+
+6\. **Other technologies & Deployment:**
+
+- `Git` & `GitHub`
+- `Postman`
+- `Vercel` (Frontend) & `Render` (Backend)
+
+7\. **Adaptability:**
+
+- `CSS Modules`
+- `Styled Components`
+- `CSS Media Queries` & `Flexbox`
 
 ---
 
-**Task Pro** is a well-designed and powerful tool for managing tasks, with rich functionality for organizing workflows. Thanks to flexible settings and personalization, it is suitable for users of different levels, from individual users to large teams. The ability to adapt to different devices, as well as integration with `Google` authorization makes the application accessible and convenient to use. Given the future opportunities for expansion and improvement, Task Pro has great potential for further development and popularization among a wide audience.
+**Task Pro** is a full-stack Kanban task management platform combining a `React 18` + `Redux Toolkit` client with a `Node.js` + `Express.js` + `MongoDB` server. Thanks to flexible board customization, 3 color themes, drag-and-drop interaction, `Google OAuth 2.0`, and `Cloudinary` storage, it provides a fast and reliable workflow across all devices.

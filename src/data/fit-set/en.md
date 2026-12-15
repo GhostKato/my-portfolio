@@ -14,13 +14,15 @@ Fit Set is a web application for managing personal workout programs, tracking se
 
 ![Auth](/img/fit-set/auth-page.png)
 
-2\. **Homepage:**
+2\. **Homepage & Dashboard:**
 
 - Personalized greeting with the current day of the week.
 - Workout notification board displaying today's scheduled workout theme and planned exercise count, or a rest and recovery day notice.
 - One-click start button that opens today's workout session.
 - Overview of the active weekly workout schedule with today's day highlighted.
 - Summary board of the selected meal plan for today with scheduled meal times and quick navigation to edit.
+
+![Dashboard](/img/fit-set/dashboard.png)
 
 3\. **Workout page (Manual & Automatic Modes):**
 
@@ -99,26 +101,30 @@ Fit Set is a web application for managing personal workout programs, tracking se
 
 ## Stages of implementation:
 
-1. **Interface design:**
-   - Develop responsive layouts for authentication, homepage, workout session, exercise library, and nutrition planner.
-   - Implement CSS custom properties for seamless Light and Dark themes, including dedicated ultrawide (`2200px+`) breakpoints.
-   - Design persistent top navigation, collapsible bottom audio player, and reusable modals.
+1\. **Interface design:**
 
-2. **Functionality development:**
-   - Configure `Firebase Authentication` and `Firestore` collections for exercises, nutrition items, date-stamped daily meal selections, and meal schedules.
-   - Build `Redux Toolkit` slices and async thunks with global overlay and silent background loading states.
-   - Implement dual-mode Workout Timer state machine (`Manual` & `Automatic`) with `Web Audio API` synthesized sound cues and `localStorage` persistence.
-   - Implement automatic time-based (`07:00 – 20:00`) and manual Light/Dark theme engine with live 30-second clock sync.
-   - Develop custom multi-select dropdowns, status toggles, and confirmation modals.
-   - Add multi-language localization (`EN`, `UA`, `RU`) and default data seeders.
+- Develop responsive layouts for authentication, homepage, workout session, exercise library, and nutrition planner.
+- Implement CSS custom properties for seamless Light and Dark themes, including dedicated ultrawide (`2200px+`) breakpoints.
+- Design persistent top navigation, collapsible bottom audio player, and reusable modals.
 
-3. **Testing:**
-   - Verify manual and automatic workout timers, audio signals, and progress persistence across desktop and mobile viewports.
-   - Test `Firestore` CRUD operations, optimistic UI updates, modal interactions, and automatic/manual theme switching.
+2\. **Functionality development:**
 
-4. **Launch and support:**
-   - Build and deploy the production bundle via `Vite`.
-   - Maintain and expand exercise templates, radio presets, and localization dictionaries.
+- Configure `Firebase Authentication` and `Firestore` collections for exercises, nutrition items, date-stamped daily meal selections, and meal schedules.
+- Build `Redux Toolkit` slices and async thunks with global overlay and silent background loading states.
+- Implement dual-mode Workout Timer state machine (`Manual` & `Automatic`) with `Web Audio API` synthesized sound cues and `localStorage` persistence.
+- Implement automatic time-based (`07:00 – 20:00`) and manual Light/Dark theme engine with live 30-second clock sync.
+- Develop custom multi-select dropdowns, status toggles, and confirmation modals.
+- Add multi-language localization (`EN`, `UA`, `RU`) and default data seeders.
+
+3\. **Testing:**
+
+- Verify manual and automatic workout timers, audio signals, and progress persistence across desktop and mobile viewports.
+- Test `Firestore` CRUD operations, optimistic UI updates, modal interactions, and automatic/manual theme switching.
+
+4\. **Launch and support:**
+
+- Build and deploy the production bundle via `Vite`.
+- Maintain and expand exercise templates, radio presets, and localization dictionaries.
 
 ## Advantages of using:
 
@@ -133,34 +139,40 @@ Fit Set is a web application for managing personal workout programs, tracking se
 
 ## Technologies used:
 
-1. **Programming languages:**
-   - `TypeScript`
-   - `JavaScript (ES2022+)`
+1\. **Programming languages:**
 
-2. **Frameworks and Libraries:**
-   - `React 19`
-   - `Redux Toolkit` & `React Redux`
-   - `React Router DOM v7`
-   - `Lucide React` (icons)
-   - `Modern Normalize`
+- `TypeScript`
+- `JavaScript (ES2022+)`
 
-3. **Databases & Storage:**
-   - `Firebase Authentication` (user accounts and session management)
-   - `Firebase Firestore` (cloud storage for exercises, nutrition items, daily meal selections, and meal schedules)
+2\. **Frameworks and Libraries:**
 
-4. **Browser APIs & Audio:**
-   - `Web Audio API` (synthesized WAV workout timer signals with `GainNode` amplification)
-   - `Media Session API` (hardware/OS media controls for the built-in player)
-   - `LocalStorage` (persisting workout progress, per-day timer configs, auto/manual theme, and language settings)
+- `React 19`
+- `Redux Toolkit` & `React Redux`
+- `React Router DOM v7`
+- `Lucide React` (icons)
+- `Modern Normalize`
 
-5. **Build Tools & Code Quality:**
-   - `Vite`
-   - `ESLint` & `TypeScript ESLint`
+3\. **Databases & Storage:**
 
-6. **Adaptability & Styling:**
-   - `CSS Modules`
-   - `CSS Custom Properties (Variables)` for Light/Dark theming
-   - `CSS Media Queries` (including `2200px+` ultrawide support), `Flexbox`, and `CSS Grid`
+- `Firebase Authentication` (user accounts and session management)
+- `Firebase Firestore` (cloud storage for exercises, nutrition items, daily meal selections, and meal schedules)
+
+4\. **Browser APIs & Audio:**
+
+- `Web Audio API` (synthesized WAV workout timer signals with `GainNode` amplification)
+- `Media Session API` (hardware/OS media controls for the built-in player)
+- `LocalStorage` (persisting workout progress, per-day timer configs, auto/manual theme, and language settings)
+
+5\. **Build Tools & Code Quality:**
+
+- `Vite`
+- `ESLint` & `TypeScript ESLint`
+
+6\. **Adaptability & Styling:**
+
+- `CSS Modules`
+- `CSS Custom Properties (Variables)` for Light/Dark theming
+- `CSS Media Queries` (including `2200px+` ultrawide support), `Flexbox`, and `CSS Grid`
 
 ---
 

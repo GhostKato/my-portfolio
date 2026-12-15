@@ -1,105 +1,105 @@
 ## Description:
 
-This is a website focused on selling organic vegetables. The site provides an
-opportunity users to get acquainted with a variety of vegetables, their prices,
-characteristics and availability, and get advice from the seller through a
-special feedback form. The site provides an intuitive interface, responsive
-design for mobile devices and smooth animations for improvement user
-interaction.
+**Green Harvest** is a modern landing page and storefront focused on organic vegetables and fresh harvest baskets. The site allows users to explore available vegetables with prices, learn how to place an order step-by-step, read customer reviews, and submit an order request through an interactive form. Built with semantic `HTML5`, `CSS3`, and `JavaScript`, it features a vibrant eco-inspired design, smooth scroll navigation, and responsive `Retina`/`WebP` graphics across all devices.
 
 ![hero](/img/green-harvest/hero.png)
 
 ## Features:
 
-1\. **Interface:**
+1\. **Header & Navigation:**
 
-- Stylish and natural design, emphasizing the organic nature of products.
-- Easy navigation: quick access to information about vegetables and the
-  opportunity view prices and availability.
-- Detailed information about each product (`photo`, `price`, `description`,
-  `availability`).
+- Clean top navigation bar with brand logo, smooth anchor scrolling (`How It Works`, `Vegetables`, `Reviews`), and a **Shop Now** call-to-action button.
 
 ![header](/img/green-harvest/header.png)
 
-2\. **Section with products:**
+2\. **Responsive Mobile & Tablet Menu:**
 
-- List of vegetables with images, prices and descriptions.
+- Slide-out navigation drawer for smartphones and tablets (`375px`, `768px`, `1280px+`) with smooth section scrolling and automatic menu closure upon link click.
 
-![vegatables](/img/green-harvest/vegatables.png)
+![menu](/img/green-harvest/menu.png)
 
-3\. **Section for communication with the seller:**
+3\. **How It Works Section:**
 
-- Users can send a message to the seller through the form by specifying `name`,
-  `email` and inquiry.
-- The feedback form helps to quickly get advice on Products.
+- Clear 3-step guide explaining how to choose vegetables, fill out the order form, and receive fresh doorstep delivery, paired with responsive `WebP` imagery.
 
-![your-order](/img/green-harvest/your-order.png)
+![how-it-works](/img/green-harvest/how-it-works.png)
 
-4\. **Advantages of organic products:**
+4\. **Promotional Discount Banner:**
 
-- The site has a special section telling about the benefits of organic
-  vegetables for health and environment.
+- High-contrast advertisement banner highlighting seasonal offers (**Discount up to 40%!**) and healthy eating benefits.
 
 ![discount](/img/green-harvest/discount.png)
 
-5\. **Animations and Effects:**
+5\. **Organic Vegetables Catalog:**
 
-- Smooth animations and effects when hovering over elements for improvement
-  user experience.
-- Interaction with site elements becomes more intuitive and pleasant.
+- Responsive product grid showcasing 6 organic vegetables (`Eggplant`, `Leek`, `Mushrooms`, `Corn`, `Sweet potatoes`, `Carrot`) with prices (`UAH / kg`), hover animations, and adaptive `WebP` / `2x Retina` photos.
 
-![how-it-works](/img/green-harvest/how-it-works.png)
+![vegetables](/img/green-harvest/vegatables.png)
+
+6\. **Customer Reviews:**
+
+- Adaptive customer testimonials section (`1` card on mobile, `2` on tablet, `3` on desktop) featuring buyer photos and feedback on product freshness and delivery speed.
+
+![reviews](/img/green-harvest/reviews.png)
+
+7\. **Order Form & Social Links:**
+
+- Interactive **Your Order** form (`Full Name`, `Email`, `Comment`) with real-time CSS input validation states (`valid`/`invalid` borders) alongside social media links (`Instagram`, `Facebook`, `YouTube`).
+
+![your-order](/img/green-harvest/your-order.png)
+
+8\. **Footer & Adaptive Design:**
+
+- Full-featured footer with brand logo, quick navigation links, clickable phone number, physical address, and privacy policy links.
+- Seamless adaptation for `smartphones`, `tablets`, and `desktops`.
+
+![footer](/img/green-harvest/footer.png)
 
 ## Stages of implementation:
 
 1\. **Interface design:**
 
-- Development of site layouts with an emphasis on natural colors and
-  simplicity use.
-- Choice of fonts and colors that emphasize eco-oriented themes the Site.
+- Developing responsive layouts with a natural olive-green (`#576F35`) and berry-burgundy (`#7A3145`) color palette and `Inter Tight` typography.
 
-![reviews](/img/green-harvest/reviews.png)
+2\. **Functionality & Markup:**
 
-2\. **Testing:**
+- Structuring modular `HTML5` partials (`vite-plugin-html-inject`) and responsive `<picture>` elements (`WebP` / `Retina 2x`).
+- Implementing smooth JavaScript anchor scrolling, mobile menu toggle, and CSS hover animations.
 
-- Testing the site on different devices and browsers to ensure adaptability
-  and stability across all platforms.
+3\. **Testing:**
 
-![footer](/img/green-harvest/footer.png)
+- Testing layout responsiveness, image rendering, and form validation across mobile, tablet, and desktop viewports and browsers.
 
-3\. **Launch and support:**
+4\. **Launch and support:**
 
-- Publishing a site on the Internet and then updating based on the reverse
-  user communications.
-
-![menu](/img/green-harvest/menu.png)
+- Building the production bundle with `Vite`, deploying to `GitHub Pages`, and refining features based on user feedback.
 
 ## Advantages of using:
 
-- **Convenience of shopping**: Easy access to all available vegetables, theirs
-  characteristics and prices.
-- **Feedback form**: Ability to quickly contact the seller for obtaining
-  consultations.
-- **Advantages of organic products**: Information on the benefits of organic
-  vegetables and their impact on health.
-- **Adaptability**: Convenient use on any device - `smartphones`, `tablets`,
-  `desktops`.
+- **Clear Product Showcase**: Easy access to organic vegetables, photos, and transparent pricing per kilogram.
+- **Step-by-Step Ordering**: Simple 3-step workflow and an intuitive order form with instant field validation.
+- **Fast Loading**: Optimized `WebP` and `Retina (1x/2x)` images tailored to each screen resolution.
+- **Adaptability**: Comfortable viewing and smooth navigation on `smartphones`, `tablets`, and `desktops`.
 
 ## Technologies used:
 
-1. **Programming languages:**
-   - `JavaScript`
+1\. **Programming languages and markup:**
 
-2. **Other technologies:**
-   - `Git` (for version control).
+- `HTML5` (modular partials)
+- `CSS3` (`CSS Media Queries`, `Flexbox`, `Grid`, CSS animations)
+- `JavaScript (ES6+)` (smooth scrolling & mobile menu logic)
 
-3. **Adaptability:**
-   - Use `CSS Media Queries` to ensure adaptability.
-   - `Flexbox` for flexible arrangement of elements on different devices.
+2\. **Build Tools & Libraries:**
+
+- `Vite` (`vite-plugin-html-inject`)
+- `Modern Normalize`
+- `Git` & `GitHub Pages`
+
+3\. **Adaptability & Graphics:**
+
+- Responsive `<picture>` (`WebP` & `Retina 2x`)
+- Mobile-first breakpoints (`375px`, `768px`, `1280px`)
 
 ---
 
-This site helps users find quality organic vegetables, get acquainted with their
-characteristics and prices, as well as get advice from the seller via feedback
-form. Thanks to adaptive design, the site is optimized for use on different
-devices.
+**Green Harvest** helps users explore fresh organic vegetables, view transparent prices, and easily order curated vegetable baskets online. Thanks to its adaptive layout, smooth navigation, and optimized graphics, the website delivers a pleasant experience on any device.

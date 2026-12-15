@@ -1,80 +1,118 @@
 ## Description:
 
-This project is a website designed to showcase a collection of wristwatches. The site aims to provide users with detailed information about each watch model, including images, features, prices and availability. Using modern technologies, the site provides a convenient and enjoyable user experience, as well as adaptability for various devices.
+**Watch Charm** is a modern landing page and showcase website for a collection of premium wristwatches. The site provides users with detailed information about watch models, promotional offers, and customer reviews, delivering a smooth, responsive, and visually engaging experience across all devices.
 
 ![header-hero](/img/watch-charm/header-hero.png)
 
 ## Features:
 
-1\. **Interface:**
+1\. **Navigation & Mobile Modal Menu:**
 
-- Modern and stylish design.
-- Easy to navigate: access to all watch models in a few clicks.
-- Detailed information about each model (`photo`, `features`, `price`, `availability`).
+- Intuitive header navigation with smooth anchor scrolling (`Home`, `About Us`, `Catalog`, `Sale`, `Reviews`, `Contact Us`) and social media links.
+- Responsive burger menu implemented via `React Modal` for mobile and tablet viewports.
 
 ![header](/img/watch-charm/header.png)
 
-2\. **Adaptive design:**
+2\. **About Us Section:**
 
-- The site automatically adapts to different screen sizes, which allows users to comfortably view the site both on desktops and on mobile devices.
+- Brand presentation highlighting Swiss craftsmanship and engineering with a quick-scroll button to the watch catalog.
 
 ![about-us](/img/watch-charm/about-us.png)
 
-3\. **Dynamic Content:**
+3\. **Watch Catalog:**
 
-- Thanks to the use of `React`, the site downloads information about the watch dynamically, which allows you to maintain high speed without rebooting the page.
+- Showcase of 6 premium watch models (`Garmin Fenix 7X Pro`, `Garmin Marq Athlete`, `Garmin Descent MK1`, `Garmin D2 Delta PX`, `Garmin Fenix 6 Pro`, `Tube Watch S42`) with model names and prices.
+- Adaptive grid displaying 4 items on mobile (with a **Show more** button) and all 6 items on tablets and desktops.
 
 ![catalog](/img/watch-charm/catalog.png)
 
-4\. **Animations and Effects:**
+4\. **Promotional Banner ("Choose Your Story"):**
 
-- The site contains smooth animations and effects when hovering over elements, which makes the user experience more intuitive and enjoyable.
+- Styled call-to-action banner with smooth scrolling directly to the contact form.
 
 ![your-story](/img/watch-charm/your-story.png)
+
+5\. **Interactive Sale Showcase:**
+
+- Featured offer for **MARQ® Commander (Gen 2) - Carbon Edition** with an interactive thumbnail gallery, discounted pricing (`€1500` / `€3000`), and material/feature tags.
+
+![sale](/img/watch-charm/sale.png)
+
+6\. **Dynamic Customer Reviews Slider:**
+
+- Fetches real customer reviews from an external `API` via `Axios` with automatic `WebP` image support detection.
+- Interactive responsive carousel powered by `Swiper` (1 slide on mobile, 2 on tablet, 3 on desktop) and toast error notifications (`React Hot Toast`).
+
+![reviews](/img/watch-charm/reviews.png)
+
+7\. **Contact Us Form:**
+
+- Interactive feedback form built with `Formik` (`Name`, `Email`, `Phone`, and `Comment` fields) accompanied by lifestyle watch imagery.
+
+![contact-us](/img/watch-charm/contact-us.png)
+
+8\. **Footer & Adaptive Retina Graphics:**
+
+- Complete footer with brand logo, social links, clickable phone number, physical address, navigation links, and legal policies.
+- Responsive `<picture>` components (`ContentImage`) serving `WebP` and `2x Retina` assets tailored for mobile (`375px`), tablet (`768px`), and desktop (`1280px+`) screens.
+
+![footer](/img/watch-charm/footer.png)
 
 ## Stages of implementation:
 
 1\. **Interface design:**
 
-- Development of site layouts, selection of colors and fonts, creation of stylized clock cards and navigation elements.
+- Developing responsive layouts, selecting typography (`Gilroy`) and color schemes, and creating stylized watch cards and navigation elements.
 
-![sale](/img/watch-charm/sale.png)
+2\. **Functionality & API integration:**
 
-2\. **Testing:**
+- Building interactive React components (catalog expansion, sale gallery switcher, modal menu, smooth anchor scrolling).
+- Integrating `Axios` for fetching customer reviews and configuring `Swiper` carousel and `Formik` contact form.
 
-- Testing the site on different devices and browsers to ensure compatibility and adaptability.
+3\. **Testing:**
 
-![reviews](/img/watch-charm/reviews.png)
+- Testing the site across mobile, tablet, and desktop viewports and browsers to ensure compatibility, image optimization (`WebP`), and smooth animations.
 
-3\. **Launch and support:**
+4\. **Launch and support:**
 
-- Publication of the site on the Internet and subsequent update based on user feedback.
-
-![contact-us](/img/watch-charm/contact-us.png)
+- Building the production bundle via `Vite`, deploying the site, and updating features based on user feedback.
 
 ## Advantages of using:
 
-- Easy access to complete information about the watch model.
-- Quick access to details and prices without having to browse through numerous pages.
-- Responsive design for easy viewing across devices.
-
-![footer](/img/watch-charm/footer.png)
+- Easy access to watch models, prices, and featured sale specifications.
+- Interactive product gallery and smooth single-page navigation.
+- Real customer reviews loaded dynamically via `API`.
+- Fast loading speeds thanks to `WebP` and responsive `Retina` image optimization.
+- Responsive design for comfortable viewing across smartphones, tablets, and desktops.
 
 ## Technologies used:
 
-1. **Programming languages:**
-   - `JavaScript`
+1\. **Programming languages:**
 
-2. **Frameworks and Libraries:**
-   - `React`
+- `JavaScript (ES6+)`
 
-3. **Other technologies:**
-   - `Git`
+2\. **Frameworks and Libraries:**
 
-4. **Adaptability:**
-   - `CSS Media Queries`
-   - `Flexbox`
+- `React 18`
+- `Swiper` (reviews carousel)
+- `Formik` (contact form)
+- `Axios` (API requests)
+- `React Modal` & `React Responsive`
+- `React Hot Toast` & `React Icons`
+- `clsx` & `Modern Normalize`
+
+3\. **Build Tools & Other technologies:**
+
+- `Vite`
+- `Git`
+
+4\. **Adaptability & Styling:**
+
+- `CSS Modules`
+- `CSS Custom Properties`
+- `CSS Media Queries` & `Flexbox`
+- Responsive `<picture>` (`WebP` / `Retina 2x`)
 
 ---
 
-This site allows users to comfortably get acquainted with various models of wristwatches, filter them according to the necessary criteria and receive all the necessary information without unnecessary steps. Thanks to the adaptive design, the site is optimized for any device, which guarantees ease of use on smartphones, tablets and desktops.
+**Watch Charm** allows users to comfortably explore a curated collection of wristwatches, inspect featured sale models through an interactive gallery, read customer reviews, and reach out via a convenient contact form. Thanks to its adaptive design and optimized `WebP` graphics, the site delivers a fast and enjoyable experience on smartphones, tablets, and desktops.

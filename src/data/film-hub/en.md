@@ -1,6 +1,6 @@
 ## Description:
 
-Film Hub is a website for searching and exploring movies and TV series. The platform provides a convenient interface to find, track, and manage media content, as well as personalized lists for registered users.
+Film Hub is a website for searching and exploring movies and TV series. The platform provides a convenient interface to find, track, and manage media content, as well as personalized lists and a real-time social chat for registered users.
 
 ![Homepage](/img/film-hub/home-page.png)
 
@@ -8,17 +8,18 @@ Film Hub is a website for searching and exploring movies and TV series. The plat
 
 1\. **Homepage:**
 
-- Slider of popular movies of the day with clickable cards to open details.
-- Search field for movies and TV series; redirects to the search page when used.
+- Animated cinema curtains, projector light effect, and intro video (skippable on click).
+- 3D Coverflow slider of trending movies and series of the day with clickable cards to open details.
+- Global search bar for movies and TV series; redirects to the search page when used.
 - Homepage opens on site start or when clicking the logo.
 
 ![Slider](/img/film-hub/slider.png)
 
-2\. **Search page:**
+2\. **Search pages (Multi-Search & Filter Search):**
 
-- Allows filtering by type (`movie` or `TV series`), genre, rating, and release year.
-- Search field available for quick navigation.
-- Accessed via the search icon.
+- **Multi-Search:** Global text search across movies and TV series with media type filtering (`All`, `Movies`, `Series`).
+- **Filter Search:** Advanced catalog discovery by type (`Movie` or `TV series`), genre, rating (`8+`, `5–7`, `0–5`), and release year.
+- Accessed via the search icon in the header or hotkeys (`2`).
 
 ![Search](/img/film-hub/multi-search-page.png)
 
@@ -27,58 +28,62 @@ Film Hub is a website for searching and exploring movies and TV series. The plat
 3\. **Movies page:**
 
 - Lists of popular movies, top-rated, currently in theaters, and upcoming.
-- Search field included.
-- Navigation button to the movies page.
+- Quick search bar included.
+- Navigation button to the movies page (or hotkey `3`).
 
 ![Movies](/img/film-hub/movies-page.png)
 
 4\. **Series page:**
 
 - Lists of popular series, top-rated, currently airing, and airing today.
-- Search field included.
-- Navigation button to the series page.
+- Quick search bar included.
+- Navigation button to the series page (or hotkey `4`).
 
 ![Series](/img/film-hub/series-page.png)
 
 5\. **Collections page:**
 
-- Recommended movies and series curated by Film Hub.
-- User’s favorite list.
-- Watch later list managed by the user.
-- Filtering by name, type, genre, rating, and release year.
-- Navigation button to collections.
+- Recommended movies and series curated by the featured Cinephile or Film Hub owner.
+- User’s `Favorites` and `Watch Later` lists.
+- Filtering by title, type, genre, rating, release year, and sorting (by release date, date added, or alphabetically `A–Z` / `Z–A`).
+- Navigation button to collections (or hotkey `5`).
 
 ![Collections](/img/film-hub/collection-page.png)
 
 6\. **Media page:**
 
-- Detailed information about a movie or TV series: rating, release date, description.
-- Watch trailers directly on the page.
-- Buttons to add/remove to user lists (`favorites`, `watch later`) and share.
-- Lists of cast and crew.
+- Detailed information about a movie or TV series: dynamic backdrop, rating, release date, studios, runtime, countries, genres, and overview.
+- Watch official YouTube trailers directly on the page (prioritizing the selected interface language).
+- Buttons to add/remove from user lists (`Favorites`, `Watch Later`), share link, or recommend directly to friends.
+- Lists of cast, production crew, and expandable user reviews.
 
 ![Media](/img/film-hub/media-page.png)
 
 7\. **Person page:**
 
-- Biography and list of projects the person participated in.
+- Biography, birth details, and full filmography of movies and series the person participated in.
 
 ![Person](/img/film-hub/person-page.png)
 
-8\. **Site menu:**
+8\. **Site menu & Navigation:**
 
-- User authentication: login/logout, registration.
-- Language switching.
-- Saved data for non-authenticated users is stored locally.
-- Authenticated users sync data with the cloud.
-- Language change updates both UI and `API` data, including trailer audio.
+- User authentication: registration, login/logout, and profile editing (nickname, email, password).
+- Language switching (`EN`, `UA`, `RU`) that updates both UI and `TMDB API` data, including trailer audio.
+- Saved data for non-authenticated users is stored locally (`LocalStorage`) and automatically merges with the cloud upon login.
+- Keyboard shortcuts (`1–5` for quick page navigation, `Esc` to close modals, `Left/Right` arrows for pagination).
+
+![Header](/img/film-hub/header.png)
+
+![Loginization](/img/film-hub/loginization.png)
+
+![Edit-user](/img/film-hub/edit-user.png)
 
 9\. **Chat & Notifications:**
 
-- Real-time direct and group chats with typing indicators and read receipts.
-- Friend system with nickname search, friend requests, and movie/series recommendations.
-- System notifications for today's media releases and admin notices.
-- Role-based permissions, `online`/`invisible` status, and user blocking.
+- Draggable and expandable real-time chat widget for direct and group chats with typing indicators, read receipts, emoji picker, reactions, and message editing/deletion.
+- Friend system with nickname search, friend requests, user blocking, and direct media card recommendations.
+- System notifications for today's media releases (from user lists) and administrative broadcasts with sound alerts.
+- Role-based permissions (`Owner`, `Showrunner`, `Director`, `Screenwriter`, `Critic`, `Viewer`), `online`/`invisible` stealth mode, and Featured Cinephile assignment.
 
 ![Chat](/img/film-hub/chat.png)
 
@@ -97,16 +102,16 @@ Film Hub is a website for searching and exploring movies and TV series. The plat
 
 1\. **Interface design:**
 
-- Develop layouts for homepage, search, movies, series, collections, media, and person pages.
+- Develop glassmorphism layouts and dynamic page color themes for homepage, search, movies, series, collections, media, and person pages.
 - Choose color scheme and typography.
-- Create intuitive navigation and menu.
+- Create intuitive navigation, responsive header, and modal menus.
 
 2\. **Functionality development:**
 
-- Integrate `TMDB API` for fetching movies and series.
-- Implement user authentication and lists using `Firebase`.
-- Local storage for unauthenticated users and sync for authenticated ones.
-- Search and filter features for movies, series, and collections.
+- Integrate `TMDB API` for fetching movies, series, trailers, credits, and reviews.
+- Implement user authentication, cloud collections, and real-time chat using `Firebase` (`Auth` & `Firestore`).
+- Local storage for unauthenticated users and automatic sync for authenticated ones.
+- Search, filtering, and sorting features for movies, series, and collections.
 - Language switching for UI and `API` data.
 - Color coding for ratings and release dates.
 
@@ -114,54 +119,70 @@ Film Hub is a website for searching and exploring movies and TV series. The plat
 
 3\. **Testing:**
 
-- Test all pages and features across devices.
-- Ensure smooth `API` integration and user list synchronization.
+- Test all pages, hotkeys, and chat features across devices.
+- Ensure smooth `API` integration and real-time data synchronization.
 
 4\. **Launch and support:**
 
-- Publish the site.
+- Publish the site with `PWA` support for mobile and desktop installation.
 - Monitor and update features based on user feedback.
 
 ## Advantages of using:
 
 - Quick access to movies and TV series information.
 - Personalized lists for favorites, watch later, and recommended content.
-- Filtering by type, genre, rating, and release year.
+- Filtering and sorting by type, genre, rating, release year, and title.
+- Real-time social features: friend system, direct/group chats, and instant movie recommendations.
 - Sync of local data with the cloud for authenticated users.
-- Language switching for UI and `API` data, including trailer audio.
+- Language switching (`EN` / `UA` / `RU`) for UI and `API` data, including trailer audio.
 - Color coding for easy visual perception of ratings and release dates.
-- Detailed information about media and people involved.
-- Responsive and adaptive design for different devices.
+- Detailed information about media, trailers, reviews, and people involved.
+- Responsive and adaptive `PWA` design for different devices.
 
 ## Technologies used:
 
-1. **Programming languages:**
-   - `JavaScript`
-   - `TypeScript`
+1\. **Programming languages:**
 
-2. **Frameworks and Libraries:**
-   - `Vue.js`
-   - `Pinia`
+- `JavaScript`
+- `TypeScript`
 
-3. **Databases & Storage:**
-   - `Firebase` (`Authentication`, `Firestore` for lists)
+2\. **Frameworks and Libraries:**
 
-4. **API Integration:**
-   - `TMDB API` for movies and TV series data
+- `Vue.js 3` (Composition API)
+- `Pinia`
+- `Vue Router`
+- `Vue I18n`
+- `VeeValidate` & `Yup`
+- `Swiper`
+- `Vite` & `vite-plugin-pwa`
 
-5. **Safety:**
-   - `HTTPS`
-   - `Firebase authentication`
+3\. **Databases & Storage:**
 
-6. **Other technologies:**
-   - `Git`
-   - `LocalStorage` for unauthenticated users
+- `Firebase` (`Authentication`, `Cloud Firestore`)
 
-7. **Adaptability:**
-   - `CSS Media Queries`
-   - `Flexbox`
-   - `Grid`
+4\. **API Integration:**
+
+- `Axios`
+- `TMDB API` for movies, TV series, trailers, and reviews
+
+5\. **Safety:**
+
+- `HTTPS`
+- `Firebase Authentication` & reauthentication for profile updates
+
+6\. **Other technologies:**
+
+- `Git`
+- `LocalStorage` for unauthenticated users
+- `Web Audio API` for notification sounds
+
+7\. **Adaptability:**
+
+- `CSS Media Queries`
+- `Flexbox`
+- `Grid`
+- `Glassmorphism UI`
 
 ---
 
-Film Hub provides a convenient and interactive platform for discovering movies and TV series. It offers detailed media information, personalized lists, search and filtering capabilities, and user-friendly navigation. Data synchronization and adaptive design ensure a smooth experience on all devices.
+Film Hub provides a convenient and interactive platform for discovering movies and TV series. It offers detailed media information, personalized lists, search and filtering capabilities, real-time chat with friends, and user-friendly navigation. Data synchronization and adaptive design ensure a smooth experience on all devices.

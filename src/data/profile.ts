@@ -50,7 +50,7 @@ export const PERSONAL_INFO = {
   },
   role: {
     en: "Junior Full-Stack & Front-End Developer",
-    ua: "Junior Full-Stack та Front-End розробник",
+    ua: "Junior Full-Stack та Front-End Developer",
   },
   location: {
     en: "Odesa, Ukraine",

@@ -28,7 +28,7 @@ export const DICT_EN = {
     titleAccent: "Me",
     bioTitle: "Engineering DNA & Web Craft",
     bioP1:
-      "I'm Maksym Osadchenko, a Full-Stack & Front-End developer with 18 months of practical experience building end-to-end web applications using TypeScript, React, Next.js, Vue.js, Nuxt.js, and Node.js.",
+      "I'm Maksym Osadchenko, a Full-Stack & Front-End Developer with 18 months of practical experience building end-to-end web applications using TypeScript, React, Next.js, Vue.js, Nuxt.js, and Node.js.",
     bioP2:
       "Before web development, I spent 5+ years working as a Network Technician and Radio Engineer. That technical background gives me a deep understanding of how networks, protocols, and WebSockets work under the hood — helping me write cleaner, faster, and more resilient code.",
     educationTitle: "Education",
@@ -40,7 +40,7 @@ export const DICT_EN = {
       },
       {
         period: "2023 – 2024",
-        title: "Full-Stack developer",
+        title: "Full-Stack Developer",
         place: "IT School GoIT",
       },
     ],
@@ -198,7 +198,7 @@ export const DICT_UA = {
     titleAccent: "Мене",
     bioTitle: "Інженерний бекграунд та веб-розробка",
     bioP1:
-      "Я Максим Осадченко — Full-Stack та Front-End розробник із 18-місячним практичним досвідом створення вебзастосунків на TypeScript, React, Next.js, Vue.js, Nuxt.js та Node.js.",
+      "Я Максим Осадченко — Full-Stack та Front-End Developer із 18-місячним практичним досвідом створення вебзастосунків на TypeScript, React, Next.js, Vue.js, Nuxt.js та Node.js.",
     bioP2:
       "До веб-розробки понад 5 років працював техніком мереж та радіоінженером. Цей досвід дає мені глибоке розуміння того, як працюють мережі, протоколи та WebSockets «під капотом», що допомагає писати надійний і швидкий код.",
     educationTitle: "Освіта",
@@ -210,7 +210,7 @@ export const DICT_UA = {
       },
       {
         period: "2023 – 2024",
-        title: "Full-Stack розробник",
+        title: "Full-Stack Developer",
         place: "IT School GoIT",
       },
     ],
@@ -239,7 +239,7 @@ export const DICT_UA = {
       },
       {
         period: "Лис 2024 – Теперішній час",
-        title: "Junior Full-Stack та Front-End розробник",
+        title: "Junior Full-Stack та Front-End Developer",
         company: "Freelance / Незалежна розробка",
         responsibilities: [
           "Розробка адаптивних веб- та мобільних додатків на TypeScript, React, Next.js, Vue та Node.js",

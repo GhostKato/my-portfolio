@@ -51,7 +51,7 @@ export const taskProProject: ProjectItem = {
     ],
   },
   frontendGithubUrl: "https://github.com/MaksymOvcharenko/TaskProFrontend",
-  backendGithubUrl: "https://github.com/BilousPM/task-manager-backend",
+  backendGithubUrl: "https://github.com/GhostKato/server-task-pro",
   liveDemoUrl: "https://task-pro-frontend-iota.vercel.app",
   imageTitle: "/img/task-pro/title.png",
 };

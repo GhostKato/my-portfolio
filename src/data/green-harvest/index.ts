@@ -41,7 +41,7 @@ export const greenHarvestProject: ProjectItem = {
       "Адаптивна верстка з оптимізацією зображень під Retina-екрани",
     ],
   },
-  frontendGithubUrl: "https://github.com/GhostKato/project-group-4-html-css",
-  liveDemoUrl: "https://ghostkato.github.io/project-group-4-html-css",
+  frontendGithubUrl: "https://github.com/GhostKato/green-harvest",
+  liveDemoUrl: "https://green-harvest-nu.vercel.app",
   imageTitle: "/img/green-harvest/title.png",
 };

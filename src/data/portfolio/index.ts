@@ -41,7 +41,7 @@ export const portfolioProject: ProjectItem = {
       "Точна адаптивна верстка за дизайн-макетами з Figma",
     ],
   },
-  frontendGithubUrl: "https://github.com/GhostKato/project-group-3-js",
-  liveDemoUrl: "https://ghostkato.github.io/project-group-3-js",
+  frontendGithubUrl: "https://github.com/GhostKato/portfolio",
+  liveDemoUrl: "https://portfolio-lyart-seven-79.vercel.app",
   imageTitle: "/img/portfolio/title.png",
 };

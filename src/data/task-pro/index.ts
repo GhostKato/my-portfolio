@@ -50,8 +50,8 @@ export const taskProProject: ProjectItem = {
       "Інтеграція Google-авторизації, кастомні шпалери для дощок та збереження тем інтерфейсу",
     ],
   },
-  frontendGithubUrl: "https://task-pro-three-omega.vercel.app",
+  frontendGithubUrl: "https://github.com/GhostKato/task-pro",
   backendGithubUrl: "https://github.com/GhostKato/server-task-pro",
-  liveDemoUrl: "https://task-pro-frontend-iota.vercel.app",
+  liveDemoUrl: "https://task-pro-three-omega.vercel.app",
   imageTitle: "/img/task-pro/title.png",
 };

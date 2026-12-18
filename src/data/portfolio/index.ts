@@ -20,6 +20,7 @@ export const portfolioProject: ProjectItem = {
     "Git / GitHub",
     "Figma",
     "Affinity",
+    "Vercel",
   ],
   shortDescription: {
     en: "Responsive developer portfolio website with auto day/night theme detection, interactive FAQ accordion, and reviews.",

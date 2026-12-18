@@ -20,6 +20,7 @@ export const greenHarvestProject: ProjectItem = {
     "Git / GitHub",
     "Figma",
     "Affinity",
+    "Vercel",
   ],
   shortDescription: {
     en: "Organic vegetables e-commerce landing page with responsive mobile/tablet navigation drawer and order feedback form.",

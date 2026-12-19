@@ -42,7 +42,7 @@
 
 6\. **Quick Support ("Need Help"):**
 
-- Built-in support modal form (`NeedHelpForm`) with `Formik` & `Yup` validation that delivers user inquiries directly to support email via `Nodemailer` (`SMTP` + `Handlebars`).
+- Built-in support modal form (`NeedHelpForm`) with `Formik` & `Yup` validation that delivers user inquiries directly to support email via `Brevo API` (`Handlebars`).
 
 ![need-help](/img/task-pro/need-help.png)
 
@@ -82,7 +82,7 @@
 - `PATCH /user/profile` — updating profile details and uploading user avatar (`Cloudinary`).
 - `PATCH /user/theme` — updating the user's preferred UI theme (`light`, `dark`, `violet`).
 - `DELETE /user/delete-user` — deleting user account.
-- `POST /support/send-message` — sending support feedback email via `Handlebars` + `SMTP`.
+- `POST /support/send-message` — sending support feedback email via `Handlebars` + `Brevo API`.
 
 5\. **Boards, Columns & Cards Routes:**
 
@@ -101,7 +101,7 @@
 2\. **Development of Functionality:**
 
 - Implementing `Redux Toolkit` state management (`redux-persist`), `react-beautiful-dnd` drag-and-drop, and `Formik` + `Yup` validation on the client.
-- Building server authentication, `Google OAuth 2.0`, cascading CRUD operations, `SMTP` support emails, and `Cloudinary` media storage.
+- Building server authentication, `Google OAuth 2.0`, cascading CRUD operations, transactional support emails via `Brevo API`, and `Cloudinary` media storage.
 
 3\. **Testing:**
 
@@ -141,7 +141,7 @@
 - `Mongoose`
 - `Joi` (validation)
 - `Multer` (file uploads)
-- `Nodemailer` & `Handlebars` (HTML emails)
+- `Brevo API` & `Handlebars` (HTML emails)
 - `Swagger UI Express` & `ReDoc` (`OpenAPI 3.1`)
 
 4\. **Databases & Cloud Storage:**

@@ -42,7 +42,7 @@
 6\. **Quick Communication:**
 
 - Initiate one-click phone calls directly from the contact card.
-- Send formatted HTML email messages (`Handlebars` + `Nodemailer` SMTP) to contacts right from the application via a built-in modal form.
+- Send formatted HTML email messages (`Handlebars` + `Brevo API`) to contacts right from the application via a built-in modal form.
 
 ![Send message](/img/phonebook/send-message.png)
 
@@ -100,7 +100,7 @@
 5\. **User & Email Routes:**
 
 - `PATCH /user/:userId` — updating user profile data and avatar.
-- `POST /user/send-message` — sending a formatted HTML email message via `SMTP`.
+- `POST /user/send-message` — sending a formatted HTML email message via `Brevo API`.
 
 ## Stages of implementation:
 
@@ -111,7 +111,7 @@
 2\. **Development of Functionality:**
 
 - Implementing client state management (`Redux Toolkit`), form validation (`Formik` & `Yup`), and contact CRUD operations.
-- Building server authentication, `Google OAuth 2.0`, `SMTP` email delivery (`Nodemailer` + `Handlebars`), and `Cloudinary` media uploads.
+- Building server authentication, `Google OAuth 2.0`, transactional email delivery (`Brevo API` + `Handlebars`), and `Cloudinary` media uploads.
 
 3\. **Testing:**
 
@@ -125,7 +125,7 @@
 
 - Easy access to personal, work, and home contacts with instant search and favorite filtering.
 - Fast onboarding with `Google OAuth 2.0` and secure password recovery via email.
-- Quick communication thanks to one-click calls and built-in `SMTP` email messaging.
+- Quick communication thanks to one-click calls and built-in `Brevo API` email messaging.
 - High scalability and security of the `Node.js` + `Express.js` + `MongoDB` server with `Cloudinary` photo storage.
 
 ## Technologies used:
@@ -150,7 +150,7 @@
 - `Mongoose`
 - `Joi` (validation)
 - `Multer` (file uploads)
-- `Nodemailer` & `Handlebars` (HTML emails)
+- `Brevo API` & `Handlebars` (HTML emails)
 
 4\. **Databases & Cloud Storage:**
 

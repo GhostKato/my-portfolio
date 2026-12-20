@@ -2,6 +2,7 @@
 
 import React, { useSyncExternalStore } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { PERSONAL_INFO } from "@/data/profile";
 
 const emptySubscribe = () => () => {};
@@ -19,45 +20,62 @@ export function Footer() {
 
   return (
     <footer className="border-t border-black/10 dark:border-white/10 py-10">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row sm:flex-wrap lg:flex-nowrap items-center justify-between gap-y-6 gap-x-6">
         <Link
           href="/"
-          className="font-display text-2xl tracking-wider uppercase text-ink-light dark:text-ink-dark"
-        >
+          className="font-display text-2xl tracking-wider uppercase text-ink-light dark:text-ink-dark shrink-0">
           {PERSONAL_INFO.logo.first}
           <span className="text-accent dark:text-accent-bright">
             {PERSONAL_INFO.logo.second}
           </span>
         </Link>
 
-        <div className="flex flex-wrap justify-center gap-6 text-sm opacity-80">
+        <div className="flex flex-wrap justify-center gap-6 text-sm opacity-80 shrink-0">
           <a
             href={PERSONAL_INFO.socials.linkedin}
             target="_blank"
             rel="noreferrer"
-            className="hover:text-accent"
-          >
+            className="hover:text-accent transition-colors">
             LinkedIn
           </a>
           <a
             href={PERSONAL_INFO.socials.github}
             target="_blank"
             rel="noreferrer"
-            className="hover:text-accent"
-          >
+            className="hover:text-accent transition-colors">
             GitHub
           </a>
           <a
             href={PERSONAL_INFO.socials.telegram}
             target="_blank"
             rel="noreferrer"
-            className="hover:text-accent"
-          >
+            className="hover:text-accent transition-colors">
             Telegram
           </a>
         </div>
 
-        <p className="text-xs opacity-60">© {yearLabel} GhostKato</p>
+        <div className="w-full lg:w-auto flex justify-center shrink-0">
+          <a
+            href={PERSONAL_INFO.socials.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group inline-flex items-center gap-2.5 px-4 py-2 rounded-xl border border-transparent hover:border-accent active:scale-[0.98] transition-all duration-200 whitespace-nowrap">
+            <Image
+              src="/img/logo_dev_2d_transp.png"
+              alt="GhostKato"
+              width={24}
+              height={24}
+              className="object-contain drop-shadow-[0_1px_2px_rgba(0,0,0,0.65)] dark:drop-shadow-none group-hover:scale-110 group-hover:drop-shadow-[0_0_8px_rgba(56,189,248,0.85)] transition-all duration-200"
+            />
+            <span className="text-xs text-ink-light/70 dark:text-ink-dark/70 group-hover:text-ink-light dark:group-hover:text-ink-dark transition-colors">
+              Developed by{" "}
+              <strong className="font-semibold text-ink-light dark:text-ink-dark">
+                GhostKato
+              </strong>{" "}
+              &copy; {yearLabel}
+            </span>
+          </a>
+        </div>
       </div>
     </footer>
   );

@@ -61,11 +61,18 @@ export function Footer() {
             rel="noopener noreferrer"
             className="group inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-xl border border-transparent hover:border-accent active:scale-[0.98] transition-all duration-200 whitespace-nowrap">
             <Image
-              src="/img/logo_dev_2d_transp.png"
+              src="/img/logo_dev_2d_transp_light.png"
               alt="GhostKato"
               width={26}
               height={26}
-              className="w-[26px] h-[26px] object-contain drop-shadow-[0_1px_2px_rgba(0,0,0,0.65)] dark:drop-shadow-none group-hover:scale-110 group-hover:drop-shadow-[0_0_8px_rgba(56,189,248,0.85)] transition-all duration-200"
+              className="block dark:hidden w-[26px] h-[26px] object-contain group-hover:scale-110 group-hover:drop-shadow-[0_0_8px_rgba(56,189,248,0.85)] transition-all duration-200"
+            />
+            <Image
+              src="/img/logo_dev_2d_transp_dark.png"
+              alt="GhostKato"
+              width={26}
+              height={26}
+              className="hidden dark:block w-[26px] h-[26px] object-contain group-hover:scale-110 group-hover:drop-shadow-[0_0_8px_rgba(56,189,248,0.85)] transition-all duration-200"
             />
             <span className="text-sm text-ink-light/70 dark:text-ink-dark/70 group-hover:text-ink-light dark:group-hover:text-ink-dark transition-colors">
               Developed by{" "}

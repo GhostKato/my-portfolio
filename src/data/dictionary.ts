@@ -73,7 +73,7 @@ export const DICT_EN = {
         company: "Freelance / Independent Development",
         responsibilities: [
           "Building responsive web & mobile apps with TypeScript, React, Next.js, Vue & Node.js",
-          "Delivered 12 projects (3 team as Team Lead & 9 individual) with REST API & WebSockets",
+          "Delivered 13 projects (2 team as Team Lead & 10 individual) with REST API & WebSockets",
         ],
         achievement:
           "End-to-end architecture & deployment of full-stack products",
@@ -243,7 +243,7 @@ export const DICT_UA = {
         company: "Freelance / Незалежна розробка",
         responsibilities: [
           "Розробка адаптивних веб- та мобільних додатків на TypeScript, React, Next.js, Vue та Node.js",
-          "Реалізація 12 проєктів (3 командних у ролі Team Lead та 9 індивідуальних) з REST API та WebSockets",
+          "Реалізація 13 проєктів (2 командних у ролі Team Lead та 10 індивідуальних) з REST API та WebSockets",
         ],
         achievement: "Повний цикл створення та деплою сучасних продуктів",
       },

@@ -20,6 +20,13 @@ export const metadata: Metadata = {
   title: "Maksym Osadchenko | Portfolio",
   description:
     "Portfolio of Maksym Osadchenko — Junior Full-Stack & Front-End Developer specializing in TypeScript, React, Next.js, Vue.js, Nuxt.js, React Native, Node.js",
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
+      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+    ],
+  },
 };
 
 export default function RootLayout({

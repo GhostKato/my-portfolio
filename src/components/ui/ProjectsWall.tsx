@@ -36,7 +36,8 @@ export function ProjectsWall({
     <div
       aria-hidden="true"
       style={withSideMask ? SIDE_MASK_STYLE : undefined}
-      className={`pointer-events-none absolute inset-0 overflow-hidden select-none z-0 ${className}`}>
+      className={`pointer-events-none absolute inset-0 overflow-hidden select-none z-0 ${className}`}
+    >
       <style>{`
         @keyframes projectsWallLoop {
           0% {
@@ -49,7 +50,8 @@ export function ProjectsWall({
       `}</style>
 
       <div
-        className={`absolute -inset-x-72 -top-[450px] bottom-0 flex items-start justify-center -rotate-45 ${opacityClassName}`}>
+        className={`absolute -inset-x-72 -top-[450px] bottom-0 flex items-start justify-center -rotate-45 ${opacityClassName}`}
+      >
         <div className="grid grid-cols-4 gap-5 w-[1560px] shrink-0">
           {COLUMNS.map((col, colIdx) => {
             const halfTrack = [...col, ...col, ...col, ...col];
@@ -61,15 +63,18 @@ export function ProjectsWall({
                   className="flex flex-col will-change-transform"
                   style={{
                     animation: `projectsWallLoop ${65 + colIdx * 7}s linear infinite`,
-                  }}>
+                  }}
+                >
                   {[0, 1].map((copyIdx) => (
                     <div
                       key={copyIdx}
-                      className="flex flex-col gap-5 pb-5 shrink-0">
+                      className="flex flex-col gap-5 pb-5 shrink-0"
+                    >
                       {halfTrack.map((project, idx) => (
                         <div
                           key={`${project.slug}-${copyIdx}-${idx}`}
-                          className="relative aspect-[16/10] w-full rounded-xl overflow-hidden border border-black/25 dark:border-white/15 bg-zinc-200 dark:bg-surface-dark shadow-md">
+                          className="relative aspect-[16/10] w-full rounded-xl overflow-hidden border border-black/25 dark:border-white/15 bg-zinc-200 dark:bg-surface-dark shadow-md"
+                        >
                           <Image
                             src={project.imageTitle}
                             alt=""

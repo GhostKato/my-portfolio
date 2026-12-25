@@ -2,6 +2,11 @@
   "name": "my-portfolio",
   "version": "0.1.0",
   "private": true,
+  "author": {
+    "name": "GhostKato",
+    "email": "osadchenko.maksym@icloud.com",
+    "url": "https://github.com/GhostKato"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",

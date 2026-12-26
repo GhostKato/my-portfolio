@@ -34,6 +34,8 @@
 
 ![Status-banner-emergency](/img/energy-tracker/status-banner-emergency.png)
 
+![Status-banner-no-outages](/img/energy-tracker/status-banner-no-outages.png)
+
 3. **Адаптивний вибір черги та персональна картка «Моя група»:**
 
 - Динамічний вибір будь-якої черги активного регіону (`12`–`60+` черг) із натуральним числовим сортуванням та збереженням у `LocalStorage`.

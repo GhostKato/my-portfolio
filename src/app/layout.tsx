@@ -22,9 +22,12 @@ export const metadata: Metadata = {
     "Portfolio of Maksym Osadchenko — Junior Full-Stack & Front-End Developer specializing in TypeScript, React, Next.js, Vue.js, Nuxt.js, React Native, Node.js",
   icons: {
     icon: [
-      { url: "/favicon.ico", sizes: "any" },
-      { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
-      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+      { url: "/favicon.ico?v=2", sizes: "any" },
+      { url: "/favicon-16x16.png?v=2", sizes: "16x16", type: "image/png" },
+      { url: "/favicon-32x32.png?v=2", sizes: "32x32", type: "image/png" },
+    ],
+    apple: [
+      { url: "/apple-touch-icon.png?v=2", sizes: "180x180", type: "image/png" },
     ],
   },
 };
@@ -39,8 +42,7 @@ export default function RootLayout({
       lang="en"
       data-scroll-behavior="smooth"
       suppressHydrationWarning
-      className={`${inter.variable} ${anton.variable} scroll-smooth`}
-    >
+      className={`${inter.variable} ${anton.variable} scroll-smooth`}>
       <body className="font-sans bg-bg-light text-ink-light dark:bg-bg-dark dark:text-ink-dark antialiased selection:bg-accent selection:text-white">
         <Providers>
           {children}
